@@ -1,0 +1,501 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading;
+using System.Xml.Linq;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Events;
+using static UnityEditor.LightingExplorerTableColumn;
+
+public class ShootObj : MonoBehaviour
+{
+    ShootObjInfo shootObjInfo;
+
+    Monster target;//目标
+    List<Monster> singleMonsterList = new List<Monster>();
+    Vector3 targetAtkPos;//目标位置
+
+    E_AtkWallAttackMode atkWallAttackMode;//哪种攻击方式
+
+    // 抛物线相关变量
+    Vector3 parabolaStartPos;  // 抛物线起点
+    Vector3 parabolaEndPos;    // 抛物线终点
+    float parabolaHeight;      // 抛物线高度
+    float parabolaDuration;    // 飞行总时间
+    float parabolaTimer;       // 当前飞行时间
+
+
+    Vector3 ve;//攻击塔的位置和自身的Y一起的坐标
+    Vector3 spawnPos;
+    Vector3 moveDirection;//移动方向
+
+    BoxCollider coll;
+
+    AtkWall atkWall;
+
+    List<I_AttackType> attackTypeList = new List<I_AttackType>();
+    E_AtkWallAttackType attackType;
+
+    SingleAttackType singleAttackType;
+    RadiusAttackType radiusAttackType;
+
+
+    Vector3 atkRadius;//自动攻击范围
+
+    float atk;//攻击力
+
+    float radiusAtkRadius;//范围攻击的范围
+    float radiusAtkDamageCutDown;//伤害衰减
+    float radiusAtkDamageUp;//范围攻击的伤害提升
+    float radiusDamage;//范围伤害
+
+    float currentPenetrationNum;//当前穿透次数
+    float penetrationNum;//穿透次数
+
+    int currentCatapultNum;//当前弹射次数
+    int catapultNum;//弹射次数
+    float catapultRadius;//弹射范围
+    bool isEnterCatapult;//是否进入弹射
+
+
+    List<Monster> radiusMonsterList = new List<Monster>();//范围的怪物列表获取
+
+    List<Monster> allHitMonsterList = new List<Monster>();//所有受伤怪物
+
+    public UnityAction hitAction;//攻击到目标之后执行的方法
+
+    private void Awake()
+    {
+        singleAttackType = new SingleAttackType();
+        radiusAttackType = new RadiusAttackType();
+    }
+
+    private void Start()
+    {
+        coll = GetComponent<BoxCollider>();
+        if (coll == null)
+            coll = this.AddComponent<BoxCollider>();
+        if (!coll.isTrigger)
+            coll.isTrigger = true;
+    }
+
+    public void InitInfo(AtkWall atkWall,Vector3 spawnPos,E_AtkWallAttackMode atkWallAttackMode, ShootObjInfo shootObjInfo, E_AtkWallAttackType attackType, Monster target = null)
+    {
+        this.atkWall = atkWall;
+        this.spawnPos = spawnPos;
+        this.transform.position = spawnPos;
+        this.atkWallAttackMode = atkWallAttackMode;
+        this.shootObjInfo = shootObjInfo;
+        this.attackType = attackType;
+        this.target = target;
+
+        SetAtkType();
+        atk = atkWall.CurrentAtk;
+        radiusAtkRadius = atkWall.lvInfo.radiusAtkRadius;
+        radiusAtkDamageCutDown = atkWall.lvInfo.radiusAtkDamageCutDown;
+        radiusAtkDamageUp = atkWall.lvInfo.radiusAtkDamageUp;
+
+        penetrationNum = atkWall.lvInfo.penetrationNum;
+
+        catapultNum = atkWall.lvInfo.catapultNum;
+        catapultRadius = atkWall.lvInfo.catapultRadius;
+
+        switch (atkWallAttackMode)
+        {
+
+            case E_AtkWallAttackMode.Parabola:
+                //目标攻击位置 = 目标位置+目标自身的一半高度
+                targetAtkPos = target.transform.position + Vector3.up * (GetObjHeight(target.transform) / 2);
+
+                parabolaStartPos = this.transform.position;
+                parabolaEndPos = targetAtkPos;
+
+                // 根据飞行速度和距离计算总时间
+                float distance = Vector3.Distance(parabolaStartPos, parabolaEndPos);
+                parabolaDuration = distance / shootObjInfo.flySpeed;
+
+                // 设置抛物线高度（可配置或固定值）
+                parabolaHeight = this.transform.position.y + 1f; // 根据需求调整
+                parabolaTimer = 0f;
+                break;
+        }
+
+
+        this.transform.rotation = atkWall.transform.rotation;
+
+        ve = new Vector3(atkWall.transform.position.x, spawnPos.y, atkWall.transform.position.z);
+    }
+
+    private void Update()
+    {
+        YieldDestroy();
+
+        if (target == null)
+        {
+            if ((attackType & E_AtkWallAttackType.Penetration) != 0)
+            { }
+            else
+            {
+                PoolMgr.Instance().OnDisable(this.gameObject);
+                return;
+            }
+        }
+            
+        
+        Move();
+
+        if (target!= null && (!target.gameObject.activeSelf || target.CurrentHp <= 0))
+        {
+            PoolMgr.Instance().OnDisable(this.gameObject);
+        }
+
+    }
+
+    private void YieldDestroy()
+    {
+        switch (atkWallAttackMode)
+        {
+            //如果是以自身为单位
+            case E_AtkWallAttackMode.SelfUnit:
+                radiusOutlineDestroy();
+                return;
+        }
+        //或者是穿透
+        if ((attackType & E_AtkWallAttackType.Penetration) != 0)
+        {
+            radiusOutlineDestroy();
+        }
+    }
+    /// <summary>
+    /// 范围外移除自身
+    /// </summary>
+    void radiusOutlineDestroy()
+    {
+        atkRadius = ve + (this.transform.forward) * atkWall.AtkRadius;//必须要放这里
+        if (Vector3.Distance(this.transform.position, atkRadius) <= 0.3f)
+            PoolMgr.Instance().OnDisable(this.gameObject);
+    }
+
+    private void Move()
+    {
+        switch (atkWallAttackMode)
+        {
+            case E_AtkWallAttackMode.StraightLine:
+                if(target == null)
+                {
+                    moveDirection = this.transform.forward;
+                    break;
+                }
+
+                //目标攻击位置 = 目标位置+目标自身的一半高度
+                targetAtkPos = target.transform.position + Vector3.up * GetObjHeight(target.transform);
+
+                moveDirection = (targetAtkPos - this.transform.position).normalized;
+                break;
+            case E_AtkWallAttackMode.SelfUnit:
+                moveDirection = this.transform.forward;
+                break;
+            case E_AtkWallAttackMode.Parabola:
+
+
+                if (target != null)
+                {
+                    // 更新时间
+                    parabolaTimer += Time.deltaTime;
+
+                    // 计算插值比例
+                    float t = Mathf.Clamp01(parabolaTimer / parabolaDuration);
+
+                    // 抛物线运动公式
+                    Vector3 currentPos = CalculateParabolaPosition(
+                        parabolaStartPos,
+                        parabolaEndPos,
+                        parabolaHeight,
+                        t
+                    );
+
+                    // 更新位置
+                    transform.position = currentPos;
+
+                    // 到达终点后销毁
+                    if (t >= 1f)
+                    {
+                        PoolMgr.Instance().OnDisable(this.gameObject);
+                    }
+                }
+                
+                return;
+
+        }
+
+        this.transform.Translate(moveDirection * shootObjInfo.flySpeed * Time.deltaTime, Space.World);
+    }
+
+
+    // 抛物线位置计算公式
+    private Vector3 CalculateParabolaPosition(Vector3 start, Vector3 end, float height, float t)
+    {
+        // 水平方向线性插值
+        Vector3 horizontalPos = Vector3.Lerp(start, end, t);
+
+        // 垂直方向抛物线插值
+        float yOffset = Mathf.Sin(t * Mathf.PI) * height;
+
+        return new Vector3(
+            horizontalPos.x,
+            horizontalPos.y + yOffset,
+            horizontalPos.z
+        );
+    }
+
+
+
+    void SetAtkType()
+    {
+        if ((attackType & E_AtkWallAttackType.Single) != 0 && !attackTypeList.Contains(singleAttackType))
+            attackTypeList.Add(singleAttackType);
+        if ((attackType & E_AtkWallAttackType.Radius) != 0 && !attackTypeList.Contains(radiusAttackType))
+            attackTypeList.Add(radiusAttackType);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        
+        SkillDamage(E_SkillTriggerType.OnBeforeHit);
+
+        Collider[] collider = Physics.OverlapSphere(this.transform.position, radiusAtkRadius, 1 << LayerMask.NameToLayer("Monster"));
+        radiusMonsterList = atkWall.FindMonsterOrAtkWall<Monster>(collider);
+
+        Monster monsterComp = other.GetComponentInParent<Monster>();
+
+
+        WatermelonMark watermelonMask = null;
+        if (atkWall is WatermelonPitcher)
+        {
+            WatermelonPitcherBefore(watermelonMask, monsterComp);
+        }
+
+
+
+        foreach (var item in attackTypeList)
+        {
+            item.Damage(this,monsterComp);
+        }
+        if(hitAction != null)
+            hitAction.Invoke();
+
+        //技能伤害判断
+        SkillDamage(E_SkillTriggerType.OnAfterHit);
+        //Debug.Log(this.name +"---"+ target.CharacterName +"---" + target.CurrentHp);
+
+        if (atkWall is WatermelonPitcher)
+        {
+            WatermelonPitcherAfter(watermelonMask, monsterComp);
+        }
+    }
+
+    void WatermelonPitcherBefore(WatermelonMark watermelonMask, Monster monsterComp)
+    {
+        WatermelonPitcher wp = (atkWall as WatermelonPitcher);
+
+        //判断西瓜标记
+        watermelonMask = monsterComp.GetComponent<WatermelonMark>();
+        if (watermelonMask != null)
+            monsterComp.normalExtraDamage += 0.5f;
+
+        //判断是否木质化敌人
+        if (wp.isLignification)
+        {
+            monsterComp.ChangeMoveSpeed(-0.2f, true, true);
+            wp.lignificationCurrentNum++;
+            if (wp.lignificationCurrentNum > wp.lignificationCount)
+            {
+                wp.isLignification = false;
+                wp.lignificationValue = 0;
+            }
+
+        }
+
+        //判断是否是强力瓜
+        if (wp.isPowerfulMelon)
+        {
+            foreach (var item in radiusMonsterList)
+            {
+                item.normalExtraDamage += 4;
+            }
+            monsterComp.normalExtraDamage += 4f;
+        }
+    }
+    void WatermelonPitcherAfter(WatermelonMark watermelonMask, Monster monsterComp)
+    {
+        //判断西瓜标记
+        if (watermelonMask != null)
+            monsterComp.normalExtraDamage -= 0.5f;
+
+        //判断是否是强力瓜
+        if ((atkWall as WatermelonPitcher).isPowerfulMelon)
+        {
+            (atkWall as WatermelonPitcher).isPowerfulMelon = false;
+            foreach (var item in radiusMonsterList)
+            {
+                item.normalExtraDamage -= 4;
+                //并且护甲清0
+                item.ChangeDef(-item.CurrentDef, false, false);
+            }
+            monsterComp.normalExtraDamage -= 4f;
+            //并且护甲清0
+            monsterComp.ChangeDef(-monsterComp.CurrentDef, false, false);
+        }
+    }
+
+    public void SingleDamage(Monster monsterComp)
+    {
+        if (monsterComp == null || monsterComp.CurrentHp <= 0)
+            return;
+        
+
+        switch (atkWallAttackMode)
+        {
+            case E_AtkWallAttackMode.SelfUnit:
+                target = monsterComp;
+                break;
+        }
+
+        if ((attackType & E_AtkWallAttackType.Penetration) != 0)
+            target = monsterComp;
+
+        if (target == monsterComp)
+        {
+            target.ChangeHp(-atk, false, false, true,true, atkWall.defPenetration);
+            MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + shootObjInfo.soundName);
+            //如果包含穿透，就不移除.不包含就移除
+            if (((attackType & E_AtkWallAttackType.Penetration) != 0 && currentPenetrationNum <= penetrationNum) || (attackType & E_AtkWallAttackType.Catapult) != 0)
+            {
+                currentPenetrationNum++;
+                target = null;
+            }
+            else
+                PoolMgr.Instance().OnDisable(this.gameObject);
+        }
+        else
+            return;
+
+        //包含了这个就返回
+        if (singleMonsterList.Contains(monsterComp))
+        {
+            return;
+        }
+        //没有包含就添加
+        if (!singleMonsterList.Contains(monsterComp))
+            singleMonsterList.Add(monsterComp);
+
+
+        //如果会弹射，就进入弹射
+        if ((attackType & E_AtkWallAttackType.Catapult) != 0)
+        {
+            CatapultDamage();
+
+            if (!isEnterCatapult)
+                PoolMgr.Instance().OnDisable(this.gameObject);
+        }
+   
+
+        //所有受伤怪物列表添加
+        allHitMonsterList.Add(monsterComp);
+
+        //范围伤害的
+        if (radiusMonsterList.Contains(monsterComp))
+            radiusMonsterList.Remove(monsterComp);
+    }
+
+    /// <summary>
+    /// 范围伤害
+    /// </summary>
+    public void RadiusDamage()
+    {
+        foreach (Monster monster in radiusMonsterList)
+        {
+            if (singleMonsterList.Contains(monster))
+                return;
+            radiusDamage = atk * (1- radiusAtkDamageCutDown) * (1+radiusAtkDamageUp);
+            //这里范围伤害最好用配置
+            monster.ChangeHp(-radiusDamage, false,false,true,true, atkWall.defPenetration);//范围伤害
+            MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + shootObjInfo.soundName);
+            //所有受伤怪物列表添加
+            allHitMonsterList.Add(monster);
+        }
+
+    }
+    /// <summary>
+    /// 弹射
+    /// </summary>
+    /// <param name="monsterComp"></param>
+    public void CatapultDamage()
+    {
+        //弹射次数
+        if (isEnterCatapult)
+        {
+            if (currentCatapultNum+1 == catapultNum)
+            {
+                isEnterCatapult = false;
+                return;
+            }
+            currentCatapultNum++;
+        }
+        else
+            isEnterCatapult = true;
+
+        Collider[] coll = Physics.OverlapSphere(this.transform.position, catapultRadius, 1 << LayerMask.NameToLayer("Monster"));
+        List<Monster> catapultMonsterList = atkWall.FindMonsterOrAtkWall<Monster>(coll);
+        for (int j = 0; j < catapultMonsterList.Count; j++)
+        {
+            if (!singleMonsterList.Contains(catapultMonsterList[j]))
+            {
+                target = catapultMonsterList[j];
+                break;
+            }
+        }
+    }
+
+
+
+
+    /// <summary>
+    /// 攻击之后附带的技能内容
+    /// </summary>
+    void SkillDamage(E_SkillTriggerType skillTriggerType)
+    {
+        atkWall.UsePassivitySkill(skillTriggerType, allHitMonsterList) ;
+    }
+
+
+
+    //得到物体高度
+    float GetObjHeight(Transform obj)
+    {
+        Renderer renderer = obj.GetComponent<Renderer>();
+        if (renderer != null)
+        {
+            Bounds bounds = renderer.bounds;
+            return bounds.size.y / 2f;
+        }
+
+        // 如果有子物体，递归计算
+        float halfHeight = 0f;
+        foreach (Transform child in obj)
+        {
+            halfHeight = Mathf.Max(halfHeight, GetObjHeight(child));
+        }
+        return halfHeight;
+    }
+
+
+
+    private void OnDisable()
+    {
+        singleMonsterList.Clear();
+        allHitMonsterList.Clear();
+        radiusMonsterList.Clear();
+        currentCatapultNum = 0;
+    }
+}

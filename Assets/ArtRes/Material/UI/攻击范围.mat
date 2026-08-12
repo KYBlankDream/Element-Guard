@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: "\u653B\u51FB\u8303\u56F4"
+  m_Shader: {fileID: 4800000, guid: 5e3f4fe416e98114bb4c524e6d384114, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _EDGEBLOCKROTATE_ON
+  - _ENABLEEDGEBLOCKS_ON
+  - _ENABLEFADE_ON
+  - _ENABLE_EDGE
+  - _ENABLE_EDGE_GLOW
+  - _ENABLE_FADE
+  - _ENABLE_GRID_EDGE
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Angle: 90
+    - _BumpScale: 1
+    - _Cutoff: 0.5
+    - _DetailNormalMapScale: 1
+    - _DstBlend: 0
+    - _Edge2Width: 0.1
+    - _EdgeBlockCount: 12
+    - _EdgeBlockGap: 0.05
+    - _EdgeBlockMoveSpeed: 1
+    - _EdgeBlockRotate: 1
+    - _EdgeBlockWidth: 0.1
+    - _EdgeSmooth: 0.02
+    - _EdgeWidth: 0.2
+    - _EnableEdge: 1
+    - _EnableEdgeBlocks: 1
+    - _EnableEdgeGlow: 0
+    - _EnableFade: 1
+    - _EnableGridEdge: 1
+    - _EnableHover: 0
+    - _EnableMultiEdge: 0
+    - _EnableNoise: 0
+    - _EnablePulse: 0
+    - _EnableRipple: 0
+    - _FadePower: 2
+    - _FragmentCount: 16
+    - _FragmentLength: 0.4
+    - _FragmentWidth: 0.08
+    - _GlossMapScale: 1
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1
+    - _GlowIntensity: 1
+    - _GlowSpeed: 1
+    - _GridCount: 16
+    - _GridLength: 0.176
+    - _GridSpeed: 0
+    - _GridWidth: 0.1
+    - _HoverIntensity: 0.5
+    - _InnerRadius: 0.7
+    - _Metallic: 0
+    - _Mode: 0
+    - _NoiseStrength: 0.1
+    - _OcclusionStrength: 1
+    - _OuterRadius: 1
+    - _OutlineWidth: 0.05
+    - _Parallax: 0.02
+    - _PulseSpeed: 1
+    - _Radius: 1
+    - _RectLength: 2
+    - _RectWidth: 5
+    - _RingInnerRadius: 0.7
+    - _RippleDensity: 10
+    - _RippleSpeed: 2
+    - _RotationSpeed: 1
+    - _SectorAngle: 90
+    - _SegmentCount: 32
+    - _ShapeType: 0
+    - _SmoothnessTextureChannel: 0
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
+    - _UVSec: 0
+    - _VisibleRatio: 0.5
+    - _ZWrite: 1
+    m_Colors:
+    - _Background: {r: 0, g: 0, b: 0, a: 1}
+    - _Color: {r: 0, g: 0.86, b: 1, a: 1}
+    - _Edge2Color: {r: 0, g: 1, b: 1, a: 1}
+    - _EdgeBlockColor: {r: 1, g: 1, b: 0, a: 1}
+    - _EdgeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 0, a: 1}
+    - _GridColor: {r: 0, g: 0.32430217, b: 1, a: 1}
+    - _MainColor: {r: 1, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 1, g: 0.1528921, b: 0, a: 1}
+  m_BuildTextureStacks: []

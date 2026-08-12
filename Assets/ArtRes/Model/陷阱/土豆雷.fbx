@@ -1,0 +1,3154 @@
+; FBX 7.3.0 project file
+; Created by the Blockbench FBX Exporter
+; ----------------------------------------------------
+; 
+
+FBXHeaderExtension:  {
+	FBXHeaderVersion: 1003
+	FBXVersion: 7300
+	EncryptionType: 0
+	CreationTimeStamp:  {
+		Version: 1000
+		Year: 2025
+		Month: 2
+		Day: 25
+		Hour: 16
+		Minute: 32
+		Second: 14
+		Millisecond: 158
+	}
+	Creator: "Blockbench 4.12.3"
+	SceneInfo: "SceneInfo::GlobalInfo", "UserData" {
+		Type: "UserData"
+		Version: 100
+		MetaData:  {
+			Version: 100
+			Title: ""
+			Subject: ""
+			Author: ""
+			Keywords: ""
+			Revision: ""
+			Comment: ""
+		}
+		Properties70:  {
+			P: "DocumentUrl", "KString", "Url", "", "C:\Users\Blockbench\foobar.fbx"
+			P: "SrcDocumentUrl", "KString", "Url", "", "C:\Users\Blockbench\foobar.fbx"
+			P: "Original", "Compound", "", ""
+			P: "Original|ApplicationVendor", "KString", "", "", "Blockbench"
+			P: "Original|ApplicationName", "KString", "", "", "Blockbench FBX Exporter"
+			P: "Original|ApplicationVersion", "KString", "", "", "4.12.3"
+			P: "Original|DateTime_GMT", "DateTime", "", "", "01/01/1970 00:00:00.000"
+			P: "Original|FileName", "KString", "", "", "/foobar.fbx"
+			P: "LastSaved", "Compound", "", ""
+			P: "LastSaved|ApplicationVendor", "KString", "", "", "Blockbench"
+			P: "LastSaved|ApplicationName", "KString", "", "", "Blockbench FBX Exporter"
+			P: "LastSaved|ApplicationVersion", "KString", "", "", "4.12.3"
+			P: "LastSaved|DateTime_GMT", "DateTime", "", "", "01/01/1970 00:00:00.000"
+			P: "Original|ApplicationNativeFile", "KString", "", "", ""
+		}
+	}
+}
+FileId: "iVFoobar"
+CreationTime: "2025-02-25 08:32:14:158"
+Creator: "Made with Blockbench"
+GlobalSettings:  {
+	Version: 1000
+	Properties70:  {
+		P: "UpAxis", "int", "Integer", "",1
+		P: "UpAxisSign", "int", "Integer", "",1
+		P: "FrontAxis", "int", "Integer", "",2
+		P: "FrontAxisSign", "int", "Integer", "",1
+		P: "CoordAxis", "int", "Integer", "",0
+		P: "CoordAxisSign", "int", "Integer", "",1
+		P: "OriginalUpAxis", "int", "Integer", "",-1
+		P: "OriginalUpAxisSign", "int", "Integer", "",1
+		P: "UnitScaleFactor", "double", "Number", "",1
+		P: "OriginalUnitScaleFactor", "double", "Number", "",1
+		P: "AmbientColor", "ColorRGB", "Color", "",0,0,0
+		P: "DefaultCamera", "KString", "", "", "Producer Perspective"
+		P: "TimeMode", "enum", "", "",0
+		P: "TimeSpanStart", "KTime", "Time", "",0
+		P: "TimeSpanStop", "KTime", "Time", "",46186158000
+		P: "CustomFrameRate", "double", "Number", "",24
+	}
+}
+
+; Documents Description
+;------------------------------------------------------------------
+
+Documents:  {
+	Count: 1
+	Document: 228786494 {
+		Scene: "Scene"
+		Properties70:  {
+			P: "SourceObject", "object", "", ""
+			P: "ActiveAnimStackName", "KString", "", "", ""
+		}
+		RootNode: 0
+	}
+}
+
+; Document References
+;------------------------------------------------------------------
+
+References: 
+
+; Object definitions
+;------------------------------------------------------------------
+
+Definitions:  {
+	Version: 100
+	Count: 89
+	ObjectType: "GlobalSettings" {
+		Count: 1
+	}
+	ObjectType: "Model" {
+		Count: 45
+		PropertyTemplate: "FbxNode" {
+			Properties70:  {
+				P: "QuaternionInterpolate", "enum", "", "",0
+				P: "RotationOffset", "Vector3D", "Vector", "",0,0,0
+				P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+				P: "ScalingOffset", "Vector3D", "Vector", "",0,0,0
+				P: "ScalingPivot", "Vector3D", "Vector", "",0,0,0
+				P: "TranslationActive", "bool", "", "",0
+				P: "TranslationMin", "Vector3D", "Vector", "",0,0,0
+				P: "TranslationMax", "Vector3D", "Vector", "",0,0,0
+				P: "TranslationMinX", "bool", "", "",0
+				P: "TranslationMinY", "bool", "", "",0
+				P: "TranslationMinZ", "bool", "", "",0
+				P: "TranslationMaxX", "bool", "", "",0
+				P: "TranslationMaxY", "bool", "", "",0
+				P: "TranslationMaxZ", "bool", "", "",0
+				P: "RotationOrder", "enum", "", "",5
+				P: "RotationSpaceForLimitOnly", "bool", "", "",0
+				P: "RotationStiffnessX", "double", "Number", "",0
+				P: "RotationStiffnessY", "double", "Number", "",0
+				P: "RotationStiffnessZ", "double", "Number", "",0
+				P: "AxisLen", "double", "Number", "",10
+				P: "PreRotation", "Vector3D", "Vector", "",0,0,0
+				P: "PostRotation", "Vector3D", "Vector", "",0,0,0
+				P: "RotationActive", "bool", "", "",0
+				P: "RotationMin", "Vector3D", "Vector", "",0,0,0
+				P: "RotationMax", "Vector3D", "Vector", "",0,0,0
+				P: "RotationMinX", "bool", "", "",0
+				P: "RotationMinY", "bool", "", "",0
+				P: "RotationMinZ", "bool", "", "",0
+				P: "RotationMaxX", "bool", "", "",0
+				P: "RotationMaxY", "bool", "", "",0
+				P: "RotationMaxZ", "bool", "", "",0
+				P: "InheritType", "enum", "", "",0
+				P: "ScalingActive", "bool", "", "",0
+				P: "ScalingMin", "Vector3D", "Vector", "",0,0,0
+				P: "ScalingMax", "Vector3D", "Vector", "",1,1,1
+				P: "ScalingMinX", "bool", "", "",0
+				P: "ScalingMinY", "bool", "", "",0
+				P: "ScalingMinZ", "bool", "", "",0
+				P: "ScalingMaxX", "bool", "", "",0
+				P: "ScalingMaxY", "bool", "", "",0
+				P: "ScalingMaxZ", "bool", "", "",0
+				P: "GeometricTranslation", "Vector3D", "Vector", "",0,0,0
+				P: "GeometricRotation", "Vector3D", "Vector", "",0,0,0
+				P: "GeometricScaling", "Vector3D", "Vector", "",1,1,1
+				P: "MinDampRangeX", "double", "Number", "",0
+				P: "MinDampRangeY", "double", "Number", "",0
+				P: "MinDampRangeZ", "double", "Number", "",0
+				P: "MaxDampRangeX", "double", "Number", "",0
+				P: "MaxDampRangeY", "double", "Number", "",0
+				P: "MaxDampRangeZ", "double", "Number", "",0
+				P: "MinDampStrengthX", "double", "Number", "",0
+				P: "MinDampStrengthY", "double", "Number", "",0
+				P: "MinDampStrengthZ", "double", "Number", "",0
+				P: "MaxDampStrengthX", "double", "Number", "",0
+				P: "MaxDampStrengthY", "double", "Number", "",0
+				P: "MaxDampStrengthZ", "double", "Number", "",0
+				P: "PreferedAngleX", "double", "Number", "",0
+				P: "PreferedAngleY", "double", "Number", "",0
+				P: "PreferedAngleZ", "double", "Number", "",0
+				P: "LookAtProperty", "object", "", ""
+				P: "UpVectorProperty", "object", "", ""
+				P: "Show", "bool", "", "",1
+				P: "NegativePercentShapeSupport", "bool", "", "",1
+				P: "DefaultAttributeIndex", "int", "Integer", "",-1
+				P: "Freeze", "bool", "", "",0
+				P: "LODBox", "bool", "", "",0
+				P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+				P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+				P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+				P: "Visibility", "Visibility", "", "A",1
+				P: "Visibility Inheritance", "Visibility Inheritance", "", "",1
+			}
+		}
+	}
+	ObjectType: "Geometry" {
+		Count: 40
+		PropertyTemplate: "FbxMesh" {
+			Properties70:  {
+				P: "Color", "ColorRGB", "Color", "",0.8,0.8,0.8
+				P: "BBoxMin", "Vector3D", "Vector", "",0,0,0
+				P: "BBoxMax", "Vector3D", "Vector", "",0,0,0
+				P: "Primary Visibility", "bool", "", "",1
+				P: "Casts Shadows", "bool", "", "",1
+				P: "Receive Shadows", "bool", "", "",1
+			}
+		}
+	}
+	ObjectType: "Material" {
+		Count: 1
+		PropertyTemplate: "FbxSurfaceLambert" {
+			Properties70:  {
+				P: "ShadingModel", "KString", "", "", "Lambert"
+				P: "MultiLayer", "bool", "", "",0
+				P: "EmissiveColor", "Color", "", "A",0,0,0
+				P: "EmissiveFactor", "Number", "", "A",1
+				P: "AmbientColor", "Color", "", "A",0.2,0.2,0.2
+				P: "AmbientFactor", "Number", "", "A",1
+				P: "DiffuseColor", "Color", "", "A",0.8,0.8,0.8
+				P: "DiffuseFactor", "Number", "", "A",1
+				P: "Bump", "Vector3D", "Vector", "",0,0,0
+				P: "NormalMap", "Vector3D", "Vector", "",0,0,0
+				P: "BumpFactor", "double", "Number", "",1
+				P: "TransparentColor", "Color", "", "A",0,0,0
+				P: "TransparencyFactor", "Number", "", "A",0
+				P: "DisplacementColor", "ColorRGB", "Color", "",0,0,0
+				P: "DisplacementFactor", "double", "Number", "",1
+				P: "VectorDisplacementColor", "ColorRGB", "Color", "",0,0,0
+				P: "VectorDisplacementFactor", "double", "Number", "",1
+			}
+		}
+	}
+	ObjectType: "Texture" {
+		Count: 1
+		PropertyTemplate: "FbxFileTexture" {
+			Properties70:  {
+				P: "TextureTypeUse", "enum", "", "",0
+				P: "Texture alpha", "Number", "", "A",1
+				P: "CurrentMappingType", "enum", "", "",0
+				P: "WrapModeU", "enum", "", "",0
+				P: "WrapModeV", "enum", "", "",0
+				P: "UVSwap", "bool", "", "",0
+				P: "PremultiplyAlpha", "bool", "", "",1
+				P: "Translation", "Vector", "", "A",0,0,0
+				P: "Rotation", "Vector", "", "A",0,0,0
+				P: "Scaling", "Vector", "", "A",1,1,1
+				P: "TextureRotationPivot", "Vector3D", "Vector", "",0,0,0
+				P: "TextureScalingPivot", "Vector3D", "Vector", "",0,0,0
+				P: "CurrentTextureBlendMode", "enum", "", "",1
+				P: "UVSet", "KString", "", "", "default"
+				P: "UseMaterial", "bool", "", "",0
+				P: "UseMipMap", "bool", "", "",0
+			}
+		}
+	}
+	ObjectType: "Video" {
+		Count: 1
+		PropertyTemplate: "FbxVideo" {
+			Properties70:  {
+				P: "ImageSequence", "bool", "", "",0
+				P: "ImageSequenceOffset", "int", "Integer", "",0
+				P: "FrameRate", "double", "Number", "",0
+				P: "LastFrame", "int", "Integer", "",0
+				P: "Width", "int", "Integer", "",0
+				P: "Height", "int", "Integer", "",0
+				P: "Path", "KString", "XRefUrl", "", ""
+				P: "StartFrame", "int", "Integer", "",0
+				P: "StopFrame", "int", "Integer", "",0
+				P: "PlaySpeed", "double", "Number", "",0
+				P: "Offset", "KTime", "Time", "",0
+				P: "InterlaceMode", "enum", "", "",0
+				P: "FreeRunning", "bool", "", "",0
+				P: "Loop", "bool", "", "",0
+				P: "AccessMode", "enum", "", "",0
+			}
+		}
+	}
+}
+
+; Object properties
+;------------------------------------------------------------------
+
+Objects:  {
+	Geometry: 132522, "Geometry::cube_7", "Mesh" {
+		Vertices: *24 {
+			a: 35.97573709664441,5.468749999999998,-17.1875,35.97573709664441,5.468749999999998,-28.125,35.97573709664441,-3.90625,-17.1875,35.97573709664441,-3.90625,-28.125,25.038237096644412,5.468749999999998,-28.125,25.038237096644412,5.468749999999998,-17.1875,25.038237096644412,-3.90625,-28.125,25.038237096644412,-3.90625,-17.1875
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.78125,0.96875,0.84375,0.96875,0.84375,1,0.78125,1,0.78125,0.9375,0.84375,0.9375,0.84375,0.96875,0.78125,0.96875,0.0625,0.1875,0.125,0.1875,0.125,0.21875,0.0625,0.21875,0.78125,0.90625,0.84375,0.90625,0.84375,0.9375,0.78125,0.9375,0.3125,0.375,0.25,0.375,0.25,0.3125,0.3125,0.3125,0.375,0.3125,0.3125,0.3125,0.3125,0.375,0.375,0.375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 1008450, "Geometry::cube_25", "Mesh" {
+		Vertices: *24 {
+			a: 39.99775934289206,7.031249999999998,18.071785790982563,39.99775934289206,7.031249999999998,7.134285790982564,39.99775934289206,-3.90625,18.071785790982563,39.99775934289206,-3.90625,7.134285790982564,29.060259342892056,7.031249999999998,7.134285790982564,29.060259342892056,7.031249999999998,18.071785790982563,29.060259342892056,-3.90625,7.134285790982564,29.060259342892056,-3.90625,18.071785790982563
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.71875,0.75,0.78125,0.75,0.78125,0.8125,0.71875,0.8125,0.71875,0.6875,0.78125,0.6875,0.78125,0.75,0.71875,0.75,0.71875,0.625,0.78125,0.625,0.78125,0.6875,0.71875,0.6875,0.1875,0.1875,0.25,0.1875,0.25,0.25,0.1875,0.25,0.3125,0.25,0.25,0.25,0.25,0.1875,0.3125,0.1875,0.375,0.1875,0.3125,0.1875,0.3125,0.25,0.375,0.25
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 3454864, "Geometry::cube_17", "Mesh" {
+		Vertices: *24 {
+			a: -25.038237096644412,5.468749999999998,9.374999999999996,-25.038237096644412,5.468749999999998,-1.5625000000000027,-25.038237096644412,-3.90625,9.374999999999996,-25.038237096644412,-3.90625,-1.5625000000000027,-35.97573709664441,5.468749999999998,-1.5625000000000027,-35.97573709664441,5.468749999999998,9.374999999999996,-35.97573709664441,-3.90625,-1.5625000000000027,-35.97573709664441,-3.90625,9.374999999999996
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.5625,0.15625,0.625,0.15625,0.625,0.1875,0.5625,0.1875,0.8125,0.40625,0.875,0.40625,0.875,0.4375,0.8125,0.4375,0.8125,0.375,0.875,0.375,0.875,0.40625,0.8125,0.40625,0.625,0.15625,0.6875,0.15625,0.6875,0.1875,0.625,0.1875,0.75,0.625,0.6875,0.625,0.6875,0.5625,0.75,0.5625,0.5,0.25,0.4375,0.25,0.4375,0.3125,0.5,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 5847973, "Geometry::cube_33", "Mesh" {
+		Vertices: *24 {
+			a: -25.038237096644412,5.468749999999998,9.374999999999996,-25.038237096644412,5.468749999999998,-1.5625000000000027,-25.038237096644412,-3.90625,9.374999999999996,-25.038237096644412,-3.90625,-1.5625000000000027,-35.97573709664441,5.468749999999998,-1.5625000000000027,-35.97573709664441,5.468749999999998,9.374999999999996,-35.97573709664441,-3.90625,-1.5625000000000027,-35.97573709664441,-3.90625,9.374999999999996
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.78125,0.65625,0.84375,0.65625,0.84375,0.6875,0.78125,0.6875,0.78125,0.625,0.84375,0.625,0.84375,0.65625,0.78125,0.65625,0.375,0.1875,0.4375,0.1875,0.4375,0.21875,0.375,0.21875,0.4375,0.1875,0.5,0.1875,0.5,0.21875,0.4375,0.21875,0.71875,1,0.65625,1,0.65625,0.9375,0.71875,0.9375,0.125,0.28125,0.0625,0.28125,0.0625,0.34375,0.125,0.34375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 6742874, "Geometry::cube_5", "Mesh" {
+		Vertices: *24 {
+			a: 31.789495429807513,2.3437500000000004,-7.1906529231074545,31.789495429807513,2.3437500000000004,-18.128152923107454,31.789495429807513,-3.90625,-7.1906529231074545,31.789495429807513,-3.90625,-18.128152923107454,20.851995429807513,2.3437500000000004,-18.128152923107454,20.851995429807513,2.3437500000000004,-7.1906529231074545,20.851995429807513,-3.90625,-18.128152923107454,20.851995429807513,-3.90625,-7.1906529231074545
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.625,0.21875,0.6875,0.21875,0.6875,0.25,0.625,0.25,0.75,0.34375,0.8125,0.34375,0.8125,0.375,0.75,0.375,0.75,0.3125,0.8125,0.3125,0.8125,0.34375,0.75,0.34375,0.6875,0.21875,0.75,0.21875,0.75,0.25,0.6875,0.25,0.65625,0.8125,0.59375,0.8125,0.59375,0.75,0.65625,0.75,0.65625,0.6875,0.59375,0.6875,0.59375,0.75,0.65625,0.75
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 11226259, "Geometry::cube_36", "Mesh" {
+		Vertices: *24 {
+			a: -26.288237096644412,4.218749999999999,8.124999999999996,-26.288237096644412,4.218749999999999,-0.31250000000000444,-26.288237096644412,-2.656249999999999,8.124999999999996,-26.288237096644412,-2.656249999999999,-0.31250000000000444,-34.725737096644416,4.218749999999999,-0.31250000000000444,-34.725737096644416,4.218749999999999,8.124999999999996,-34.725737096644416,-2.656249999999999,-0.31250000000000444,-34.725737096644416,-2.656249999999999,8.124999999999996
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.5625,0.15625,0.625,0.15625,0.625,0.1875,0.5625,0.1875,0.8125,0.40625,0.875,0.40625,0.875,0.4375,0.8125,0.4375,0.8125,0.375,0.875,0.375,0.875,0.40625,0.8125,0.40625,0.625,0.15625,0.6875,0.15625,0.6875,0.1875,0.625,0.1875,0.75,0.625,0.6875,0.625,0.6875,0.5625,0.75,0.5625,0.5,0.25,0.4375,0.25,0.4375,0.3125,0.5,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 12539565, "Geometry::cube_2", "Mesh" {
+		Vertices: *24 {
+			a: 39.99775934289206,5.468749999999998,18.071785790982563,39.99775934289206,5.468749999999998,7.134285790982564,39.99775934289206,-3.90625,18.071785790982563,39.99775934289206,-3.90625,7.134285790982564,29.060259342892056,5.468749999999998,7.134285790982564,29.060259342892056,5.468749999999998,18.071785790982563,29.060259342892056,-3.90625,7.134285790982564,29.060259342892056,-3.90625,18.071785790982563
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.375,0.21875,0.4375,0.21875,0.4375,0.25,0.375,0.25,0.75,0.59375,0.8125,0.59375,0.8125,0.625,0.75,0.625,0.75,0.5625,0.8125,0.5625,0.8125,0.59375,0.75,0.59375,0.4375,0.21875,0.5,0.21875,0.5,0.25,0.4375,0.25,0.0625,0.40625,0,0.40625,0,0.34375,0.0625,0.34375,0.65625,0.9375,0.59375,0.9375,0.59375,1,0.65625,1
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 14890554, "Geometry::cube_4", "Mesh" {
+		Vertices: *24 {
+			a: 35.97573709664441,5.468749999999998,9.374999999999996,35.97573709664441,5.468749999999998,-1.5625000000000027,35.97573709664441,-3.90625,9.374999999999996,35.97573709664441,-3.90625,-1.5625000000000027,25.038237096644412,5.468749999999998,-1.5625000000000027,25.038237096644412,5.468749999999998,9.374999999999996,25.038237096644412,-3.90625,-1.5625000000000027,25.038237096644412,-3.90625,9.374999999999996
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.75,0.4375,0.8125,0.4375,0.8125,0.46875,0.75,0.46875,0.5625,0.21875,0.625,0.21875,0.625,0.25,0.5625,0.25,0.75,0.40625,0.8125,0.40625,0.8125,0.4375,0.75,0.4375,0.75,0.375,0.8125,0.375,0.8125,0.40625,0.75,0.40625,0.1875,0.40625,0.125,0.40625,0.125,0.34375,0.1875,0.34375,0.65625,0.8125,0.59375,0.8125,0.59375,0.875,0.65625,0.875
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 19036099, "Geometry::cube_9", "Mesh" {
+		Vertices: *24 {
+			a: -29.060259342892056,7.031249999999998,18.071785790982563,-29.060259342892056,7.031249999999998,7.134285790982564,-29.060259342892056,-3.90625,18.071785790982563,-29.060259342892056,-3.90625,7.134285790982564,-39.99775934289206,7.031249999999998,7.134285790982564,-39.99775934289206,7.031249999999998,18.071785790982563,-39.99775934289206,-3.90625,7.134285790982564,-39.99775934289206,-3.90625,18.071785790982563
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.4375,0.3125,0.5,0.3125,0.5,0.375,0.4375,0.375,0.625,0.5,0.6875,0.5,0.6875,0.5625,0.625,0.5625,0.5,0.3125,0.5625,0.3125,0.5625,0.375,0.5,0.375,0.625,0.4375,0.6875,0.4375,0.6875,0.5,0.625,0.5,0.625,0.375,0.5625,0.375,0.5625,0.3125,0.625,0.3125,0.6875,0.375,0.625,0.375,0.625,0.4375,0.6875,0.4375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 25491610, "Geometry::cube_11", "Mesh" {
+		Vertices: *24 {
+			a: -25.038237096644412,5.468749999999998,9.374999999999996,-25.038237096644412,5.468749999999998,-1.5625000000000027,-25.038237096644412,-3.90625,9.374999999999996,-25.038237096644412,-3.90625,-1.5625000000000027,-35.97573709664441,5.468749999999998,-1.5625000000000027,-35.97573709664441,5.468749999999998,9.374999999999996,-35.97573709664441,-3.90625,-1.5625000000000027,-35.97573709664441,-3.90625,9.374999999999996
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.78125,0.65625,0.84375,0.65625,0.84375,0.6875,0.78125,0.6875,0.78125,0.625,0.84375,0.625,0.84375,0.65625,0.78125,0.65625,0.375,0.1875,0.4375,0.1875,0.4375,0.21875,0.375,0.21875,0.4375,0.1875,0.5,0.1875,0.5,0.21875,0.4375,0.21875,0.71875,1,0.65625,1,0.65625,0.9375,0.71875,0.9375,0.125,0.28125,0.0625,0.28125,0.0625,0.34375,0.125,0.34375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 28525747, "Geometry::Mianbody_1", "Mesh" {
+		Vertices: *24 {
+			a: 25,28.125,25,25,28.125,-25,25,0,25,25,0,-25,-25,28.125,-25,-25,28.125,25,-25,0,-25,-25,0,25
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.25,0.84375,0.5,0.84375,0.5,1,0.25,1,0.25,0.6875,0.5,0.6875,0.5,0.84375,0.25,0.84375,0.25,0.53125,0.5,0.53125,0.5,0.6875,0.25,0.6875,0.25,0.375,0.5,0.375,0.5,0.53125,0.25,0.53125,0.25,1,0,1,0,0.75,0.25,0.75,0.25,0.5,0,0.5,0,0.75,0.25,0.75
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 32173755, "Geometry::cube_23", "Mesh" {
+		Vertices: *24 {
+			a: 31.789495429807513,2.3437500000000004,-7.1906529231074545,31.789495429807513,2.3437500000000004,-18.128152923107454,31.789495429807513,-3.90625,-7.1906529231074545,31.789495429807513,-3.90625,-18.128152923107454,20.851995429807513,2.3437500000000004,-18.128152923107454,20.851995429807513,2.3437500000000004,-7.1906529231074545,20.851995429807513,-3.90625,-18.128152923107454,20.851995429807513,-3.90625,-7.1906529231074545
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.84375,0.75,0.90625,0.75,0.90625,0.78125,0.84375,0.78125,0.25,0.125,0.3125,0.125,0.3125,0.15625,0.25,0.15625,0.84375,0.71875,0.90625,0.71875,0.90625,0.75,0.84375,0.75,0.84375,0.6875,0.90625,0.6875,0.90625,0.71875,0.84375,0.71875,0.125,0.28125,0.0625,0.28125,0.0625,0.21875,0.125,0.21875,0.78125,0.875,0.71875,0.875,0.71875,0.9375,0.78125,0.9375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 33601749, "Geometry::cube_6", "Mesh" {
+		Vertices: *24 {
+			a: 37.28803816706206,3.90625,6.775591762333693,37.28803816706206,3.90625,-4.161908237666307,37.28803816706206,-3.90625,6.775591762333693,37.28803816706206,-3.90625,-4.161908237666307,26.350538167062066,3.90625,-4.161908237666307,26.350538167062066,3.90625,6.775591762333693,26.350538167062066,-3.90625,-4.161908237666307,26.350538167062066,-3.90625,6.775591762333693
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.75,0.28125,0.8125,0.28125,0.8125,0.3125,0.75,0.3125,0.75,0.25,0.8125,0.25,0.8125,0.28125,0.75,0.28125,0.75,0.21875,0.8125,0.21875,0.8125,0.25,0.75,0.25,0,0.1875,0.0625,0.1875,0.0625,0.21875,0,0.21875,0.65625,0.6875,0.59375,0.6875,0.59375,0.625,0.65625,0.625,0.25,0.3125,0.1875,0.3125,0.1875,0.375,0.25,0.375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 36040819, "Geometry::cube_10", "Mesh" {
+		Vertices: *24 {
+			a: -14.291415517730355,2.3437500000000004,30.442952561087218,-14.291415517730355,2.3437500000000004,19.505452561087218,-14.291415517730355,-3.90625,30.442952561087218,-14.291415517730355,-3.90625,19.505452561087218,-25.228915517730353,2.3437500000000004,19.505452561087218,-25.228915517730353,2.3437500000000004,30.442952561087218,-25.228915517730353,-3.90625,19.505452561087218,-25.228915517730353,-3.90625,30.442952561087218
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.78125,0.78125,0.84375,0.78125,0.84375,0.8125,0.78125,0.8125,0.78125,0.75,0.84375,0.75,0.84375,0.78125,0.78125,0.78125,0.78125,0.71875,0.84375,0.71875,0.84375,0.75,0.78125,0.75,0.78125,0.6875,0.84375,0.6875,0.84375,0.71875,0.78125,0.71875,0.6875,0.375,0.625,0.375,0.625,0.3125,0.6875,0.3125,0.0625,0.28125,0,0.28125,0,0.34375,0.0625,0.34375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 36879990, "Geometry::cube_18", "Mesh" {
+		Vertices: *24 {
+			a: -26.350538167062066,3.90625,6.775591762333693,-26.350538167062066,3.90625,-4.161908237666307,-26.350538167062066,-3.90625,6.775591762333693,-26.350538167062066,-3.90625,-4.161908237666307,-37.28803816706206,3.90625,-4.161908237666307,-37.28803816706206,3.90625,6.775591762333693,-37.28803816706206,-3.90625,-4.161908237666307,-37.28803816706206,-3.90625,6.775591762333693
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.8125,0.34375,0.875,0.34375,0.875,0.375,0.8125,0.375,0.8125,0.3125,0.875,0.3125,0.875,0.34375,0.8125,0.34375,0.6875,0.15625,0.75,0.15625,0.75,0.1875,0.6875,0.1875,0.8125,0.28125,0.875,0.28125,0.875,0.3125,0.8125,0.3125,0.75,0.5625,0.6875,0.5625,0.6875,0.5,0.75,0.5,0.5625,0.25,0.5,0.25,0.5,0.3125,0.5625,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 37157986, "Geometry::cube_1", "Mesh" {
+		Vertices: *24 {
+			a: 6.25,45.3125,3.125,6.25,45.3125,-6.25,6.25,18.75,3.125,6.25,18.75,-6.25,-3.125,45.3125,-6.25,-3.125,45.3125,3.125,-3.125,18.75,-6.25,-3.125,18.75,3.125
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.1875,0.375,0.25,0.375,0.25,0.5,0.1875,0.5,0.5,0.5,0.5625,0.5,0.5625,0.625,0.5,0.625,0.5,0.375,0.5625,0.375,0.5625,0.5,0.5,0.5,0.5625,0.5,0.625,0.5,0.625,0.625,0.5625,0.625,0.625,0.5,0.5625,0.5,0.5625,0.4375,0.625,0.4375,0.625,0.375,0.5625,0.375,0.5625,0.4375,0.625,0.4375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 37429755, "Geometry::cube_3", "Mesh" {
+		Vertices: *24 {
+			a: 25.228915517730353,2.3437500000000004,30.442952561087218,25.228915517730353,2.3437500000000004,19.505452561087218,25.228915517730353,-3.90625,30.442952561087218,25.228915517730353,-3.90625,19.505452561087218,14.291415517730355,2.3437500000000004,19.505452561087218,14.291415517730355,2.3437500000000004,30.442952561087218,14.291415517730355,-3.90625,19.505452561087218,14.291415517730355,-3.90625,30.442952561087218
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.75,0.53125,0.8125,0.53125,0.8125,0.5625,0.75,0.5625,0.75,0.5,0.8125,0.5,0.8125,0.53125,0.75,0.53125,0.5,0.21875,0.5625,0.21875,0.5625,0.25,0.5,0.25,0.75,0.46875,0.8125,0.46875,0.8125,0.5,0.75,0.5,0.125,0.40625,0.0625,0.40625,0.0625,0.34375,0.125,0.34375,0.65625,0.875,0.59375,0.875,0.59375,0.9375,0.65625,0.9375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 38821853, "Geometry::cube_20", "Mesh" {
+		Vertices: *24 {
+			a: 35.97573709664441,4.218749999999999,-17.1875,35.97573709664441,4.218749999999999,-28.125,35.97573709664441,-3.90625,-17.1875,35.97573709664441,-3.90625,-28.125,25.038237096644412,4.218749999999999,-28.125,25.038237096644412,4.218749999999999,-17.1875,25.038237096644412,-3.90625,-28.125,25.038237096644412,-3.90625,-17.1875
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.8125,0.15625,0.875,0.15625,0.875,0.1875,0.8125,0.1875,0,0.125,0.0625,0.125,0.0625,0.15625,0,0.15625,0.84375,0.96875,0.90625,0.96875,0.90625,1,0.84375,1,0.84375,0.9375,0.90625,0.9375,0.90625,0.96875,0.84375,0.96875,0.75,0.4375,0.6875,0.4375,0.6875,0.375,0.75,0.375,0.6875,0.25,0.625,0.25,0.625,0.3125,0.6875,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 41862436, "Geometry::cube_16", "Mesh" {
+		Vertices: *24 {
+			a: -14.291415517730355,2.3437500000000004,30.442952561087218,-14.291415517730355,2.3437500000000004,19.505452561087218,-14.291415517730355,-3.90625,30.442952561087218,-14.291415517730355,-3.90625,19.505452561087218,-25.228915517730353,2.3437500000000004,19.505452561087218,-25.228915517730353,2.3437500000000004,30.442952561087218,-25.228915517730353,-3.90625,19.505452561087218,-25.228915517730353,-3.90625,30.442952561087218
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.8125,0.5,0.875,0.5,0.875,0.53125,0.8125,0.53125,0.5,0.15625,0.5625,0.15625,0.5625,0.1875,0.5,0.1875,0.8125,0.46875,0.875,0.46875,0.875,0.5,0.8125,0.5,0.8125,0.4375,0.875,0.4375,0.875,0.46875,0.8125,0.46875,0.375,0.3125,0.3125,0.3125,0.3125,0.25,0.375,0.25,0.4375,0.25,0.375,0.25,0.375,0.3125,0.4375,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 54465419, "Geometry::cube_8", "Mesh" {
+		Vertices: *24 {
+			a: -25.038237096644412,5.468749999999998,-17.1875,-25.038237096644412,5.468749999999998,-28.125,-25.038237096644412,-3.90625,-17.1875,-25.038237096644412,-3.90625,-28.125,-35.97573709664441,5.468749999999998,-28.125,-35.97573709664441,5.468749999999998,-17.1875,-35.97573709664441,-3.90625,-28.125,-35.97573709664441,-3.90625,-17.1875
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.78125,0.875,0.84375,0.875,0.84375,0.90625,0.78125,0.90625,0.125,0.1875,0.1875,0.1875,0.1875,0.21875,0.125,0.21875,0.78125,0.84375,0.84375,0.84375,0.84375,0.875,0.78125,0.875,0.78125,0.8125,0.84375,0.8125,0.84375,0.84375,0.78125,0.84375,0.4375,0.375,0.375,0.375,0.375,0.3125,0.4375,0.3125,0.6875,0.5625,0.625,0.5625,0.625,0.625,0.6875,0.625
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 57731809, "Geometry::cube_32", "Mesh" {
+		Vertices: *24 {
+			a: -24.41323709664441,6.093749999999999,-16.562500000000004,-24.41323709664441,6.093749999999999,-28.749999999999996,-24.41323709664441,-4.531249999999999,-16.562500000000004,-24.41323709664441,-4.531249999999999,-28.749999999999996,-36.60073709664441,6.093749999999999,-28.749999999999996,-36.60073709664441,6.093749999999999,-16.562500000000004,-36.60073709664441,-4.531249999999999,-28.749999999999996,-36.60073709664441,-4.531249999999999,-16.562500000000004
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.78125,0.875,0.84375,0.875,0.84375,0.90625,0.78125,0.90625,0.125,0.1875,0.1875,0.1875,0.1875,0.21875,0.125,0.21875,0.78125,0.84375,0.84375,0.84375,0.84375,0.875,0.78125,0.875,0.78125,0.8125,0.84375,0.8125,0.84375,0.84375,0.78125,0.84375,0.4375,0.375,0.375,0.375,0.375,0.3125,0.4375,0.3125,0.6875,0.5625,0.625,0.5625,0.625,0.625,0.6875,0.625
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 59143041, "Geometry::cube_28", "Mesh" {
+		Vertices: *24 {
+			a: 35.97573709664441,5.468749999999998,-17.187500000000004,35.97573709664441,5.468749999999998,-28.125,35.97573709664441,-3.90625,-17.187500000000004,35.97573709664441,-3.90625,-28.125,25.038237096644412,5.468749999999998,-28.125,25.038237096644412,5.468749999999998,-17.187500000000004,25.038237096644412,-3.90625,-28.125,25.038237096644412,-3.90625,-17.187500000000004
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.78125,0.96875,0.84375,0.96875,0.84375,1,0.78125,1,0.78125,0.9375,0.84375,0.9375,0.84375,0.96875,0.78125,0.96875,0.0625,0.1875,0.125,0.1875,0.125,0.21875,0.0625,0.21875,0.78125,0.90625,0.84375,0.90625,0.84375,0.9375,0.78125,0.9375,0.3125,0.375,0.25,0.375,0.25,0.3125,0.3125,0.3125,0.375,0.3125,0.3125,0.3125,0.3125,0.375,0.375,0.375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 59380611, "Geometry::cube_35", "Mesh" {
+		Vertices: *24 {
+			a: -25.66323709664441,4.843749999999998,-17.812499999999996,-25.66323709664441,4.843749999999998,-27.5,-25.66323709664441,-3.2812499999999996,-17.812499999999996,-25.66323709664441,-3.2812499999999996,-27.5,-35.350737096644416,4.843749999999998,-27.5,-35.350737096644416,4.843749999999998,-17.812499999999996,-35.350737096644416,-3.2812499999999996,-27.5,-35.350737096644416,-3.2812499999999996,-17.812499999999996
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.1875,0.15625,0.25,0.15625,0.25,0.1875,0.1875,0.1875,0.25,0.15625,0.3125,0.15625,0.3125,0.1875,0.25,0.1875,0.3125,0.15625,0.375,0.15625,0.375,0.1875,0.3125,0.1875,0.375,0.15625,0.4375,0.15625,0.4375,0.1875,0.375,0.1875,0.71875,0.75,0.65625,0.75,0.65625,0.6875,0.71875,0.6875,0.71875,0.625,0.65625,0.625,0.65625,0.6875,0.71875,0.6875
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 59518086, "Geometry::cube", "Mesh" {
+		Vertices: *24 {
+			a: 10.9375,60.9375,7.8125,10.9375,60.9375,-10.9375,10.9375,42.1875,7.8125,10.9375,42.1875,-10.9375,-7.8125,60.9375,-10.9375,-7.8125,60.9375,7.8125,-7.8125,42.1875,-10.9375,-7.8125,42.1875,7.8125
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0,0.40625,0.09375,0.40625,0.09375,0.5,0,0.5,0.5,0.90625,0.59375,0.90625,0.59375,1,0.5,1,0.09375,0.40625,0.1875,0.40625,0.1875,0.5,0.09375,0.5,0.5,0.8125,0.59375,0.8125,0.59375,0.90625,0.5,0.90625,0.59375,0.8125,0.5,0.8125,0.5,0.71875,0.59375,0.71875,0.59375,0.625,0.5,0.625,0.5,0.71875,0.59375,0.71875
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 60925561, "Geometry::cube_37", "Mesh" {
+		Vertices: *24 {
+			a: -29.060259342892056,4.218749999999999,18.071785790982563,-29.060259342892056,4.218749999999999,7.134285790982564,-29.060259342892056,-3.90625,18.071785790982563,-29.060259342892056,-3.90625,7.134285790982564,-39.99775934289206,4.218749999999999,7.134285790982564,-39.99775934289206,4.218749999999999,18.071785790982563,-39.99775934289206,-3.90625,7.134285790982564,-39.99775934289206,-3.90625,18.071785790982563
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.8125,0.59375,0.875,0.59375,0.875,0.625,0.8125,0.625,0.8125,0.5625,0.875,0.5625,0.875,0.59375,0.8125,0.59375,0.4375,0.15625,0.5,0.15625,0.5,0.1875,0.4375,0.1875,0.8125,0.53125,0.875,0.53125,0.875,0.5625,0.8125,0.5625,0.25,0.3125,0.1875,0.3125,0.1875,0.25,0.25,0.25,0.3125,0.25,0.25,0.25,0.25,0.3125,0.3125,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 63413227, "Geometry::cube_26", "Mesh" {
+		Vertices: *24 {
+			a: 39.99775934289206,5.468749999999998,18.071785790982563,39.99775934289206,5.468749999999998,7.134285790982562,39.99775934289206,-3.90625,18.071785790982563,39.99775934289206,-3.90625,7.134285790982562,29.060259342892056,5.468749999999998,7.134285790982562,29.060259342892056,5.468749999999998,18.071785790982563,29.060259342892056,-3.90625,7.134285790982562,29.060259342892056,-3.90625,18.071785790982563
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.375,0.21875,0.4375,0.21875,0.4375,0.25,0.375,0.25,0.75,0.59375,0.8125,0.59375,0.8125,0.625,0.75,0.625,0.75,0.5625,0.8125,0.5625,0.8125,0.59375,0.75,0.59375,0.4375,0.21875,0.5,0.21875,0.5,0.25,0.4375,0.25,0.0625,0.40625,0,0.40625,0,0.34375,0.0625,0.34375,0.65625,0.9375,0.59375,0.9375,0.59375,1,0.65625,1
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 64206087, "Geometry::cube_24", "Mesh" {
+		Vertices: *24 {
+			a: 25.228915517730353,2.3437500000000004,30.442952561087218,25.228915517730353,2.3437500000000004,19.505452561087218,25.228915517730353,-3.90625,30.442952561087218,25.228915517730353,-3.90625,19.505452561087218,14.291415517730355,2.3437500000000004,19.505452561087218,14.291415517730355,2.3437500000000004,30.442952561087218,14.291415517730355,-3.90625,19.505452561087218,14.291415517730355,-3.90625,30.442952561087218
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.3125,0.125,0.375,0.125,0.375,0.15625,0.3125,0.15625,0.84375,0.65625,0.90625,0.65625,0.90625,0.6875,0.84375,0.6875,0.84375,0.625,0.90625,0.625,0.90625,0.65625,0.84375,0.65625,0.375,0.125,0.4375,0.125,0.4375,0.15625,0.375,0.15625,0.1875,0.28125,0.125,0.28125,0.125,0.21875,0.1875,0.21875,0.78125,0.8125,0.71875,0.8125,0.71875,0.875,0.78125,0.875
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 64935974, "Geometry::cube_21", "Mesh" {
+		Vertices: *24 {
+			a: 37.28803816706206,3.90625,6.775591762333693,37.28803816706206,3.90625,-4.161908237666307,37.28803816706206,-3.90625,6.775591762333693,37.28803816706206,-3.90625,-4.161908237666307,26.350538167062066,3.90625,-4.161908237666307,26.350538167062066,3.90625,6.775591762333693,26.350538167062066,-3.90625,-4.161908237666307,26.350538167062066,-3.90625,6.775591762333693
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.0625,0.125,0.125,0.125,0.125,0.15625,0.0625,0.15625,0.84375,0.90625,0.90625,0.90625,0.90625,0.9375,0.84375,0.9375,0.84375,0.875,0.90625,0.875,0.90625,0.90625,0.84375,0.90625,0.125,0.125,0.1875,0.125,0.1875,0.15625,0.125,0.15625,0.75,0.375,0.6875,0.375,0.6875,0.3125,0.75,0.3125,0.75,0.25,0.6875,0.25,0.6875,0.3125,0.75,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 73879711, "Geometry::cube_34", "Mesh" {
+		Vertices: *24 {
+			a: -29.060259342892056,7.031249999999998,18.071785790982563,-29.060259342892056,7.031249999999998,7.134285790982564,-29.060259342892056,-3.90625,18.071785790982563,-29.060259342892056,-3.90625,7.134285790982564,-39.99775934289206,7.031249999999998,7.134285790982564,-39.99775934289206,7.031249999999998,18.071785790982563,-39.99775934289206,-3.90625,7.134285790982564,-39.99775934289206,-3.90625,18.071785790982563
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.4375,0.3125,0.5,0.3125,0.5,0.375,0.4375,0.375,0.625,0.5,0.6875,0.5,0.6875,0.5625,0.625,0.5625,0.5,0.3125,0.5625,0.3125,0.5625,0.375,0.5,0.375,0.625,0.4375,0.6875,0.4375,0.6875,0.5,0.625,0.5,0.625,0.375,0.5625,0.375,0.5625,0.3125,0.625,0.3125,0.6875,0.375,0.625,0.375,0.625,0.4375,0.6875,0.4375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 76153014, "Geometry::cube_31", "Mesh" {
+		Vertices: *24 {
+			a: 35.97573709664441,4.218749999999999,-17.187500000000004,35.97573709664441,4.218749999999999,-28.125,35.97573709664441,-3.90625,-17.187500000000004,35.97573709664441,-3.90625,-28.125,25.038237096644412,4.218749999999999,-28.125,25.038237096644412,4.218749999999999,-17.187500000000004,25.038237096644412,-3.90625,-28.125,25.038237096644412,-3.90625,-17.187500000000004
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.8125,0.15625,0.875,0.15625,0.875,0.1875,0.8125,0.1875,0,0.125,0.0625,0.125,0.0625,0.15625,0,0.15625,0.84375,0.96875,0.90625,0.96875,0.90625,1,0.84375,1,0.84375,0.9375,0.90625,0.9375,0.90625,0.96875,0.84375,0.96875,0.75,0.4375,0.6875,0.4375,0.6875,0.375,0.75,0.375,0.6875,0.25,0.625,0.25,0.625,0.3125,0.6875,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 80563785, "Geometry::cube_13", "Mesh" {
+		Vertices: *24 {
+			a: -20.851995429807513,2.3437500000000004,-7.1906529231074545,-20.851995429807513,2.3437500000000004,-18.128152923107454,-20.851995429807513,-3.90625,-7.1906529231074545,-20.851995429807513,-3.90625,-18.128152923107454,-31.789495429807513,2.3437500000000004,-18.128152923107454,-31.789495429807513,2.3437500000000004,-7.1906529231074545,-31.789495429807513,-3.90625,-18.128152923107454,-31.789495429807513,-3.90625,-7.1906529231074545
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.75,0.1875,0.8125,0.1875,0.8125,0.21875,0.75,0.21875,0,0.15625,0.0625,0.15625,0.0625,0.1875,0,0.1875,0.0625,0.15625,0.125,0.15625,0.125,0.1875,0.0625,0.1875,0.125,0.15625,0.1875,0.15625,0.1875,0.1875,0.125,0.1875,0.71875,0.875,0.65625,0.875,0.65625,0.8125,0.71875,0.8125,0.71875,0.75,0.65625,0.75,0.65625,0.8125,0.71875,0.8125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 82112993, "Geometry::cube_30", "Mesh" {
+		Vertices: *24 {
+			a: 35.97573709664441,5.468749999999998,9.375,35.97573709664441,5.468749999999998,-1.5625,35.97573709664441,-3.90625,9.375,35.97573709664441,-3.90625,-1.5625,25.038237096644412,5.468749999999998,-1.5625,25.038237096644412,5.468749999999998,9.375,25.038237096644412,-3.90625,-1.5625,25.038237096644412,-3.90625,9.375
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.84375,0.84375,0.90625,0.84375,0.90625,0.875,0.84375,0.875,0.84375,0.8125,0.90625,0.8125,0.90625,0.84375,0.84375,0.84375,0.1875,0.125,0.25,0.125,0.25,0.15625,0.1875,0.15625,0.84375,0.78125,0.90625,0.78125,0.90625,0.8125,0.84375,0.8125,0.0625,0.28125,0,0.28125,0,0.21875,0.0625,0.21875,0.78125,0.9375,0.71875,0.9375,0.71875,1,0.78125,1
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 82786047, "Geometry::cube_38", "Mesh" {
+		Vertices: *24 {
+			a: -25.66323709664441,-1.406250000000001,-17.812499999999996,-25.66323709664441,-1.406250000000001,-33.75,-25.66323709664441,-3.2812499999999996,-17.812499999999996,-25.66323709664441,-3.2812499999999996,-33.75,-41.600737096644416,-1.406250000000001,-33.75,-41.600737096644416,-1.406250000000001,-17.812499999999996,-41.600737096644416,-3.2812499999999996,-33.75,-41.600737096644416,-3.2812499999999996,-17.812499999999996
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.1875,0.15625,0.25,0.15625,0.25,0.1875,0.1875,0.1875,0.25,0.15625,0.3125,0.15625,0.3125,0.1875,0.25,0.1875,0.3125,0.15625,0.375,0.15625,0.375,0.1875,0.3125,0.1875,0.375,0.15625,0.4375,0.15625,0.4375,0.1875,0.375,0.1875,0.71875,0.75,0.65625,0.75,0.65625,0.6875,0.71875,0.6875,0.71875,0.625,0.65625,0.625,0.65625,0.6875,0.71875,0.6875
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 85640583, "Geometry::cube_19", "Mesh" {
+		Vertices: *24 {
+			a: -20.851995429807513,2.3437500000000004,-7.1906529231074545,-20.851995429807513,2.3437500000000004,-18.128152923107454,-20.851995429807513,-3.90625,-7.1906529231074545,-20.851995429807513,-3.90625,-18.128152923107454,-31.789495429807513,2.3437500000000004,-18.128152923107454,-31.789495429807513,2.3437500000000004,-7.1906529231074545,-31.789495429807513,-3.90625,-18.128152923107454,-31.789495429807513,-3.90625,-7.1906529231074545
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.8125,0.25,0.875,0.25,0.875,0.28125,0.8125,0.28125,0.75,0.15625,0.8125,0.15625,0.8125,0.1875,0.75,0.1875,0.8125,0.21875,0.875,0.21875,0.875,0.25,0.8125,0.25,0.8125,0.1875,0.875,0.1875,0.875,0.21875,0.8125,0.21875,0.75,0.5,0.6875,0.5,0.6875,0.4375,0.75,0.4375,0.625,0.25,0.5625,0.25,0.5625,0.3125,0.625,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 85724371, "Geometry::cube_29", "Mesh" {
+		Vertices: *24 {
+			a: 39.99775934289206,7.031249999999998,18.071785790982563,39.99775934289206,7.031249999999998,7.134285790982564,39.99775934289206,-3.90625,18.071785790982563,39.99775934289206,-3.90625,7.134285790982564,29.060259342892056,7.031249999999998,7.134285790982564,29.060259342892056,7.031249999999998,18.071785790982563,29.060259342892056,-3.90625,7.134285790982564,29.060259342892056,-3.90625,18.071785790982563
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.71875,0.75,0.78125,0.75,0.78125,0.8125,0.71875,0.8125,0.71875,0.6875,0.78125,0.6875,0.78125,0.75,0.71875,0.75,0.71875,0.625,0.78125,0.625,0.78125,0.6875,0.71875,0.6875,0.1875,0.1875,0.25,0.1875,0.25,0.25,0.1875,0.25,0.3125,0.25,0.25,0.25,0.25,0.1875,0.3125,0.1875,0.375,0.1875,0.3125,0.1875,0.3125,0.25,0.375,0.25
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 89593800, "Geometry::cube_12", "Mesh" {
+		Vertices: *24 {
+			a: -26.350538167062066,3.90625,6.775591762333693,-26.350538167062066,3.90625,-4.161908237666307,-26.350538167062066,-3.90625,6.775591762333693,-26.350538167062066,-3.90625,-4.161908237666307,-37.28803816706206,3.90625,-4.161908237666307,-37.28803816706206,3.90625,6.775591762333693,-37.28803816706206,-3.90625,-4.161908237666307,-37.28803816706206,-3.90625,6.775591762333693
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.5,0.1875,0.5625,0.1875,0.5625,0.21875,0.5,0.21875,0.5625,0.1875,0.625,0.1875,0.625,0.21875,0.5625,0.21875,0.625,0.1875,0.6875,0.1875,0.6875,0.21875,0.625,0.21875,0.6875,0.1875,0.75,0.1875,0.75,0.21875,0.6875,0.21875,0.71875,0.9375,0.65625,0.9375,0.65625,0.875,0.71875,0.875,0.1875,0.28125,0.125,0.28125,0.125,0.34375,0.1875,0.34375
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 90193763, "Geometry::cube_14", "Mesh" {
+		Vertices: *24 {
+			a: -25.038237096644412,5.468749999999998,-17.1875,-25.038237096644412,5.468749999999998,-28.125,-25.038237096644412,-3.90625,-17.1875,-25.038237096644412,-3.90625,-28.125,-35.97573709664441,5.468749999999998,-28.125,-35.97573709664441,5.468749999999998,-17.1875,-35.97573709664441,-3.90625,-28.125,-35.97573709664441,-3.90625,-17.1875
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.1875,0.15625,0.25,0.15625,0.25,0.1875,0.1875,0.1875,0.25,0.15625,0.3125,0.15625,0.3125,0.1875,0.25,0.1875,0.3125,0.15625,0.375,0.15625,0.375,0.1875,0.3125,0.1875,0.375,0.15625,0.4375,0.15625,0.4375,0.1875,0.375,0.1875,0.71875,0.75,0.65625,0.75,0.65625,0.6875,0.71875,0.6875,0.71875,0.625,0.65625,0.625,0.65625,0.6875,0.71875,0.6875
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 92218832, "Geometry::cube_27", "Mesh" {
+		Vertices: *24 {
+			a: 34.72573709664441,4.218749999999999,8.124999999999996,34.72573709664441,4.218749999999999,-0.31250000000000305,34.72573709664441,-2.656249999999999,8.124999999999996,34.72573709664441,-2.656249999999999,-0.31250000000000305,26.288237096644412,4.218749999999999,-0.31250000000000305,26.288237096644412,4.218749999999999,8.124999999999996,26.288237096644412,-2.656249999999999,-0.31250000000000305,26.288237096644412,-2.656249999999999,8.124999999999996
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.75,0.4375,0.8125,0.4375,0.8125,0.46875,0.75,0.46875,0.5625,0.21875,0.625,0.21875,0.625,0.25,0.5625,0.25,0.75,0.40625,0.8125,0.40625,0.8125,0.4375,0.75,0.4375,0.75,0.375,0.8125,0.375,0.8125,0.40625,0.75,0.40625,0.1875,0.40625,0.125,0.40625,0.125,0.34375,0.1875,0.34375,0.65625,0.8125,0.59375,0.8125,0.59375,0.875,0.65625,0.875
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 93686178, "Geometry::cube_15", "Mesh" {
+		Vertices: *24 {
+			a: -29.060259342892056,4.218749999999999,18.071785790982563,-29.060259342892056,4.218749999999999,7.134285790982564,-29.060259342892056,-3.90625,18.071785790982563,-29.060259342892056,-3.90625,7.134285790982564,-39.99775934289206,4.218749999999999,7.134285790982564,-39.99775934289206,4.218749999999999,18.071785790982563,-39.99775934289206,-3.90625,7.134285790982564,-39.99775934289206,-3.90625,18.071785790982563
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.8125,0.59375,0.875,0.59375,0.875,0.625,0.8125,0.625,0.8125,0.5625,0.875,0.5625,0.875,0.59375,0.8125,0.59375,0.4375,0.15625,0.5,0.15625,0.5,0.1875,0.4375,0.1875,0.8125,0.53125,0.875,0.53125,0.875,0.5625,0.8125,0.5625,0.25,0.3125,0.1875,0.3125,0.1875,0.25,0.25,0.25,0.3125,0.25,0.25,0.25,0.25,0.3125,0.3125,0.3125
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Geometry: 98742683, "Geometry::cube_22", "Mesh" {
+		Vertices: *24 {
+			a: 35.97573709664441,5.468749999999998,9.374999999999996,35.97573709664441,5.468749999999998,-1.5625000000000027,35.97573709664441,-3.90625,9.374999999999996,35.97573709664441,-3.90625,-1.5625000000000027,25.038237096644412,5.468749999999998,-1.5625000000000027,25.038237096644412,5.468749999999998,9.374999999999996,25.038237096644412,-3.90625,-1.5625000000000027,25.038237096644412,-3.90625,9.374999999999996
+		}
+		PolygonVertexIndex: *24 {
+			a: 3,6,4,-2,2,3,1,-1,7,2,0,-6,6,7,5,-5,5,0,1,-5,6,3,2,-8
+		}
+		GeometryVersion: 124
+		LayerElementNormal: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygon"
+			ReferenceInformationType: "Direct"
+			Normals: *18 {
+				a: 0,0,-1,1,0,0,0,0,1,-1,0,0,0,1,0,0,-1,0
+			}
+		}
+		LayerElementUV: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "ByPolygonVertex"
+			ReferenceInformationType: "Direct"
+			UV: *48 {
+				a: 0.84375,0.84375,0.90625,0.84375,0.90625,0.875,0.84375,0.875,0.84375,0.8125,0.90625,0.8125,0.90625,0.84375,0.84375,0.84375,0.1875,0.125,0.25,0.125,0.25,0.15625,0.1875,0.15625,0.84375,0.78125,0.90625,0.78125,0.90625,0.8125,0.84375,0.8125,0.0625,0.28125,0,0.28125,0,0.21875,0.0625,0.21875,0.78125,0.9375,0.71875,0.9375,0.71875,1,0.78125,1
+			}
+		}
+		LayerElementMaterial: 0 {
+			Version: 101
+			Name: ""
+			MappingInformationType: "AllSame"
+			ReferenceInformationType: "IndexToDirect"
+			Materials: *1 {
+				a: 0
+			}
+		}
+		Layer: 0 {
+			Version: 100
+			LayerElement:  {
+				Type: "LayerElementNormal"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementMaterial"
+				TypedIndex: 0
+			}
+			LayerElement:  {
+				Type: "LayerElementUV"
+				TypedIndex: 0
+			}
+		}
+	}
+	Model: 35578887, "Model::Dirt", "Null" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,2.0312500000000004,-0.24141952685542561
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-90,0
+			P: "RotationOrder", "enum", "", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 1871387, "Model::All", "Null" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-90,0
+			P: "RotationOrder", "enum", "", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 30961374, "Model::Sign", "Null" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-1.5625,4.6875,1.5625
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 82843829, "Model::Mianbody", "Null" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,3.125,0
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 8285636, "Model::Small_Dirt", "Null" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-90,0
+			P: "RotationOrder", "enum", "", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 11156820, "Model::Mianbody_1", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 84245617, "Model::cube", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 5164686, "Model::cube_1", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 43254208, "Model::cube_2", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-18,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 57221585, "Model::cube_3", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,27,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 41433451, "Model::cube_4", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 81622209, "Model::cube_5", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-18,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 96636330, "Model::cube_6", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,27,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 42819962, "Model::cube_7", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 50168545, "Model::cube_8", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 7073325, "Model::cube_9", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,18,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 59167703, "Model::cube_10", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-27,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 38068961, "Model::cube_11", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 7621063, "Model::cube_12", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-27,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 96539892, "Model::cube_13", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,18,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 39650684, "Model::cube_14", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,90,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 30331304, "Model::cube_15", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",180,71.9999999999999,180
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 40231147, "Model::cube_16", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,62.99999999999999,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 40931740, "Model::cube_17", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,90,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 67705187, "Model::cube_18", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,62.99999999999999,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 49866009, "Model::cube_19", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",180,71.9999999999999,180
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 24603578, "Model::cube_20", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,90,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 53316256, "Model::cube_21", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",180,63.000000000000064,180
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 32465032, "Model::cube_22", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,90,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 46909517, "Model::cube_23", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,72.00000000000001,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 27490715, "Model::cube_24", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",180,63.000000000000064,180
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 59112971, "Model::cube_25", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,-1.0408340855860843e-15,1.3877787807814457e-15
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,72.00000000000001,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 44711469, "Model::cube_26", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-18.75,2.031249999999999,-12.741419526855424
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,-18,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 43899513, "Model::cube_27", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-21.875,2.031249999999999,-0.24141952685542423
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 58866736, "Model::cube_28", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-18.75,2.031249999999999,18.508580473144576
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 87915560, "Model::cube_29", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-18.75,2.031249999999999,18.508580473144576
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,72.00000000000001,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 66392573, "Model::cube_30", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-15.625,2.031249999999999,21.633580473144576
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,90,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 9907447, "Model::cube_31", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",18.75,2.031249999999999,24.758580473144576
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,90,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 70298029, "Model::cube_32", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",25,2.031249999999999,37.258580473144576
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 38182615, "Model::cube_33", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",25,2.031249999999999,6.008580473144575
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,0,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 70607423, "Model::cube_34", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",18.75,2.031249999999999,-18.991419526855424
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,18,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 20070143, "Model::cube_35", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",6.25,2.031249999999999,-31.491419526855424
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,90,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 50806605, "Model::cube_36", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-18.75,2.031249999999999,-18.991419526855424
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,90,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 99159289, "Model::cube_37", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-18.75,2.031249999999999,-18.991419526855424
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",180,71.9999999999999,180
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Model: 30003885, "Model::cube_38", "Mesh" {
+		Version: 232
+		Properties70:  {
+			P: "RotationActive", "bool", "", "",1
+			P: "InheritType", "enum", "", "",1
+			P: "ScalingMax", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Translation", "Lcl Translation", "", "A",23.4375,2.031249999999999,-31.491419526855424
+			P: "RotationPivot", "Vector3D", "Vector", "",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0,90,0
+			P: "RotationOrder", "enum", "", "",0
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	Material: 34628605, "Material::土豆雷", "" {
+		Version: 102
+		ShadingModel: "lambert"
+		MultiLayer: 0
+		Properties70:  {
+			P: "Emissive", "Vector3D", "Vector", "",0,0,0
+			P: "Ambient", "Vector3D", "Vector", "",0.2,0.2,0.2
+			P: "Diffuse", "Vector3D", "Vector", "",0.8,0.8,0.8
+			P: "Opacity", "double", "Number", "",1
+		}
+	}
+	Texture: 29321934, "Texture::土豆雷", "" {
+		Type: "TextureVideoClip"
+		Version: 202
+		TextureName: "Texture::土豆雷"
+		Media: "Video::土豆雷"
+		FileName: ""
+		RelativeFilename: ""
+		ModelUVTranslation: 0,0
+		ModelUVScaling: 1,1
+		Texture_Alpha_Source: "None"
+		Cropping: 0,0,0,0
+	}
+	Video: 53294783, "Video::土豆雷", "Clip" {
+		Type: "Clip"
+		Properties70:  {
+			P: "Path", "KString", "XRefUrl", "", "土豆雷"
+		}
+		UseMipMap: 0
+		Filename: ""
+		RelativeFilename: ""
+		Content: "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAABcdJREFUWEftV1tsFGUU/nYZtrvTvfS6vay20Ba1GEQEaSx9UCpSUxpivGEwKKKSgA/GF+mTmhggkpCS0D6oDaAhhHAR0iAXiU+lBDVESaAYLqWVtttu222329ntdtvVc4Z/OjO7lJKY+OJ5mZ0z/+U753znspb+y9sTZ060wD+o4LUNH8IszrkjCE94kvRCMX/5Fgy9shL+S22oL3azemFpAZzyXPx5J8DvgcEQXLKknXGkdcAiXizhG98kLpw6hEUVz0JKm75of/NhA6AbF4/hkdJy7ZC7t9qx4LlX4dlxlHWX2trQOM+NOVZg+aIihJUJdPcP87doRMGoEtdAJAFIZZ4yGmDLe9t/woVfO5CfLcM3/3FtaX5OOk6daUXt8evonFTV+x5z8bO0uBCedAmXr3UZjiZ9OBzG3pO3jR6YCcDpk8dR5JUgewoMy5SRXnT1xzH/21YUz1E/fV7qYkufLi/i91udPdoe0pc9mgWn04mdB69MA+i5+GnCnVOWhEF4gACQ6EGIy0mf0dyGzMQUrzm0OI+fLrsVTjvQ0Rs2nCvb58KV7jB64GzDysSK2rcMC5sa9uLdTW9yCIiEsis3lZNAII+t+gxuSWIQegC0IRAMs0cYlCwhL9uN0bEIDpzvNYaADtKLPisi/deQ6/Mhd0k9On5pgjfLhvSy93FuTzWTcuGavVoWHKgqQDiqXkzidslw2CTc/GtIA0B6AwcoDWdKs6PffY3amio8WdeI25ca+eCSiq242rIVw4PdeOLECOsoDRuXqTwxA+gbDLEnSnwZ/L2p5c60B77fviaR0r/3lKFwhONf9/FZvtQ/MIbqjfvR0rCaSfj8vlZeSZkgsiA304nx8SgcDhmRWByhUQVuWUJamp258dWRhwQwEwkJgDkNxWVWq5UBYDKGkBIHAXtoD6yofvm+DiKC/lbzBYIWK6/pWluOkbG4ln5EOiFEPiU6wZ5oPueffQgEACKjXhzehfx6ve4TBhCKx9FZo1ZKyn+R9/o9kYjCnjBUwgdxoKRQQka2D1x6Fy1HR5efz6RKSCQ80OY1AAteU+sGVT3qB7+330UsPoWiPBeHo/l0l2Y9rbM8CIAgYXAoxA1r6bIlfIEoRv7JZegLBjUQBICsr1payv3gZmefCjg7nZ/6FJw1gJlIWL2hAT096iUkx/eoHZVKrugHBMiX5+aa8NAAUpHQm+NB0+5d3C3vjE03KDMAwQciXvdAlIuRPv7sgasFaVwHKJWoqeRXVCLrh5+xefNmtmTbpsX81JOQuiB1x6rat7Gz+Q/+vm7dG/w8uOs9tnRqaopz/sqtYa0NmzOAAfzoVQEQk6meV1RW8kH13gX8fKeyn9uxiL1wtZ6EeZmZeGH1qiQApBiLjHMDSpUBGgCRRsU0TfzT18kTfQdP8e/28zvgkhQDAUkvSFj+Yj0KC/M0HpAHWCZjXPncbrUW0BxAksSBjauLE1Ss7HPGeUNhfjaz96VNuzUA9ON+7ZgA6IUA0HnUkkU5pu9EShL9LMAeWF9dnBiPTcCbYeMFhFg/z9ksqiWiwZjrPMVbXOCwAX0DIb64bF4hV8WpWIg7JJXllB54vSqHOWB3yAZLxIuwRLDYXOcFAFglOGU7QqGQZgj9oHcioxK7D4CaZzISlB5mAD5vBsiiLr86WKZJqkuplKYCTIOnXsR5Ht00bB7HOARffrA0QTEXrqJLyOVWycYWBYaGtZjShtvdalqZAQsAYvoV38kQIiClJYl+FmAA29Y/laCY9/gHDRaImOVmORGJgYGQBIIR2CTVnSQe2cJeEeNWuiMt6RyyXBiYBOCjtSXMAZpa9CJaKW0OK1GMhKMgvuVmqVNNb1+A89ssvP5eytFvwQlaZx5G2ANb6uYxAPpIbBW/aaLV/5kQFwmdACjGLRq5qeeTEDABRLhehC6pFFMWpOrdIm+F68wTrvmgJFfMUmHozbPc868u+x/Af+6BvwEtPg1OSB0sFwAAAABJRU5ErkJggg=="
+	}
+}
+
+; Object connections
+;------------------------------------------------------------------
+
+Connections:  {
+	C: "OO",35578887,0
+	C: "OO",1871387,0
+	C: "OO",30961374,1871387
+	C: "OO",82843829,1871387
+	C: "OO",8285636,0
+	C: "OO",11156820,82843829
+	C: "OO",28525747,11156820
+	C: "OO",34628605,11156820
+	C: "OO",84245617,30961374
+	C: "OO",59518086,84245617
+	C: "OO",34628605,84245617
+	C: "OO",5164686,30961374
+	C: "OO",37157986,5164686
+	C: "OO",34628605,5164686
+	C: "OO",43254208,35578887
+	C: "OO",12539565,43254208
+	C: "OO",34628605,43254208
+	C: "OO",57221585,35578887
+	C: "OO",37429755,57221585
+	C: "OO",34628605,57221585
+	C: "OO",41433451,35578887
+	C: "OO",14890554,41433451
+	C: "OO",34628605,41433451
+	C: "OO",81622209,35578887
+	C: "OO",6742874,81622209
+	C: "OO",34628605,81622209
+	C: "OO",96636330,35578887
+	C: "OO",33601749,96636330
+	C: "OO",34628605,96636330
+	C: "OO",42819962,35578887
+	C: "OO",132522,42819962
+	C: "OO",34628605,42819962
+	C: "OO",50168545,35578887
+	C: "OO",54465419,50168545
+	C: "OO",34628605,50168545
+	C: "OO",7073325,35578887
+	C: "OO",19036099,7073325
+	C: "OO",34628605,7073325
+	C: "OO",59167703,35578887
+	C: "OO",36040819,59167703
+	C: "OO",34628605,59167703
+	C: "OO",38068961,35578887
+	C: "OO",25491610,38068961
+	C: "OO",34628605,38068961
+	C: "OO",7621063,35578887
+	C: "OO",89593800,7621063
+	C: "OO",34628605,7621063
+	C: "OO",96539892,35578887
+	C: "OO",80563785,96539892
+	C: "OO",34628605,96539892
+	C: "OO",39650684,35578887
+	C: "OO",90193763,39650684
+	C: "OO",34628605,39650684
+	C: "OO",30331304,35578887
+	C: "OO",93686178,30331304
+	C: "OO",34628605,30331304
+	C: "OO",40231147,35578887
+	C: "OO",41862436,40231147
+	C: "OO",34628605,40231147
+	C: "OO",40931740,35578887
+	C: "OO",3454864,40931740
+	C: "OO",34628605,40931740
+	C: "OO",67705187,35578887
+	C: "OO",36879990,67705187
+	C: "OO",34628605,67705187
+	C: "OO",49866009,35578887
+	C: "OO",85640583,49866009
+	C: "OO",34628605,49866009
+	C: "OO",24603578,35578887
+	C: "OO",38821853,24603578
+	C: "OO",34628605,24603578
+	C: "OO",53316256,35578887
+	C: "OO",64935974,53316256
+	C: "OO",34628605,53316256
+	C: "OO",32465032,35578887
+	C: "OO",98742683,32465032
+	C: "OO",34628605,32465032
+	C: "OO",46909517,35578887
+	C: "OO",32173755,46909517
+	C: "OO",34628605,46909517
+	C: "OO",27490715,35578887
+	C: "OO",64206087,27490715
+	C: "OO",34628605,27490715
+	C: "OO",59112971,35578887
+	C: "OO",1008450,59112971
+	C: "OO",34628605,59112971
+	C: "OO",44711469,8285636
+	C: "OO",63413227,44711469
+	C: "OO",34628605,44711469
+	C: "OO",43899513,8285636
+	C: "OO",92218832,43899513
+	C: "OO",34628605,43899513
+	C: "OO",58866736,8285636
+	C: "OO",59143041,58866736
+	C: "OO",34628605,58866736
+	C: "OO",87915560,8285636
+	C: "OO",85724371,87915560
+	C: "OO",34628605,87915560
+	C: "OO",66392573,8285636
+	C: "OO",82112993,66392573
+	C: "OO",34628605,66392573
+	C: "OO",9907447,8285636
+	C: "OO",76153014,9907447
+	C: "OO",34628605,9907447
+	C: "OO",70298029,8285636
+	C: "OO",57731809,70298029
+	C: "OO",34628605,70298029
+	C: "OO",38182615,8285636
+	C: "OO",5847973,38182615
+	C: "OO",34628605,38182615
+	C: "OO",70607423,8285636
+	C: "OO",73879711,70607423
+	C: "OO",34628605,70607423
+	C: "OO",20070143,8285636
+	C: "OO",59380611,20070143
+	C: "OO",34628605,20070143
+	C: "OO",50806605,8285636
+	C: "OO",11226259,50806605
+	C: "OO",34628605,50806605
+	C: "OO",99159289,8285636
+	C: "OO",60925561,99159289
+	C: "OO",34628605,99159289
+	C: "OO",30003885,8285636
+	C: "OO",82786047,30003885
+	C: "OO",34628605,30003885
+	C: "OP",29321934,34628605, "DiffuseColor"
+	C: "OO",53294783,29321934
+}
+
+; Takes section
+;------------------------------------------------------------------
+
+Takes:  {
+	Current: ""
+}
