@@ -107,9 +107,9 @@ public class ItemInfo
     /// 得到所有技能数据
     /// </summary>
     /// <returns></returns>
-    public Dictionary<int,SkillInfo> GetAllSkillInfo(bool isInitiactiveOrPassivity)
+    public Dictionary<int, List<SkillInfo>> GetAllSkillInfo(bool isInitiactiveOrPassivity)
     {
-        Dictionary<int, SkillInfo> skillInfoDic = new Dictionary<int, SkillInfo>();
+        Dictionary<int, List<SkillInfo>> skillInfoDic = new Dictionary<int, List<SkillInfo>>();
         foreach (var lvInfo in lvInfoList)
         {
             skillInfoDic.Add(lvInfo.lvId, lvInfo.GetSkillInfo(isInitiactiveOrPassivity));
@@ -121,9 +121,9 @@ public class ItemInfo
     /// </summary>
     /// <param name="elementStats"></param>
     /// <returns></returns>
-    public List<SkillInfo> GetAllElementSkillInfo(E_ElementStats elementStats, bool isInitiactiveOrPassivity)
+    public List<List<SkillInfo>> GetAllElementSkillInfo(E_ElementStats elementStats, bool isInitiactiveOrPassivity)
     {
-        List<SkillInfo> skillInfoList = new List<SkillInfo>();
+        List<List<SkillInfo>> skillInfoList = new List<List<SkillInfo>>();
 
         for (int i = 0; i < elementInfoList.Count; i++)
         {
@@ -138,7 +138,13 @@ public class ItemInfo
         }
         return skillInfoList;
     }
-    public SkillInfo GetSkillInfo(int lv,bool  isInitiactiveOrPassivity)
+    /// <summary>
+    /// 得到该等级的所有技能
+    /// </summary>
+    /// <param name="lv"></param>
+    /// <param name="isInitiactiveOrPassivity"></param>
+    /// <returns></returns>
+    public List<SkillInfo> GetSkillInfo(int lv,bool  isInitiactiveOrPassivity)
     {
         for (int i = 0; i < lvInfoList.Count; i++)
         {
@@ -147,7 +153,14 @@ public class ItemInfo
         }
         return null;
     }
-    public SkillInfo GetElementSkillInfo(E_ElementStats elementStats,int lv,bool isInitiactiveOrPassivity)
+    /// <summary>
+    /// 得到该元素的该等级的所有技能
+    /// </summary>
+    /// <param name="elementStats"></param>
+    /// <param name="lv"></param>
+    /// <param name="isInitiactiveOrPassivity"></param>
+    /// <returns></returns>
+    public List<SkillInfo> GetElementSkillInfo(E_ElementStats elementStats,int lv,bool isInitiactiveOrPassivity)
     {
         for (int i = 0; i < elementInfoList.Count; i++)
         {

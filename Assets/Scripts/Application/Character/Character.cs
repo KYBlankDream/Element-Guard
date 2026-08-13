@@ -421,14 +421,14 @@ public class Character : MonoBehaviour
 
     #region 技能部分
 
-    Dictionary<int, SkillInfo> initiactiveSkillDic = new Dictionary<int, SkillInfo>();
-    Dictionary<int, SkillInfo> passivitySkillDic = new Dictionary<int, SkillInfo>();
+    Dictionary<int, List<SkillInfo>> initiactiveSkillDic = new Dictionary<int, List<SkillInfo>> ();
+    Dictionary<int, List<SkillInfo>> passivitySkillDic = new Dictionary<int, List<SkillInfo>>();
 
-    public List<SkillBase> skillBaseList = new List<SkillBase>();
-    public Dictionary<int, SkillBase> initiactiveSkillBaseDic = new Dictionary<int, SkillBase>();
-    public Dictionary<(int,E_ElementStats),SkillBase> initiactiveSkillBaseElementDic = new Dictionary<(int, E_ElementStats), SkillBase>();
-    public Dictionary<int, SkillBase> passivitySkillBaseDic = new Dictionary<int, SkillBase>();
-    public Dictionary<(int, E_ElementStats), SkillBase> passivitySkillBaseElementDic = new Dictionary<(int, E_ElementStats), SkillBase>();
+    public List<List<SkillBase>> skillBaseList = new List<List<SkillBase>>();
+    public Dictionary<int, List<SkillBase>> initiactiveSkillBaseDic = new Dictionary<int, List<SkillBase>>();
+    public Dictionary<(int,E_ElementStats), List<SkillBase>> initiactiveSkillBaseElementDic = new Dictionary<(int, E_ElementStats), List<SkillBase>>();
+    public Dictionary<int, List<SkillBase>> passivitySkillBaseDic = new Dictionary<int, List<SkillBase>>();
+    public Dictionary<(int, E_ElementStats), List<SkillBase>> passivitySkillBaseElementDic = new Dictionary<(int, E_ElementStats), List<SkillBase>>();
 
     public List<SkillInfo> GetAllSkillInfo(bool isInitiactiveOrPassivity)
     {
@@ -436,12 +436,14 @@ public class Character : MonoBehaviour
         initiactiveSkillDic = itemInfo.GetAllSkillInfo(true);
         passivitySkillDic = itemInfo.GetAllSkillInfo(false);
 
-        initiactiveSkillDic = new Dictionary<int, SkillInfo>(
-        initiactiveSkillDic.Where(kv => kv.Value.id != 0)
+        initiactiveSkillDic = initiactiveSkillDic.ToDictionary(
+            kv => kv.Key,
+            kv => kv.Value.Where(skill => skill.id != 0).ToList()
         );
 
-        passivitySkillDic = new Dictionary<int, SkillInfo>(
-            passivitySkillDic.Where(kv => kv.Value.id != 1)
+        passivitySkillDic = passivitySkillDic.ToDictionary(
+            kv => kv.Key,
+            kv => kv.Value.Where(skill => skill.id != 1).ToList()
         );
 
 
@@ -456,13 +458,16 @@ public class Character : MonoBehaviour
 
         if (element != null)
         {
-            List<SkillInfo> elementSkillInfoList = itemInfo.GetAllElementSkillInfo(element.elementStatsList[0], isInitiactiveOrPassivity);
+            List<List<SkillInfo>> elementSkillInfoList = itemInfo.GetAllElementSkillInfo(element.elementStatsList[0], isInitiactiveOrPassivity);
             
             for (int i = 0; i < elementSkillInfoList.Count; i++)
             {
-                if (elementSkillInfoList[i].id != 0 && elementSkillInfoList[i].id != 1)
+                foreach (SkillInfo skillInfo in elementSkillInfoList[i])
                 {
-                    allSkillInfoList.Add(elementSkillInfoList[i]);
+                    if (skillInfo.id != 0 && skillInfo.id != 1)
+                    {
+                        allSkillInfoList.Add(skillInfo);
+                    }
                 }
             }
         }
@@ -481,15 +486,25 @@ public class Character : MonoBehaviour
 
     public bool UseInitiactiveSkill(int lv)
     {
-        return initiactiveSkillBaseDic[lv].UseSkill(this);
+#warning 这里是有问题存在。因为不能都遍历，而是选中哪个技能才去判断是不是这个按钮的
+        foreach (var initiactiveSkillBase in initiactiveSkillBaseDic[lv])
+        {
+            return initiactiveSkillBase.UseSkill(this);
+        };
+        return false;
     }
     public bool UseInitiactiveSkill(int lv,E_ElementStats element)
     {
-        if(!initiactiveSkillBaseElementDic.ContainsKey((lv, element)))
+#warning 这里是有问题存在。因为不能都遍历，而是选中哪个技能才去判断是不是这个按钮的
+        if (!initiactiveSkillBaseElementDic.ContainsKey((lv, element)))
         {
             return UseInitiactiveSkill(lv);
         }
-        return initiactiveSkillBaseElementDic[(lv, element)].UseSkill(this);
+        foreach (var initiactiveSkillBaseElement in initiactiveSkillBaseElementDic[(lv, element)])
+        {
+            return initiactiveSkillBaseElement.UseSkill(this);
+        }
+        return false;
     }
 
     public void UsePassivitySkill( E_SkillTriggerType skillTriggerType = E_SkillTriggerType.Normal,List<Monster> targetList = null)
@@ -500,42 +515,38 @@ public class Character : MonoBehaviour
             
             if (passivitySkillBaseDic.ContainsKey(j))
             {
-                if (currentLv == passivitySkillBaseDic[j].skillInfo.needLv)
+                foreach (SkillBase passivitySkillBase in passivitySkillBaseDic[j])
                 {
-                    skillTriggerType = passivitySkillBaseDic[j].skillInfo.skillTriggerType;
-                    switch (skillTriggerType)
+                    if (currentLv == passivitySkillBase.skillInfo.needLv)
                     {
-                        case E_SkillTriggerType.OnAtk:
-                        case E_SkillTriggerType.OnAfterHit:
-                        case E_SkillTriggerType.OnBeforeHit:
-                        case E_SkillTriggerType.Normal:
-                        case E_SkillTriggerType.OnEnterAtkRange:
-                            if (passivitySkillBaseDic[j].skillInfo.skillTriggerType == skillTriggerType)
-                            {
-                                Debug.Log(
-"触发对象:"
-+ passivitySkillBaseDic[j].GetHashCode()
-+ " value:"
-+ (passivitySkillBaseDic[j] as TimeAtkSpeedUpSkill)
-.timeAtkSpeedUpBuff.percentAndValue.value
-);
-                                passivitySkillBaseDic[j].UseSkill(this, targetList);
-                            }
-                                
-                            break;
-                        case E_SkillTriggerType.Only:
-                            if (passivitySkillBaseDic[j].skillInfo.isOnlyRelease)
-                                continue;
-                            if (passivitySkillBaseDic[j].skillInfo.skillTriggerType == skillTriggerType)
-                            {
-                                passivitySkillBaseDic[j].UseSkill(this, targetList);
-                                passivitySkillBaseDic[j].skillInfo.isOnlyRelease = true;
-                            }
-                            break;
-                        case E_SkillTriggerType.Conditions:
-                            if (passivitySkillBaseDic[j].skillInfo.skillTriggerType == skillTriggerType)
-                                passivitySkillBaseDic[j].UseSkill(this);
-                            break;
+                        skillTriggerType = passivitySkillBase.skillInfo.skillTriggerType;
+                        switch (skillTriggerType)
+                        {
+                            case E_SkillTriggerType.OnAtk:
+                            case E_SkillTriggerType.OnAfterHit:
+                            case E_SkillTriggerType.OnBeforeHit:
+                            case E_SkillTriggerType.Normal:
+                            case E_SkillTriggerType.OnEnterAtkRange:
+                                if (passivitySkillBase.skillInfo.skillTriggerType == skillTriggerType)
+                                {
+                                    passivitySkillBase.UseSkill(this, targetList);
+                                }
+
+                                break;
+                            case E_SkillTriggerType.Only:
+                                if (passivitySkillBase.skillInfo.isOnlyRelease)
+                                    continue;
+                                if (passivitySkillBase.skillInfo.skillTriggerType == skillTriggerType)
+                                {
+                                    passivitySkillBase.UseSkill(this, targetList);
+                                    passivitySkillBase.skillInfo.isOnlyRelease = true;
+                                }
+                                break;
+                            case E_SkillTriggerType.Conditions:
+                                if (passivitySkillBase.skillInfo.skillTriggerType == skillTriggerType)
+                                    passivitySkillBase.UseSkill(this);
+                                break;
+                        }
                     }
                 }
             }
@@ -557,32 +568,35 @@ public class Character : MonoBehaviour
             
             if (passivitySkillBaseElementDic.ContainsKey((k, element)))
             {
-                if (currentLv >= passivitySkillBaseElementDic[(k, element)].skillInfo.needLv)
+                foreach (SkillBase item in passivitySkillBaseElementDic[(k, element)])
                 {
-                    skillTriggerType = passivitySkillBaseElementDic[(k, element)].skillInfo.skillTriggerType;
-                    switch (skillTriggerType)
+                    if (currentLv >= item.skillInfo.needLv)
                     {
-                        case E_SkillTriggerType.OnAtk:
-                        case E_SkillTriggerType.OnAfterHit:
-                        case E_SkillTriggerType.OnBeforeHit:
-                        case E_SkillTriggerType.Normal:
-                        case E_SkillTriggerType.OnEnterAtkRange:
-                            if (passivitySkillBaseElementDic[(k, element)].skillInfo.skillTriggerType == skillTriggerType)
-                                passivitySkillBaseElementDic[(k, element)].UseSkill(this, targetList);
-                            break;
-                        case E_SkillTriggerType.Only:
-                            if (passivitySkillBaseElementDic[(k, element)].skillInfo.isOnlyRelease)
-                                continue;
-                            if (passivitySkillBaseElementDic[(k, element)].skillInfo.skillTriggerType == skillTriggerType)
-                            {
-                                passivitySkillBaseElementDic[(k, element)].UseSkill(this, targetList);
-                                passivitySkillBaseElementDic[(k, element)].skillInfo.isOnlyRelease = true;
-                            }
-                            break;
-                        case E_SkillTriggerType.Conditions:
-                            if(passivitySkillBaseElementDic[(k, element)].skillInfo.skillTriggerType == skillTriggerType)
-                                passivitySkillBaseElementDic[(k, element)].UseSkill(this);
-                            break;
+                        skillTriggerType = item.skillInfo.skillTriggerType;
+                        switch (skillTriggerType)
+                        {
+                            case E_SkillTriggerType.OnAtk:
+                            case E_SkillTriggerType.OnAfterHit:
+                            case E_SkillTriggerType.OnBeforeHit:
+                            case E_SkillTriggerType.Normal:
+                            case E_SkillTriggerType.OnEnterAtkRange:
+                                if (item.skillInfo.skillTriggerType == skillTriggerType)
+                                    item.UseSkill(this, targetList);
+                                break;
+                            case E_SkillTriggerType.Only:
+                                if (item.skillInfo.isOnlyRelease)
+                                    continue;
+                                if (item.skillInfo.skillTriggerType == skillTriggerType)
+                                {
+                                    item.UseSkill(this, targetList);
+                                    item.skillInfo.isOnlyRelease = true;
+                                }
+                                break;
+                            case E_SkillTriggerType.Conditions:
+                                if (item.skillInfo.skillTriggerType == skillTriggerType)
+                                    item.UseSkill(this);
+                                break;
+                        }
                     }
                 }
             }
@@ -605,11 +619,13 @@ public class Character : MonoBehaviour
 
         foreach (var skill in skillBaseList)
         {
-            if (skill.skillInfo.needLv == level)
+            foreach (var item in skill)
             {
-                result.Add(skill);
+                if (item.skillInfo.needLv == level)
+                {
+                    result.Add(item);
+                }
             }
-            Debug.Log((skill as TimeAtkSpeedUpSkill).timeAtkSpeedUpBuff.percentAndValue.value);
         }
 
         return result;

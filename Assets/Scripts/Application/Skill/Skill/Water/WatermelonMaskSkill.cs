@@ -14,7 +14,7 @@ public class WatermelonMaskSkill : SkillBase
 
     void NewWatermelonMaskBuff(Character create,Character target)
     {
-        watermelonMaskBuff = new WatermelonMaskBuff(skillInfo.buffId);
+        watermelonMaskBuff = new WatermelonMaskBuff(skillInfo.buffIdList);
         watermelonMaskBuff.SetCreateTarget(create, target);
         watermelonMaskBuff.SetPercentOrValue(skillInfo.valueList[0], false, false);
     }

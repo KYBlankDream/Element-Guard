@@ -24,7 +24,7 @@ public class EntangleSkill : SkillBase
 
     void NewEntangleBuff(Character creater, Monster target)
     {
-        entangleBuff = new EntangleBuff(skillInfo.buffId);
+        entangleBuff = new EntangleBuff(skillInfo.buffIdList);
         entangleBuff.SetCreateTarget(creater, target);
         entangleBuff.SetDuration(skillInfo.duration + addTime);
     }

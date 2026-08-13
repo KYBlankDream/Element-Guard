@@ -26,7 +26,7 @@ public class BlazingBarrageSkill : SkillBase
 
     public override void Self(Character thisChar)
     {
-        timeAtkSpeedUpBuff = new TimeAtkSpeedUpBuff(skillInfo.buffId);
+        timeAtkSpeedUpBuff = new TimeAtkSpeedUpBuff(skillInfo.buffIdList);
         timeAtkSpeedUpBuff.SetCreateTarget(thisChar, thisChar);
         timeAtkSpeedUpBuff.SetPercentAndValue(skillInfo.valueList[0], false, false);
         timeAtkSpeedUpBuff.SetDuration(skillInfo.duration);

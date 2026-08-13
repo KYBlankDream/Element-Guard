@@ -17,7 +17,7 @@ public class MidasTouchSkill : SkillBase
 
     void NewImmobilizeBuff(Character target)
     {
-        immobilizeBuff = new ImmobilizeBuff(skillInfo.buffId);
+        immobilizeBuff = new ImmobilizeBuff(skillInfo.buffIdList);
         immobilizeBuff.SetCreateTarget(null, target);
         immobilizeBuff.SetDuration(skillInfo.duration);
         immobilizeBuff.conversionRate = conversionRate;

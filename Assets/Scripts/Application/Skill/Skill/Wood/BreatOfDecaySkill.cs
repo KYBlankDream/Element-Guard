@@ -16,7 +16,7 @@ public class BreatOfDecaySkill : SkillBase
         {
             BuffHandler buffHandler = item.GetComponent<BuffHandler>();
             //如果有缠绕Buff,并且死亡了
-            if (buffHandler.IsHasSomeBuff(skillInfo.buffId) && item.CurrentHp <=0)
+            if (buffHandler.IsHasSomeBuff(skillInfo.buffIdList) && item.CurrentHp <=0)
             {
                 //那么就在怪物位置释放毒雾
                 PoolMgr.Instance().OnEnter(Consts.Res_Skill + "毒雾", (o) =>

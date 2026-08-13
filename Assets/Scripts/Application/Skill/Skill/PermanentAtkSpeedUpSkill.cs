@@ -8,7 +8,7 @@ public class PermanentAtkSpeedUpSkill : SkillBase
 
     public PermanentAtkSpeedUpSkill(SkillInfo skillInfo) : base(skillInfo)
     {
-        permanentAtkSpeedUpBuff = new PermanentAtkSpeedUpBuff(skillInfo.buffId);
+        permanentAtkSpeedUpBuff = new PermanentAtkSpeedUpBuff(skillInfo.buffIdList);
         permanentAtkSpeedUpBuff.SetAddAtkSpeedUpperLimit(skillInfo.valueList[0],false,false,2);
     }
 

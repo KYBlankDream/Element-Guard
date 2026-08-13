@@ -37,7 +37,7 @@ public class SkillInfo
     public E_ElementStats needElement;//需要的元素，不在外部配置
 
     [DisplayName("要添加的buff的ID")]
-    public int buffId;//要添加的buff的ID
+    public List<int> buffIdList;//要添加的buff的ID列表
 
     [DisplayName("技能释放类型")]
     public E_SkillEffectType skillEffectType;

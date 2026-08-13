@@ -52,8 +52,8 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
     Dictionary<int, Image> initiactiveSkillCoolImageDic = new Dictionary<int, Image>();
     Dictionary<(int,E_ElementStats), Image> initiactiveSkillElementCoolImageDic = new Dictionary<(int, E_ElementStats), Image>();
 
-    Dictionary<int,SkillBase> initiactiveSkillBaseDic = new Dictionary<int, SkillBase>();
-    Dictionary<(int,E_ElementStats), SkillBase> initiactiveSkillElementBaseDic = new Dictionary<(int, E_ElementStats), SkillBase>();
+    Dictionary<int, List<SkillBase>> initiactiveSkillBaseDic = new Dictionary<int, List<SkillBase>>();
+    Dictionary<(int,E_ElementStats), List<SkillBase>> initiactiveSkillElementBaseDic = new Dictionary<(int, E_ElementStats), List<SkillBase>>();
 
 
     public override void Show()
@@ -569,23 +569,30 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
     {
         if (initiactiveSkillBaseDic.Count > 0 || initiactiveSkillElementBaseDic.Count > 0)
         {
-            foreach (SkillBase item in initiactiveSkillBaseDic.Values)
+            foreach (List<SkillBase> itemList in initiactiveSkillBaseDic.Values)
             {
-                float remainingCooldown = SkillCoolMgr.Instance().GetRemainingCool(item);
-                if (remainingCooldown > 0)
+                foreach (SkillBase item in itemList)
                 {
-                    if (initiactiveSkillCoolImageDic.ContainsKey(item.skillInfo.needLv))
-                        initiactiveSkillCoolImageDic[item.skillInfo.needLv].fillAmount = remainingCooldown / item.skillInfo.coolTime;
+                    float remainingCooldown = SkillCoolMgr.Instance().GetRemainingCool(item);
+                    if (remainingCooldown > 0)
+                    {
+                        if (initiactiveSkillCoolImageDic.ContainsKey(item.skillInfo.needLv))
+                            initiactiveSkillCoolImageDic[item.skillInfo.needLv].fillAmount = remainingCooldown / item.skillInfo.coolTime;
+                    }
                 }
+                
             }
 
-            foreach (SkillBase item in initiactiveSkillElementBaseDic.Values)
+            foreach (List<SkillBase> itemList in initiactiveSkillElementBaseDic.Values)
             {
-                float remainingCooldown = SkillCoolMgr.Instance().GetRemainingCool(item);
-                if (remainingCooldown > 0)
+                foreach (SkillBase item in itemList)
                 {
-                    if (initiactiveSkillElementCoolImageDic.ContainsKey((item.skillInfo.needLv,item.skillInfo.needElement)))
-                        initiactiveSkillElementCoolImageDic[(item.skillInfo.needLv, item.skillInfo.needElement)].fillAmount = remainingCooldown / item.skillInfo.coolTime;
+                    float remainingCooldown = SkillCoolMgr.Instance().GetRemainingCool(item);
+                    if (remainingCooldown > 0)
+                    {
+                        if (initiactiveSkillElementCoolImageDic.ContainsKey((item.skillInfo.needLv, item.skillInfo.needElement)))
+                            initiactiveSkillElementCoolImageDic[(item.skillInfo.needLv, item.skillInfo.needElement)].fillAmount = remainingCooldown / item.skillInfo.coolTime;
+                    }
                 }
             }
         }

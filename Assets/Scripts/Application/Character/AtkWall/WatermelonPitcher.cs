@@ -16,8 +16,12 @@ public class WatermelonPitcher: AtkWall
     {
         base.Start();
 
-
-        skillBaseList.Add(new GiantWatermelonSkill(itemInfo.GetSkillInfo(1,true)));
+        skillBaseList.Add(new MoveSpeedDownSkill(itemInfo.GetSkillInfo(1, true), 10, true, false));
+        skillBaseList.Add(new MoveSpeedDownSkill(itemInfo.GetSkillInfo(2, true), 20, true, false));
+        skillBaseList.Add(new MoveSpeedDownSkill(itemInfo.GetSkillInfo(3, true), 30, true, false));
+        skillBaseList.Add(new MoveSpeedDownSkill(itemInfo.GetSkillInfo(4, true), 40, true, false));
+        skillBaseList.Add(new MoveSpeedDownSkill(itemInfo.GetSkillInfo(5, true), 50, true, false));
+        //skillBaseList.Add(new GiantWatermelonSkill(itemInfo.GetSkillInfo(1,true)));
 
         foreach (var item in skillBaseList)
         {

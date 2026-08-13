@@ -48,9 +48,9 @@ public class LvInfo : CharacterInfo
     public float comboIntervalTime;//连击间隔时间
 
     [HideInEditor]
-    public SkillInfo initiactiveSkillInfo = new SkillInfo();//主动技能数据
+    public List<SkillInfo> initiactiveSkillInfoList = new List<SkillInfo>();//主动技能数据
     [HideInEditor]
-    public SkillInfo passivitySkillInfo = new SkillInfo();//被动技能数据
+    public List<SkillInfo> passivitySkillInfoList = new List<SkillInfo>();//被动技能数据
 
 
     [HideInEditor]
@@ -62,23 +62,29 @@ public class LvInfo : CharacterInfo
         this.lvId = lvId;
     }
 
-    public SkillInfo GetSkillInfo(bool isInitiactiveOrPassivity)
+    public List<SkillInfo> GetSkillInfo(bool isInitiactiveOrPassivity)
     {
         if (isInitiactiveOrPassivity)
         {
-            if (element != E_ElementStats.None)
-                initiactiveSkillInfo.needElement = element;
-            initiactiveSkillInfo.needLv = lvId;
+            for (int i = 0; i < initiactiveSkillInfoList.Count; i++)
+            {
+                if (element != E_ElementStats.None)
+                    initiactiveSkillInfoList[i].needElement = element;
+                initiactiveSkillInfoList[i].needLv = lvId;
+            }
 
-            return initiactiveSkillInfo;
+            return initiactiveSkillInfoList;
         }
         else
         {
-            if (element != E_ElementStats.None)
-                passivitySkillInfo.needElement = element;
-            passivitySkillInfo.needLv = lvId;
-
-            return passivitySkillInfo;
+            for (int i = 0; i < passivitySkillInfoList.Count; i++)
+            {
+                if (element != E_ElementStats.None)
+                    passivitySkillInfoList[i].needElement = element;
+                passivitySkillInfoList[i].needLv = lvId;
+            }
+            
+            return passivitySkillInfoList;
         }
     }
 }

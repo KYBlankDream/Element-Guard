@@ -25,7 +25,7 @@ public class StunSkill : SkillBase
 
     void NewStunBuff(Character createrList, Character monster)
     {
-        stunBuff = new StunBuff(skillInfo.buffId);
+        stunBuff = new StunBuff(skillInfo.buffIdList);
         stunBuff.SetCreateTarget(createrList, monster);
         stunBuff.SetDuration(duration);
     }
