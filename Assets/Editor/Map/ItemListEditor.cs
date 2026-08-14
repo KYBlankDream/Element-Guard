@@ -1,14 +1,6 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using UnityEditor;
-using UnityEditor.PackageManager.UI;
 using UnityEngine;
-using static Unity.Burst.Intrinsics.X86.Avx;
 
 public class ItemListEditor : EditorWindow
 {
@@ -24,8 +16,8 @@ public class ItemListEditor : EditorWindow
 
 
     List<SkillInfo> skillInfoList = new List<SkillInfo>();
-    int initiactiveSkillIndex = 0;
-    int passivitySkillIndex = 0;
+    int initiactiveSkillSelectGroup;
+    int passivitySkillIndex;
     string[] initiactiveNames;
     string[] passivityNames;
     List<string> initiactiveNamesCount;
@@ -194,10 +186,13 @@ public class ItemListEditor : EditorWindow
             }
 
 
-            initiactiveSkillIndex = EditorGUILayout.Popup("主动技能",initiactiveSkillIndex, initiactiveNames);
-            passivitySkillIndex = EditorGUILayout.Popup("被动技能", passivitySkillIndex, passivityNames);
-            lvInfoList[lvIndex].initiactiveSkillInfoList = DataMgr.Instance().GetSkillInfo(initiactiveNames[initiactiveSkillIndex]);
-            lvInfoList[lvIndex].passivitySkillInfoList = DataMgr.Instance().GetSkillInfo(passivityNames[passivitySkillIndex]);
+            initiactiveSkillSelectGroup = EditorGUILayout.MaskField("主动技能", initiactiveSkillSelectGroup, initiactiveNames);
+            passivitySkillIndex = EditorGUILayout.MaskField("被动技能", passivitySkillIndex, passivityNames);
+            //lvInfoList[lvIndex].initiactiveSkillInfoList = DataMgr.Instance().GetSkillInfo(initiactiveNames[initiactiveSkillSelectGroup]);
+            //SkillInfo initiactiveSkillInfo = DataMgr.Instance().GetSkillInfo()
+            //lvInfoList[lvIndex].initiactiveSkillInfoList.Add(initiactiveSkillInfo);
+
+            //lvInfoList[lvIndex].passivitySkillInfoList = DataMgr.Instance().GetSkillInfo(passivityNames[passivitySkillIndex]);
 
         }
     }
@@ -206,8 +201,8 @@ public class ItemListEditor : EditorWindow
     private void ChangeSkillIndex()
     {
         beforeLvIndex = lvIndex;
-        initiactiveSkillIndex = DataMgr.Instance().GetSkillIndex(lvInfoList[lvIndex].initiactiveSkillInfoList.skillName, true);
-        passivitySkillIndex = DataMgr.Instance().GetSkillIndex(lvInfoList[lvIndex].passivitySkillInfoList.skillName, false);
+        //initiactiveSkillIndex = DataMgr.Instance().GetSkillIndex(lvInfoList[lvIndex].initiactiveSkillInfoList.skillName, true);
+        //passivitySkillIndex = DataMgr.Instance().GetSkillIndex(lvInfoList[lvIndex].passivitySkillInfoList.skillName, false);
     }
 
 

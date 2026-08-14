@@ -34,7 +34,7 @@ public class ShatteringStrikeSkill : SkillBase
         SkillInfo skillInfo = DataMgr.Instance().GetSkillInfo("яётн");
         skillInfo.needElement = thisChar.Element.elementStatsList[0];
         StunSkill stunSkill = new StunSkill(skillInfo, skillInfo.valueList[0]);
-        thisChar.passivitySkillBaseElementDic.Add((3, stunSkill.skillInfo.needElement), stunSkill);
+        //thisChar.passivitySkillBaseElementDic.Add((3, stunSkill.skillInfo.needElement), stunSkill);
 
         MonoMgr.Instance().StartCoroutine(YieldTimeEnd());
     }

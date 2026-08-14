@@ -8,7 +8,7 @@ public class MoveSpeedDownSkill : SkillBase
 
     public MoveSpeedDownSkill(SkillInfo skillInfo, float slowDownPenetration, bool isPercent, bool isMaxOrCurrent) : base(skillInfo)
     {
-        timeSlowDownBuff = new TimeSlowDownBuff(skillInfo.buffIdList);
+        //timeSlowDownBuff = new TimeSlowDownBuff(skillInfo.buffIdList);
         timeSlowDownBuff.SetPercentAndValue(slowDownPenetration,isPercent,isMaxOrCurrent);
     }
 

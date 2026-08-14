@@ -16,7 +16,7 @@ public class TimeAtkSpeedUpSkill : SkillBase
 
     public TimeAtkSpeedUpSkill(SkillInfo skillInfo,float atkSpeedUpValue, bool isPercent, bool isMaxOrCurrent, float intervalTime,float buffDuration,bool isInfinity,int maxTier) : base(skillInfo)
     {
-        timeAtkSpeedUpBuff = new TimeAtkSpeedUpBuff(skillInfo.buffIdList);
+        //timeAtkSpeedUpBuff = new TimeAtkSpeedUpBuff(skillInfo.buffIdList);
         timeAtkSpeedUpBuff.SetPercentAndValue(atkSpeedUpValue, isPercent, isMaxOrCurrent);
         timeAtkSpeedUpBuff.SetIntervalTime(intervalTime);
         timeAtkSpeedUpBuff.SetDuration(buffDuration);
@@ -53,20 +53,19 @@ public class TimeAtkSpeedUpSkill : SkillBase
 
     public override void Refresh()
     {
-        TimeAtkSpeedUpBuff buff = thisChar.buffHandler.FindBuff(skillInfo.buffIdList)
-            as TimeAtkSpeedUpBuff;
+        //TimeAtkSpeedUpBuff buff = thisChar.buffHandler.FindBuff(skillInfo.buffIdList) as TimeAtkSpeedUpBuff;
 
 
-        if (buff != null)
-        {
-            buff.RefreshSkillLevel(
-                atkSpeedUpValue,
-                isPercent,
-                isMaxOrCurrent,
-                intervalTime,
-                maxTier
-            );
-        }
+        //if (buff != null)
+        //{
+        //    buff.RefreshSkillLevel(
+        //        atkSpeedUpValue,
+        //        isPercent,
+        //        isMaxOrCurrent,
+        //        intervalTime,
+        //        maxTier
+        //    );
+        //}
     }
 
 }

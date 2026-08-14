@@ -16,7 +16,7 @@ public class BurnSkill : SkillBase
 
     void NewBurnBuff()
     {
-        burnBuff = new BurnBuff(skillInfo.buffIdList);
+        //burnBuff = new BurnBuff(skillInfo.buffIdList);
 
         burnBuff.SetHpValue(skillInfo.valueList[0] + addValue, true, true);
         burnBuff.SetDuration(skillInfo.duration + addDuration);

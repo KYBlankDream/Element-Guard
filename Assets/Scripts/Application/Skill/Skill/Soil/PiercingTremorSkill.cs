@@ -30,7 +30,7 @@ public class PiercingTremorSkill : SkillBase
 
             SkillInfo skill = DataMgr.Instance().GetSkillInfo("Ìí¼Ó±¬Õ¨±ê¼Ç");
             BlastMarkSkill blastMaskSkill = new BlastMarkSkill(skill, skillInfo.duration, blastRadius, blastDamage);
-            thisChar.passivitySkillBaseDic.Add(0, blastMaskSkill);
+            //thisChar.passivitySkillBaseDic.Add(0, blastMaskSkill);
 
             MonoMgr.Instance().StartCoroutine(YieldTimeEnd());
         }

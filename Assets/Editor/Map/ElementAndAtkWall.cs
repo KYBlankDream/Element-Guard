@@ -261,8 +261,8 @@ public class ElementAndAtkWall : EditorWindow
 
             initiactiveSkillIndex = EditorGUILayout.Popup("主动技能",initiactiveSkillIndex, initiactiveNames);
             passivitySkillIndex = EditorGUILayout.Popup("被动技能", passivitySkillIndex, passivityNames);
-            elementLvInfoList[lvIndex].initiactiveSkillInfoList = DataMgr.Instance().GetSkillInfo(initiactiveNames[initiactiveSkillIndex]);
-            elementLvInfoList[lvIndex].passivitySkillInfoList = DataMgr.Instance().GetSkillInfo(passivityNames[passivitySkillIndex]);
+            //elementLvInfoList[lvIndex].initiactiveSkillInfoList = DataMgr.Instance().GetSkillInfo(initiactiveNames[initiactiveSkillIndex]);
+            //elementLvInfoList[lvIndex].passivitySkillInfoList = DataMgr.Instance().GetSkillInfo(passivityNames[passivitySkillIndex]);
         }
     }
 
@@ -270,8 +270,8 @@ public class ElementAndAtkWall : EditorWindow
     private void ChangeSkillIndex()
     {
         beforeLvIndex = lvIndex;
-        initiactiveSkillIndex = DataMgr.Instance().GetSkillIndex(elementLvInfoList[lvIndex].initiactiveSkillInfoList.skillName, true);
-        passivitySkillIndex = DataMgr.Instance().GetSkillIndex(elementLvInfoList[lvIndex].passivitySkillInfoList.skillName, false);
+        //initiactiveSkillIndex = DataMgr.Instance().GetSkillIndex(elementLvInfoList[lvIndex].initiactiveSkillInfoList.skillName, true);
+        //passivitySkillIndex = DataMgr.Instance().GetSkillIndex(elementLvInfoList[lvIndex].passivitySkillInfoList.skillName, false);
     }
 
 

@@ -32,6 +32,6 @@ public class VibrateComboSkill : SkillBase
             //ÒÆ³ýÑ£ÔÎ¼¼ÄÜ
             thisChar.passivitySkillBaseElementDic.Remove((3, E_ElementStats.ÍÁ));
         },2);
-        thisChar.passivitySkillBaseElementDic.Add((3, stunSkill.skillInfo.needElement), stunSkill);
+        //thisChar.passivitySkillBaseElementDic.Add((3, stunSkill.skillInfo.needElement), stunSkill);
     }
 }
