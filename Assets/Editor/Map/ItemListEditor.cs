@@ -16,10 +16,22 @@ public class ItemListEditor : EditorWindow
 
 
     List<SkillInfo> skillInfoList = new List<SkillInfo>();
-    int initiactiveSkillSelectGroup;
-    int passivitySkillIndex;
-    string[] initiactiveNames;
-    string[] passivityNames;
+    int initiactiveSkillIndex = 0;
+    int passivitySkillIndex = 0;
+    //int initiactiveSkillSelectGroupIndex;
+    //int passivitySkillSelectGroupIndex;
+    //string[] initiactiveNames;
+    //string[] passivityNames;
+
+    private Vector2 skillScroll;
+
+    private Vector2 activeSkillScroll;
+    private Vector2 passiveSkillScroll;
+
+    private string activeSkillSearch = "";
+    private string passiveSkillSearch = "";
+
+
     List<string> initiactiveNamesCount;
     List<string> passivityNamesCount;
 
@@ -45,6 +57,8 @@ public class ItemListEditor : EditorWindow
 
     private void OnGUI()
     {
+        skillScroll = EditorGUILayout.BeginScrollView(skillScroll, GUILayout.Height(800));
+
         lvIndex = ChineseDisplayField.Instance().lvIndex;
         // 显示数据列表
         
@@ -128,6 +142,8 @@ public class ItemListEditor : EditorWindow
             AddNewLv();
         }
 
+        EditorGUILayout.EndScrollView();
+
     }
 
 
@@ -155,46 +171,138 @@ public class ItemListEditor : EditorWindow
 
     private void SkillInfo()
     {
-        if (skillInfoList.Count > 0)
+        if (skillInfoList == null || skillInfoList.Count == 0)
+            return;
+
+        if (lvInfoList == null || lvInfoList.Count == 0)
+            return;
+
+        if (lvIndex < 0 || lvIndex >= lvInfoList.Count)
+            return;
+
+        LvInfo currentLvInfo = lvInfoList[lvIndex];
+
+        if (currentLvInfo.initiactiveSkillInfoList == null)
+            currentLvInfo.initiactiveSkillInfoList = new List<SkillInfo>();
+
+        if (currentLvInfo.passivitySkillInfoList == null)
+            currentLvInfo.passivitySkillInfoList = new List<SkillInfo>();
+
+
+        // =========================
+        // 主动技能
+        // =========================
+
+        EditorGUILayout.Space(10);
+        EditorGUILayout.LabelField("主动技能", EditorStyles.boldLabel);
+
+        activeSkillSearch = EditorGUILayout.TextField(
+            "搜索",
+            activeSkillSearch
+        );
+
+        activeSkillScroll = EditorGUILayout.BeginScrollView(
+            activeSkillScroll,
+            GUILayout.Height(150)
+        );
+
+        for (int i = 0; i < skillInfoList.Count; i++)
         {
-            initiactiveNamesCount = new List<string>();
-            passivityNamesCount = new List<string>();
+            SkillInfo skill = skillInfoList[i];
 
-            for (int i = 0; i < skillInfoList.Count; i++)
+            if (skill.skillType != E_SkillType.Initiactive)
+                continue;
+
+            // 搜索过滤
+            if (!string.IsNullOrEmpty(activeSkillSearch) &&
+                !skill.skillName.Contains(activeSkillSearch))
             {
-                switch (skillInfoList[i].skillType)
+                continue;
+            }
+
+            bool isSelected =
+                currentLvInfo.initiactiveSkillInfoList.Contains(skill);
+
+            bool newSelected = EditorGUILayout.ToggleLeft(
+                skill.skillName,
+                isSelected
+            );
+
+            if (newSelected != isSelected)
+            {
+                if (newSelected)
                 {
-                    case E_SkillType.Initiactive:
-                        initiactiveNamesCount.Add(skillInfoList[i].skillName);
-                        break;
-                    case E_SkillType.Passivity:
-                        passivityNamesCount.Add(skillInfoList[i].skillName);
-                        break;
+                    if (!currentLvInfo.initiactiveSkillInfoList.Contains(skill))
+                    {
+                        currentLvInfo.initiactiveSkillInfoList.Add(skill);
+                    }
                 }
-
+                else
+                {
+                    currentLvInfo.initiactiveSkillInfoList.Remove(skill);
+                }
             }
-            initiactiveNames = new string[initiactiveNamesCount.Count];
-            passivityNames = new string[passivityNamesCount.Count];
-
-            for (int i = 0; i < initiactiveNames.Length; i++)
-            {
-                initiactiveNames[i] = initiactiveNamesCount[i];
-            }
-            for (int i = 0; i < passivityNames.Length; i++)
-            {
-                passivityNames[i] = passivityNamesCount[i];
-            }
-
-
-            initiactiveSkillSelectGroup = EditorGUILayout.MaskField("主动技能", initiactiveSkillSelectGroup, initiactiveNames);
-            passivitySkillIndex = EditorGUILayout.MaskField("被动技能", passivitySkillIndex, passivityNames);
-            //lvInfoList[lvIndex].initiactiveSkillInfoList = DataMgr.Instance().GetSkillInfo(initiactiveNames[initiactiveSkillSelectGroup]);
-            //SkillInfo initiactiveSkillInfo = DataMgr.Instance().GetSkillInfo()
-            //lvInfoList[lvIndex].initiactiveSkillInfoList.Add(initiactiveSkillInfo);
-
-            //lvInfoList[lvIndex].passivitySkillInfoList = DataMgr.Instance().GetSkillInfo(passivityNames[passivitySkillIndex]);
-
         }
+
+        EditorGUILayout.EndScrollView();
+
+
+        // =========================
+        // 被动技能
+        // =========================
+
+        EditorGUILayout.Space(10);
+        EditorGUILayout.LabelField("被动技能", EditorStyles.boldLabel);
+
+        passiveSkillSearch = EditorGUILayout.TextField(
+            "搜索",
+            passiveSkillSearch
+        );
+
+        passiveSkillScroll = EditorGUILayout.BeginScrollView(
+            passiveSkillScroll,
+            GUILayout.Height(150)
+        );
+
+        for (int i = 0; i < skillInfoList.Count; i++)
+        {
+            SkillInfo skill = skillInfoList[i];
+
+            if (skill.skillType != E_SkillType.Passivity)
+                continue;
+
+            // 搜索过滤
+            if (!string.IsNullOrEmpty(passiveSkillSearch) &&
+                !skill.skillName.Contains(passiveSkillSearch))
+            {
+                continue;
+            }
+
+            bool isSelected =
+                currentLvInfo.passivitySkillInfoList.Contains(skill);
+
+            bool newSelected = EditorGUILayout.ToggleLeft(
+                skill.skillName,
+                isSelected
+            );
+
+            if (newSelected != isSelected)
+            {
+                if (newSelected)
+                {
+                    if (!currentLvInfo.passivitySkillInfoList.Contains(skill))
+                    {
+                        currentLvInfo.passivitySkillInfoList.Add(skill);
+                    }
+                }
+                else
+                {
+                    currentLvInfo.passivitySkillInfoList.Remove(skill);
+                }
+            }
+        }
+
+        EditorGUILayout.EndScrollView();
     }
 
 

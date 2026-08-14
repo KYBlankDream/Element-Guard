@@ -23,8 +23,8 @@ public class ElementAndAtkWall : EditorWindow
 
 
     List<SkillInfo> skillInfoList = new List<SkillInfo>();
-    int initiactiveSkillIndex = 0;
-    int passivitySkillIndex = 0;
+    int initiactiveSkillSelectGroupIndex = 0;
+    int passivitySkillSelectGroupIndex = 0;
     string[] initiactiveNames;
     string[] passivityNames;
     List<string> initiactiveNamesCount;
@@ -259,10 +259,20 @@ public class ElementAndAtkWall : EditorWindow
             }
 
 
-            initiactiveSkillIndex = EditorGUILayout.Popup("主动技能",initiactiveSkillIndex, initiactiveNames);
-            passivitySkillIndex = EditorGUILayout.Popup("被动技能", passivitySkillIndex, passivityNames);
-            //elementLvInfoList[lvIndex].initiactiveSkillInfoList = DataMgr.Instance().GetSkillInfo(initiactiveNames[initiactiveSkillIndex]);
-            //elementLvInfoList[lvIndex].passivitySkillInfoList = DataMgr.Instance().GetSkillInfo(passivityNames[passivitySkillIndex]);
+            initiactiveSkillSelectGroupIndex = EditorGUILayout.MaskField("主动技能",initiactiveSkillSelectGroupIndex, initiactiveNames);
+            passivitySkillSelectGroupIndex = EditorGUILayout.MaskField("被动技能", passivitySkillSelectGroupIndex, passivityNames);
+
+            //string[] skills = this.GetSelectedNames(initiactiveSkillSelectGroupIndex, initiactiveNames);
+            //for (int i = 0; i < skills.Length; i++)
+            //{
+            //    elementLvInfoList[lvIndex].initiactiveSkillInfoList.Add(DataMgr.Instance().GetSkillInfo(skills[i]));
+            //}
+
+            //skills = this.GetSelectedNames(passivitySkillSelectGroupIndex, passivityNames);
+            //for (int i = 0; i < skills.Length; i++)
+            //{
+            //    elementLvInfoList[lvIndex].passivitySkillInfoList.Add(DataMgr.Instance().GetSkillInfo(skills[i]));
+            //}
         }
     }
 
