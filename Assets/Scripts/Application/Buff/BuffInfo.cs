@@ -79,6 +79,53 @@ public class BuffInfo
         }
 
     }
+
+    /// <summary>
+    /// 深复制一个Buff
+    /// </summary>
+    public BuffInfo Clone()
+    {
+        BuffInfo result = new BuffInfo();
+
+        result.buffId = buffId;
+        result.buffName = buffName;
+        result.type = type;
+        result.effect = effect;
+        result.iconResPath = iconResPath;
+
+        result.maxTier = maxTier;
+        result.priority = priority;
+        result.tagList = tagList;
+
+        result.isPermanent = isPermanent;
+        result.duration = duration;
+        result.intervalTime = intervalTime;
+
+        result.buffAddUpdate = buffAddUpdate;
+        result.buffRemoveUpdate = buffRemoveUpdate;
+
+        result.buffChangeDic = new Dictionary<string, PercentAndValue>();
+
+        foreach (var item in buffChangeDic)
+        {
+            if (item.Value == null)
+            {
+                result.buffChangeDic[item.Key] = null;
+                continue;
+            }
+
+            result.buffChangeDic[item.Key] =
+                new PercentAndValue(
+                    item.Value.value,
+                    item.Value.isPercent,
+                    item.Value.isMaxOrCurrent
+                );
+        }
+
+        return result;
+    }
+
+
 }
 
 public class PercentAndValue

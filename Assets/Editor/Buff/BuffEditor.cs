@@ -1,712 +1,1303 @@
-using Codice.Client.Commands;
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
+using Unity.VisualScripting;
 using UnityEditor;
-using UnityEditor.Overlays;
 using UnityEngine;
-using static Unity.IO.LowLevel.Unsafe.AsyncReadManagerMetrics;
 
 public class BuffEditor : EditorWindow
 {
+    private BuffData buffData;
 
-    BuffData buffData;
-    BuffInfo buffInfo;
+    /// <summary>
+    /// 当前正在编辑的Buff副本
+    /// 注意：不是数据库里的原始Buff
+    /// </summary>
+    private BuffInfo editingBuff;
 
-    bool isBeginLook = false;//是否进入查看模式
+    /// <summary>
+    /// 当前选中的Buff在列表中的索引
+    /// </summary>
+    private int selectedIndex = 0;
 
-    int buffCount;//buff总数
+    /// <summary>
+    /// 是否正在编辑已有Buff
+    /// </summary>
+    private bool isEditingExistingBuff = false;
 
-    public string[] buffNameArray;//buff名字数组
+    /// <summary>
+    /// 是否有未保存修改
+    /// </summary>
+    private bool isDirty = false;
 
-    //基础属性
-    public int buffId;//buffID
+    private Vector2 scroll;
 
-    public string buffName;//buff名字
+    private string[] buffNames = new string[0];
 
-    public E_BuffType type;//buff类型
+    // 添加属性时使用
+    private int newStatIndex = 0;
 
-    public string effect;//有什么效果
+    private Dictionary<string, string> characterStatsNameDic =
+        new Dictionary<string, string>();
 
-    public Sprite icon;//图标
-    public string iconResPath;//图标路径
+    private string[] characterStatsDisplayNames;
 
-    public int maxTier;//最大层级
-
-    public int priority;//优先级
-
-    public int tagList;//标签属性，例如火，水
-
-    //时间
-    public bool isPermanent;//是否是永久的
-
-    public float duration;//持续时间
-
-    public float intervalTime;//间隔时间，每多少秒进行一次
-
-    //更新方式
-    public E_BuffAddUpdate buffAddUpdate;//添加buff的更新方式
-
-    public E_BuffRemoveUpdate buffRemoveUpdate;//移除buff的更新方式
-
-
-
-    int labelWidth = 120;//label宽度
-    Vector2 ve;
-
-    int idIndex;//id索引
-
-    private bool isShowIdBox;//是否显示修改ID的小框
-    private int inputID;//小框中输入的修改ID
-
-    bool isCanChangeNameText;//是否可以修改名字的文本内容
-
-    bool isCanChangeEffectText;//是否可以修改效果的文本内容
-
-    bool isCanChangeTierText;//是否可以修改层级的文本内容
-
-    bool isCanChangePriorityText;//是否可以修改优先级的文本内容
-
-    E_ElementStats tag;
-
-    bool isCanChangeDurationText;//是否可以修改持续时间的文本内容
-
-    bool isCanChangeIntervalTimeText;//是否可以修改间隔时间的文本内容
-
-
-    int count;//buff值要更改的数量
-    Dictionary<string, string> characterStatsNameDic = new Dictionary<string, string>();//角色属性名字
-    Dictionary<string, PercentAndValue> buffChangeDic = new Dictionary<string, PercentAndValue>();//角色属性名字和对应需要修改的值
-
-    List<int> characterStatsNameIndexList = new List<int>();//角色属性名字索引列表
-    List<PercentAndValue> buffChangePercentAndValueList = new List<PercentAndValue>();//Buff效果数值列表
-    List<float> buffChangeValueList = new List<float>();//buff效果值列表
-    List<bool> buffChangeIsPercentList = new List<bool>();//buff效果是否百分比列表
-    List<bool> buffChangeIsMaxOrCurrentList = new List<bool>();//buff效果是否最大还是当前列表
-
-    List<string[]> characterStatsKeyNameList = new List<string[]>();//角色属性键的名字数组列表
-    string[] characterStatsKeyNameArray;//角色属性键名字数组
-    string[] buffChangeKeyNameArray;//Buff改变键名字数组
 
     [MenuItem("编辑器拓展/Buff系统")]
     public static void Create()
     {
-        EditorWindow win = EditorWindow.GetWindow<BuffEditor>();
-        win.Show();
+        BuffEditor window =
+            GetWindow<BuffEditor>("Buff系统");
+
+        window.Show();
     }
 
-    void InitInfo(bool isHasBuff,int lookId = 1)
-    {
-        if (isHasBuff)
-        {
-            //如果没有buff或者 新添加了一个buff
-            if(buffNameArray == null || buffCount != buffData.buffInfoList.Count)
-            {
-                buffCount = buffData.buffInfoList.Count;
-
-                buffNameArray = new string[buffCount];
-                for (int i = 0; i < buffNameArray.Length; i++)
-                {
-                    buffNameArray[i] = buffData.buffInfoList[i].buffName;
-                }
-            }
-
-            LookBuffInfo(lookId);
-        }
-            
-        else
-        {
-            buffCount = 0;
-            if (count == 0)
-            {
-                //自动添加一个按钮
-                count++;
-                characterStatsKeyNameList.Add(characterStatsKeyNameArray);
-                characterStatsNameIndexList.Add(0);
-                buffChangeValueList.Add(0);
-                buffChangeIsPercentList.Add(false);
-                buffChangeIsMaxOrCurrentList.Add(false);
-
-                buffChangePercentAndValueList.Add(new PercentAndValue(0,false));
-            }
-        }
-
-    }
-
-
-    void LookBuffInfo(int id)
-    {
-        buffId = id;
-        if (buffData.buffInfoList.Count <= buffId - 1)
-        {
-            buffId = 0;
-            effect = "";
-            buffName = "";
-            maxTier = 0;
-            priority = 0;
-            tagList = 0;
-            isPermanent = false;
-            duration = 0;
-            intervalTime = 0;
-            buffAddUpdate = 0;
-            buffRemoveUpdate = 0;
-            return;
-        }
-
-        buffInfo = buffData.buffInfoList[buffId - 1];
-
-        buffId = buffInfo.buffId;
-        effect = buffInfo.effect;
-        buffName = buffInfo.buffName;
-        maxTier = buffInfo.maxTier;
-        priority = buffInfo.priority;
-        tagList = buffInfo.tagList;
-
-        tag = (E_ElementStats)tagList;
-
-        isPermanent = buffInfo.isPermanent;
-        duration = buffInfo.duration;
-        intervalTime = buffInfo.intervalTime;
-        buffAddUpdate = buffInfo.buffAddUpdate;
-        buffRemoveUpdate = buffInfo.buffRemoveUpdate;
-
-
-        count = buffInfo.buffChangeDic.Count;
-
-        buffChangeDic = buffInfo.buffChangeDic;
-        buffChangeKeyNameArray = buffChangeDic.Keys.ToArray();
-
-
-        characterStatsNameIndexList.Clear();
-        characterStatsKeyNameList.Clear();
-        buffChangeValueList.Clear();
-        buffChangeIsPercentList.Clear();
-        buffChangeIsMaxOrCurrentList.Clear();
-        buffChangePercentAndValueList.Clear();
-
-        for (int i = 0; i < count; i++)
-        {
-            if (buffChangeKeyNameArray != null && buffChangeKeyNameArray.Length > 0)
-            {
-                //进行该Buff是否在外部存储了的判断，并且显示出来
-                for (int j = 0; j < characterStatsNameDic.Count; j++)
-                {
-                    if (characterStatsNameDic.GetKeyByValue(characterStatsKeyNameArray[j]) == buffChangeKeyNameArray[i])
-                    {
-                        characterStatsNameIndexList.Add(j);
-                        characterStatsKeyNameList.Add(characterStatsKeyNameArray);
-                        buffChangeValueList.Add(buffChangeDic[buffChangeKeyNameArray[i]].value);
-                        buffChangeIsPercentList.Add(buffChangeDic[buffChangeKeyNameArray[i]].isPercent);
-                            buffChangeIsMaxOrCurrentList.Add(buffChangeDic[buffChangeKeyNameArray[i]].isMaxOrCurrent);
-
-                        buffChangePercentAndValueList.Add( buffChangeDic[buffChangeKeyNameArray[i]]);
-                    }
-                }
-            }
-        }
-    }
 
     private void OnEnable()
     {
-        Debug.Log(Application.persistentDataPath);
-
         AddCharacterStatsNameDic();
 
         buffData = BuffDataMgr.Instance().buffData;
-        //如果具有buff，那么就直接显示第一个ID的buff
+
+        RefreshBuffNames();
+
+        //判断Buff数据中是否有Buff
+        //如果有
         if (buffData.buffInfoList.Count > 0)
-            InitInfo(true);
-        //如果没有buff，就需要用户输入完这些内容之后创建buff
+        {
+            //当前选择的Buff是第一个
+            //并且加载所选择的这个Buff
+            selectedIndex = 0;
+            LoadBuffForEdit(selectedIndex);
+        }
+        //如果没有
         else
-            InitInfo(false);
-
-
+        {
+            editingBuff = null;
+            isEditingExistingBuff = false;
+            isDirty = false;
+        }
     }
 
-    public void OnGUI()
-    {
-        EditorGUILayout.LabelField("当前的buff总数为：", buffCount.ToString());
 
-        isBeginLook = EditorGUILayout.Toggle("是否进入查看模式", isBeginLook);
-        if (buffCount > 0 && isBeginLook)
+    private void OnDisable()
+    {
+        
+    }
+
+
+    private void OnGUI()
+    {
+        if (buffData == null)
         {
-            idIndex = EditorGUILayout.Popup("查看哪个buff", idIndex, buffNameArray, GUILayout.Width(300));
-            if(idIndex+1 != buffId)
-                InitInfo(true, idIndex + 1);
+            buffData =
+                BuffDataMgr.Instance().buffData;
         }
 
-        GUIStyle st = new GUIStyle();
-        st.fontStyle = FontStyle.Bold;
-        st.normal.textColor = Color.white;
-        st.fontSize = 12;
+        EditorGUILayout.Space(10);
 
-        ve = EditorGUILayout.BeginScrollView(ve, false, true, GUILayout.Width(Screen.width));
+        DrawBuffSelector();
 
-        EditorGUILayout.Space(20);
-        GUILayout.Label("Buff的各项配置属性：", st);
-        //BuffID
-        BuffID();
+        EditorGUILayout.Space(10);
 
-        EditorGUILayout.Space(20);
-
-        //Buff名字
-        BuffName();
-
-        EditorGUILayout.Space(20);
-
-        //Buff类型
-        EditorGUILayout.BeginHorizontal();
-        GUILayout.Label("Buff类型", GUILayout.Width(labelWidth));
-        type = (E_BuffType)EditorGUILayout.EnumPopup(type,GUILayout.Width(100));
-        EditorGUILayout.EndHorizontal();
-
-        EditorGUILayout.Space(20);
-
-        //Buff效果
-        BuffEffect();
-
-        EditorGUILayout.Space(20);
-
-        //图标
-        if (buffName != null)
+        if (editingBuff == null)
         {
-            iconResPath = Consts.Res_UI_Sprite + "Buff/";
-            icon = ResMgr.Instance().LoadRes<Sprite>(iconResPath + buffName);
-        }  
-        else
-            icon = null;
+            EditorGUILayout.HelpBox(
+                "当前没有正在编辑的Buff",
+                MessageType.Info
+            );
 
-        if (icon != null)
-            EditorGUI.DrawPreviewTexture(GUILayoutUtility.GetRect(100,100,GUILayout.Width(100),GUILayout.Height(100)), icon.texture);
+            if (GUILayout.Button("新建Buff"))
+            {
+                CreateNewBuff();
+            }
 
-        EditorGUILayout.Space(20);
+            return;
+        }
 
-        //Buff层级
-        BuffTier();
 
-        EditorGUILayout.Space(20);
+        scroll = EditorGUILayout.BeginScrollView(scroll);
 
-        //Buff优先级
-        BuffPriority();
+        DrawBasicInfo();
 
-        EditorGUILayout.Space(20);
+        EditorGUILayout.Space(15);
 
-        //Buff标签
-        BuffTags();
+        DrawTimeInfo();
 
-        EditorGUILayout.Space(20);
+        EditorGUILayout.Space(15);
 
-        //Buff是否是永久的
-        isPermanent = EditorGUILayout.BeginToggleGroup("是否是永久的Buff", isPermanent);
+        DrawUpdateInfo();
 
-        EditorGUILayout.Space(20);
+        EditorGUILayout.Space(15);
 
-        GUI.enabled = !isPermanent;
-        //Buff持续时间
-        BuffDuration();
+        DrawBuffChangeInfo();
 
         EditorGUILayout.Space(20);
 
-        //Buff每搁多少秒生效一次
-        BuffIntervalTime();
+        DrawBottomButtons();
 
-        EditorGUILayout.EndToggleGroup();
-
-        EditorGUILayout.Space(20);
-
-        //Buff添加方式
-        EditorGUILayout.BeginHorizontal();
-        GUILayout.Label("Buff的添加方式", GUILayout.MaxWidth(labelWidth));
-        buffAddUpdate = (E_BuffAddUpdate)EditorGUILayout.EnumPopup(buffAddUpdate, GUILayout.Width(100));
-        EditorGUILayout.EndHorizontal();
-
-        EditorGUILayout.Space(20);
-
-        //Buff移除方式
-        EditorGUILayout.BeginHorizontal();
-        GUILayout.Label("Buff的移除方式", GUILayout.MaxWidth(labelWidth));
-        buffRemoveUpdate = (E_BuffRemoveUpdate)EditorGUILayout.EnumPopup(buffRemoveUpdate, GUILayout.Width(100));
-        EditorGUILayout.EndHorizontal();
-
-        EditorGUILayout.Space(20);
-
-        //Buff类型和值的更改
-        BuffTypeAndChangeStats();
-
-        EditorGUILayout.Space(20);
-
-        EditorGUILayout.BeginHorizontal();
-
-        //添加这个Buff
-        if (GUILayout.Button("添加Buff"))
-            AddBuff();
-
-        //移除buff
-        if (GUILayout.Button("移除Buff"))
-            RemoveBuff();
-
-        EditorGUILayout.EndHorizontal();
         EditorGUILayout.EndScrollView();
     }
 
 
-    void AddBuff()
-    {
-        int a = EditorUtility.DisplayDialogComplex("添加或修改Buff", "确定要添加或修改这个Buff", "确定", "取消", "修改");
-        if (a == 1)
-            return;
+    // =========================================================
+    // Buff选择
+    // =========================================================
 
-        string tipContent = "";
-        if (a == 0)
-        {
-            //如果buff数据中没有该ID的数据才可以添加
-            //添加
-            tipContent = BuffDataMgr.Instance().AddBuffInfo(buffId, buffName,type, effect, iconResPath, maxTier, priority, tagList,isPermanent,duration,intervalTime,buffAddUpdate,buffRemoveUpdate);
-        }
-        else if(a == 2)
-        {
-            tipContent = BuffDataMgr.Instance().ChangeBuffInfo(buffId, buffName,type, effect, iconResPath, maxTier, priority, tagList, isPermanent, duration, intervalTime, buffAddUpdate, buffRemoveUpdate);
-        }
-
-
-        switch (type)
-        {
-            case E_BuffType.伤害型:
-                BuffDataMgr.Instance().SetBuffChangeDic(buffId, buffChangeDic);
-                break;
-            case E_BuffType.功能型:
-                break;
-        }
-
-        EditorUtility.DisplayDialog("", tipContent, "确定");
-        InitInfo(true, buffId);
-
-    }
-
-    void RemoveBuff()
-    {
-        int a = EditorUtility.DisplayDialogComplex("移除Buff", "确定要移除这个Buff", "确定", "取消", "取消");
-        if (a == 0)
-        {
-            //如果buff数据中有这个ID的数据才移除
-            //移除
-            bool isRemoveSucceed = BuffDataMgr.Instance().RemoveBuffInfo(buffId);
-
-            if (isRemoveSucceed)
-            {
-                InitInfo(true, buffId - 1);
-                EditorUtility.DisplayDialog("", "移除成功", "确定");
-            }
-            else
-                EditorUtility.DisplayDialog("", "并没有该ID的Buff存在", "确定");
-            
-        }
-
-    }
-
-    private void BuffID()
+    private void DrawBuffSelector()
     {
         EditorGUILayout.BeginHorizontal();
 
-        GUILayout.Label("Buff的ID", GUILayout.MaxWidth(labelWidth));
-        GUILayout.Label(buffId.ToString(), GUILayout.MaxWidth(50));
+        EditorGUILayout.LabelField(
+            "当前Buff",
+            GUILayout.Width(80)
+        );
 
-        if (GUILayout.Button("修改", GUILayout.Width(100), GUILayout.Height(25)))
-            isShowIdBox = true;
-
-        if (isShowIdBox)
+        if (buffNames.Length > 0)
         {
-            EditorGUILayout.BeginHorizontal("box", GUILayout.Width(350));
-            GUILayout.Label("请更改ID：", GUILayout.MaxWidth(100));
-            inputID = EditorGUILayout.IntField(inputID,GUILayout.Width(50));
+            int newIndex = EditorGUILayout.Popup(
+                selectedIndex,
+                buffNames
+            );
 
-            
-            if (GUILayout.Button("确定", GUILayout.Width(100)))
+            if (newIndex != selectedIndex)
             {
+                if (!CheckBeforeSwitch())
+                {
+                    EditorGUILayout.EndHorizontal();
+                    return;
+                }
 
-                if (BuffDataMgr.Instance().IsHasThisId(inputID))
-                {
-                    EditorUtility.DisplayDialog("", "这个ID已经存在，请重新输入ID", "确定");
-                }
-                else
-                {
-                    buffId = inputID;
-                    isShowIdBox = false;
-                }
+                selectedIndex = newIndex;
+
+                LoadBuffForEdit(selectedIndex);
             }
-            if (GUILayout.Button("取消", GUILayout.Width(100)))
-                isShowIdBox = false;
+        }
+        else
+        {
+            EditorGUILayout.LabelField("暂无Buff");
+        }
+
+        if (GUILayout.Button(
+            "新建",
+            GUILayout.Width(70)))
+        {
+            if (!CheckBeforeSwitch())
+            {
+                EditorGUILayout.EndHorizontal();
+                return;
+            }
+
+            CreateNewBuff();
+        }
+
+        EditorGUILayout.EndHorizontal();
+
+        EditorGUILayout.LabelField(
+            "Buff数量：" +
+            buffData.buffInfoList.Count
+        );
+    }
+
+
+    // =========================================================
+    // 加载Buff
+    // =========================================================
+
+    private void LoadBuffForEdit(int index)
+    {
+        if (index < 0 ||
+            index >= buffData.buffInfoList.Count)
+        {
+            editingBuff = null;
+            return;
+        }
+
+        BuffInfo source =
+            buffData.buffInfoList[index];
+
+        // 重点：Clone
+        editingBuff = source.Clone();
+
+        isEditingExistingBuff = true;
+
+        isDirty = false;
+
+        newStatIndex = 0;
+    }
+
+
+    // =========================================================
+    // 新建Buff
+    // =========================================================
+
+    private void CreateNewBuff()
+    {
+        editingBuff = new BuffInfo();
+
+        editingBuff.buffId =
+            GetNextBuffId();
+
+        editingBuff.buffName =
+            "新Buff";
+
+        editingBuff.type =
+            default;
+
+        editingBuff.effect =
+            "";
+
+        editingBuff.iconResPath =
+            "";
+
+        editingBuff.maxTier = 1;
+
+        editingBuff.priority = 0;
+
+        editingBuff.tagList = 0;
+
+        editingBuff.isPermanent = false;
+
+        editingBuff.duration = 1;
+
+        editingBuff.intervalTime = 1;
+
+        editingBuff.buffChangeDic =
+            new Dictionary<string, PercentAndValue>();
+
+        isEditingExistingBuff = false;
+
+        isDirty = true;
+
+        newStatIndex = 0;
+    }
+
+
+    private int GetNextBuffId()
+    {
+        int id = 1;
+
+        while (BuffDataMgr.Instance().IsHasThisId(id))
+        {
+            id++;
+        }
+
+        return id;
+    }
+
+
+    // =========================================================
+    // 基础信息
+    // =========================================================
+
+    private void DrawBasicInfo()
+    {
+        EditorGUILayout.LabelField(
+            "Buff基础信息",
+            EditorStyles.boldLabel
+        );
+
+        EditorGUILayout.BeginVertical("box");
+
+        // ID
+        if (isEditingExistingBuff)
+        {
+            EditorGUI.BeginDisabledGroup(true);
+
+            EditorGUILayout.IntField(
+                "Buff ID",
+                editingBuff.buffId
+            );
+
+            EditorGUI.EndDisabledGroup();
+        }
+        else
+        {
+            int oldId =
+                editingBuff.buffId;
+
+            int newId =
+                EditorGUILayout.IntField(
+                    "Buff ID",
+                    oldId
+                );
+
+            if (newId != oldId)
+            {
+                editingBuff.buffId = newId;
+                isDirty = true;
+            }
+        }
+
+
+        DrawTextField(
+            "Buff名字",
+            ref editingBuff.buffName
+        );
+
+
+        editingBuff.type =
+            (E_BuffType)EditorGUILayout.EnumPopup(
+                "Buff类型",
+                editingBuff.type
+            );
+
+
+        DrawTextField(
+            "Buff效果",
+            ref editingBuff.effect
+        );
+
+
+        DrawTextField(
+            "图片资源路径",
+            ref editingBuff.iconResPath
+        );
+
+
+        // 图片预览
+        DrawIconPreview();
+
+
+        editingBuff.maxTier =
+            EditorGUILayout.IntField(
+                "最大层数",
+                editingBuff.maxTier
+            );
+
+
+        editingBuff.priority =
+            EditorGUILayout.IntField(
+                "优先级",
+                editingBuff.priority
+            );
+
+
+        E_ElementStats tag =
+            (E_ElementStats)editingBuff.tagList;
+
+        E_ElementStats newTag =
+            (E_ElementStats)EditorGUILayout.EnumFlagsField(
+                "Buff标签",
+                tag
+            );
+
+        if (newTag != tag)
+        {
+            editingBuff.tagList =
+                (int)newTag;
+
+            isDirty = true;
+        }
+
+        EditorGUILayout.EndVertical();
+    }
+
+
+    private void DrawIconPreview()
+    {
+        if (string.IsNullOrEmpty(
+            editingBuff.iconResPath))
+        {
+            return;
+        }
+
+        Sprite icon =
+            ResMgr.Instance().LoadRes<Sprite>(
+                editingBuff.iconResPath
+            );
+
+        if (icon == null)
+        {
+            EditorGUILayout.HelpBox(
+                "没有找到对应的图片资源",
+                MessageType.Warning
+            );
+
+            return;
+        }
+
+        GUILayout.Label(
+            "图片预览"
+        );
+
+        Rect rect =
+            GUILayoutUtility.GetRect(
+                100,
+                100,
+                GUILayout.Width(100),
+                GUILayout.Height(100)
+            );
+
+        EditorGUI.DrawPreviewTexture(
+            rect,
+            icon.texture
+        );
+    }
+
+
+    // =========================================================
+    // 时间
+    // =========================================================
+
+    private void DrawTimeInfo()
+    {
+        EditorGUILayout.LabelField(
+            "时间设置",
+            EditorStyles.boldLabel
+        );
+
+        EditorGUILayout.BeginVertical("box");
+
+        bool oldPermanent =
+            editingBuff.isPermanent;
+
+        editingBuff.isPermanent =
+            EditorGUILayout.Toggle(
+                "是否永久",
+                editingBuff.isPermanent
+            );
+
+        if (oldPermanent != editingBuff.isPermanent)
+            isDirty = true;
+
+
+        EditorGUI.BeginDisabledGroup(
+            editingBuff.isPermanent
+        );
+
+        DrawFloatField(
+            "持续时间",
+            ref editingBuff.duration
+        );
+
+        DrawFloatField(
+            "触发间隔",
+            ref editingBuff.intervalTime
+        );
+
+        EditorGUI.EndDisabledGroup();
+
+        EditorGUILayout.EndVertical();
+    }
+
+
+    // =========================================================
+    // 添加/移除方式
+    // =========================================================
+
+    private void DrawUpdateInfo()
+    {
+        EditorGUILayout.LabelField(
+            "Buff更新方式",
+            EditorStyles.boldLabel
+        );
+
+        EditorGUILayout.BeginVertical("box");
+
+        E_BuffAddUpdate oldAdd =
+            editingBuff.buffAddUpdate;
+
+        editingBuff.buffAddUpdate =
+            (E_BuffAddUpdate)EditorGUILayout.EnumPopup(
+                "添加Buff时",
+                editingBuff.buffAddUpdate
+            );
+
+        if (oldAdd != editingBuff.buffAddUpdate)
+            isDirty = true;
+
+
+        E_BuffRemoveUpdate oldRemove =
+            editingBuff.buffRemoveUpdate;
+
+        editingBuff.buffRemoveUpdate =
+            (E_BuffRemoveUpdate)EditorGUILayout.EnumPopup(
+                "移除Buff时",
+                editingBuff.buffRemoveUpdate
+            );
+
+        if (oldRemove != editingBuff.buffRemoveUpdate)
+            isDirty = true;
+
+        EditorGUILayout.EndVertical();
+    }
+
+
+    // =========================================================
+    // Buff修改属性
+    // =========================================================
+
+    private void DrawBuffChangeInfo()
+    {
+        EditorGUILayout.LabelField(
+            "Buff修改属性",
+            EditorStyles.boldLabel
+        );
+
+        EditorGUILayout.BeginVertical("box");
+
+        if (editingBuff.buffChangeDic == null)
+        {
+            editingBuff.buffChangeDic =
+                new Dictionary<string, PercentAndValue>();
+        }
+
+
+        List<string> removeList =
+            new List<string>();
+
+
+        foreach (var item in editingBuff.buffChangeDic)
+        {
+            string key = item.Key;
+
+            PercentAndValue value =
+                item.Value;
+
+            EditorGUILayout.BeginVertical("box");
+
+            EditorGUILayout.BeginHorizontal();
+
+            string displayName =
+                GetStatDisplayName(key);
+
+            EditorGUILayout.LabelField(
+                displayName,
+                EditorStyles.boldLabel
+            );
+
+            if (GUILayout.Button(
+                "删除",
+                GUILayout.Width(60)))
+            {
+                removeList.Add(key);
+            }
 
             EditorGUILayout.EndHorizontal();
-        }
-
-        EditorGUILayout.EndHorizontal();
-
-    }
-    
-    private void BuffName()
-    {
-        EditorGUILayout.BeginHorizontal();
-
-        GUILayout.Label("Buff的名字", GUILayout.MaxWidth(labelWidth));
-
-        EditorGUI.BeginDisabledGroup(!isCanChangeNameText);
-        buffName = EditorGUILayout.TextField(buffName, GUILayout.Width(50));
-        
-        EditorGUI.EndDisabledGroup();
-
-        IsChangeTextButton(ref isCanChangeNameText);
-
-        EditorGUILayout.EndHorizontal();
-    }
-
-    private void BuffEffect()
-    {
-        EditorGUILayout.BeginHorizontal();
-
-        GUILayout.Label("Buff效果", GUILayout.MaxWidth(labelWidth));
-
-        EditorGUI.BeginDisabledGroup(!isCanChangeEffectText);
-        effect = EditorGUILayout.TextField(effect, GUILayout.Height(200), GUILayout.Width(500));
-        EditorGUI.EndDisabledGroup();
-
-        IsChangeTextButton(ref isCanChangeEffectText);
-
-        EditorGUILayout.EndHorizontal();
-    }
-
-    private void BuffTier()
-    {
-        EditorGUILayout.BeginHorizontal();
-
-        GUILayout.Label("Buff最多具有几层", GUILayout.MaxWidth(labelWidth));
-
-        EditorGUI.BeginDisabledGroup(!isCanChangeTierText);
-        maxTier = int.Parse(EditorGUILayout.TextField(maxTier.ToString(), GUILayout.Width(50)));
-        EditorGUI.EndDisabledGroup();
-
-        IsChangeTextButton(ref isCanChangeTierText);
-
-        EditorGUILayout.EndHorizontal();
-    }
-
-    private void BuffPriority()
-    {
-        EditorGUILayout.BeginHorizontal();
-        GUILayout.Label("Buff的优先级", GUILayout.MaxWidth(labelWidth));
-
-        EditorGUI.BeginDisabledGroup(!isCanChangePriorityText);
-        priority = int.Parse(EditorGUILayout.TextField(priority.ToString(), GUILayout.Width(50)));
-        EditorGUI.EndDisabledGroup();
-
-        IsChangeTextButton(ref isCanChangePriorityText);
-
-        EditorGUILayout.EndHorizontal();
-    }
-
-    private void BuffTags()
-    {
-        EditorGUILayout.BeginHorizontal();
-        GUILayout.Label("Buff的标签属性", GUILayout.MaxWidth(labelWidth));
 
 
-        tag = (E_ElementStats)EditorGUILayout.EnumFlagsField(tag, GUILayout.Width(100));
-        tagList = (int)tag;
-
-        foreach (E_ElementStats flag in System.Enum.GetValues(typeof(E_ElementStats)))
-        {
-            if (flag == E_ElementStats.None) continue; // 跳过 "None" 选项
-
-            if ((tag & flag) == flag) // 判断当前 flag 是否被选中
+            if (value == null)
             {
-                string elementName = flag.ToString();
-                GUILayout.Label(elementName, GUILayout.Width(30));
+                value =
+                    new PercentAndValue(
+                        0,
+                        false,
+                        false
+                    );
+
+                editingBuff.buffChangeDic[key] =
+                    value;
+
+                isDirty = true;
             }
-            
-        }
 
-        EditorGUILayout.EndHorizontal();
-    }
 
-    private void BuffDuration()
-    {
-        EditorGUILayout.BeginHorizontal();
-        GUILayout.Space(50);
+            float oldValue =
+                value.value;
 
-        GUILayout.Label("Buff的持续时间", GUILayout.MaxWidth(labelWidth));
+            value.value =
+                EditorGUILayout.FloatField(
+                    "数值",
+                    value.value
+                );
 
-        EditorGUI.BeginDisabledGroup(!isCanChangeDurationText);
-        duration = EditorGUILayout.FloatField(duration, GUILayout.Width(50));
-        EditorGUI.EndDisabledGroup();
+            if (oldValue != value.value)
+                isDirty = true;
 
-        IsChangeTextButton(ref isCanChangeDurationText);
 
-        EditorGUILayout.EndHorizontal();
-    }
+            bool oldPercent =
+                value.isPercent;
 
-    private void BuffIntervalTime()
-    {
-        EditorGUILayout.BeginHorizontal();
-        GUILayout.Space(50);
+            value.isPercent =
+                EditorGUILayout.Toggle(
+                    "是否百分比",
+                    value.isPercent
+                );
 
-        GUILayout.Label("Buff每搁几秒触发效果", GUILayout.MaxWidth(labelWidth));
+            if (oldPercent != value.isPercent)
+                isDirty = true;
 
-        EditorGUI.BeginDisabledGroup(!isCanChangeIntervalTimeText);
-        intervalTime = EditorGUILayout.FloatField(intervalTime, GUILayout.Width(50));
-        EditorGUI.EndDisabledGroup();
 
-        IsChangeTextButton(ref isCanChangeIntervalTimeText);
+            if (value.isPercent)
+            {
+                bool oldMaxOrCurrent =
+                    value.isMaxOrCurrent;
 
-        EditorGUILayout.EndHorizontal();
-    }
+                value.isMaxOrCurrent =
+                    EditorGUILayout.Toggle(
+                        "使用最大值计算",
+                        value.isMaxOrCurrent
+                    );
 
-    private void BuffTypeAndChangeStats()
-    {
-
-        
-
-        switch (type)
-        {
-            case E_BuffType.伤害型:
-
-                if (GUILayout.Button("+", GUILayout.Width(50)))
+                if (oldMaxOrCurrent !=
+                    value.isMaxOrCurrent)
                 {
-                    if (count < characterStatsNameDic.Count)
-                    {
-                        count++;
-                        characterStatsKeyNameList.Add(characterStatsKeyNameArray);
-                        characterStatsNameIndexList.Add(0);
-                        buffChangeValueList.Add(0);
-                        buffChangeIsPercentList.Add(false);
-                        buffChangeIsMaxOrCurrentList.Add(false);
-
-                        buffChangePercentAndValueList.Add(new PercentAndValue(0,false));
-                    }
-
-                    else
-                        EditorUtility.DisplayDialog("", "没有多余的属性了","确定");
+                    isDirty = true;
                 }
+            }
 
-                EditorGUILayout.BeginVertical();
-
-
-
-                for (int i = 0; i < count; i++)
-                {
-                    string beforeKeyName = characterStatsNameDic.GetKeyByValue(characterStatsKeyNameArray[characterStatsNameIndexList[i]]);
-
-                    EditorGUIUtility.labelWidth = 100;
-                    EditorGUILayout.BeginHorizontal();
-                    //角色属性名字索引列表（从键名字列表中，选取的索引列表）
-                    characterStatsNameIndexList[i] = EditorGUILayout.Popup(characterStatsNameIndexList[i], characterStatsKeyNameList[i],GUILayout.Width(200));
-                    //buff效果值列表
-                    buffChangeValueList[i] = EditorGUILayout.FloatField(buffChangeValueList[i], GUILayout.Width(80));
-                    //buff效果是否是百分比列表
-                    buffChangeIsPercentList[i] = EditorGUILayout.Toggle("是否是百分比", buffChangeIsPercentList[i], GUILayout.Width(120));
-                    if (buffChangeIsPercentList[i])
-                    {
-                        EditorGUIUtility.labelWidth = 200;
-                        buffChangeIsMaxOrCurrentList[i] = EditorGUILayout.Toggle("百分比使用最大还是当前进行计算", buffChangeIsMaxOrCurrentList[i], GUILayout.Width(220));
-                        buffChangePercentAndValueList[i] = new PercentAndValue(buffChangeValueList[i], buffChangeIsPercentList[i], buffChangeIsMaxOrCurrentList[i]);
-                    }  
-                    else
-                    {
-                        //buff效果百分比和值列表
-                        buffChangePercentAndValueList[i] = new PercentAndValue(buffChangeValueList[i], buffChangeIsPercentList[i]);
-                    }
-
-                    
-                    string keyName = characterStatsNameDic.GetKeyByValue(characterStatsKeyNameArray[characterStatsNameIndexList[i]]);
-                    if (!buffChangeDic.ContainsKey(keyName))
-                    {
-                        buffChangeDic.Add(keyName, buffChangePercentAndValueList[i]);
-                        buffChangeDic.Remove(beforeKeyName);
-                    }
-                    else
-                        buffChangeDic[keyName] = buffChangePercentAndValueList[i];
-
-                    if (GUILayout.Button("-", GUILayout.Width(50)))
-                    {
-                        if (count > 1)
-                        {
-                            count--;
-                            characterStatsKeyNameList.RemoveAt(i);
-                            characterStatsNameIndexList.RemoveAt(i);
-                            buffChangePercentAndValueList.RemoveAt(i);
-                            buffChangeDic.Remove(keyName);
-                        }
-
-                    }
-                    EditorGUILayout.EndHorizontal();
-                }
-                EditorGUILayout.EndVertical();
-
-                break;
-            case E_BuffType.功能型:
-                break;
+            EditorGUILayout.EndVertical();
         }
+
+
+        // 删除
+        foreach (string key in removeList)
+        {
+            editingBuff.buffChangeDic.Remove(key);
+            isDirty = true;
+        }
+
+
+        EditorGUILayout.Space(10);
+
+        DrawAddStat();
+
+
+        EditorGUILayout.EndVertical();
     }
 
-    private void IsChangeTextButton(ref bool isCanChangeText)
+
+    private void DrawAddStat()
     {
+        if (characterStatsDisplayNames == null ||
+            characterStatsDisplayNames.Length == 0)
+        {
+            return;
+        }
+
 
         EditorGUILayout.BeginHorizontal();
-        if (!isCanChangeText)
+
+        newStatIndex =
+            EditorGUILayout.Popup(
+                "添加属性",
+                newStatIndex,
+                characterStatsDisplayNames
+            );
+
+
+        if (GUILayout.Button(
+            "添加",
+            GUILayout.Width(70)))
         {
-            if (GUILayout.Button("修改", GUILayout.Width(100)))
-                isCanChangeText = true;
+            AddStat();
         }
 
-        if (isCanChangeText)
-        {
-            if (GUILayout.Button("确定", GUILayout.Width(100)))
-                isCanChangeText = false;
-        }
         EditorGUILayout.EndHorizontal();
     }
 
-    /// <summary>
-    /// 添加角色属性名字
-    /// </summary>
-    public void AddCharacterStatsNameDic()
+
+    private void AddStat()
     {
-        if(!characterStatsNameDic.ContainsKey("CurrentHp"))
-            characterStatsNameDic.Add("CurrentHp","当前血量");
+        if (newStatIndex < 0 ||
+            newStatIndex >=
+            characterStatsDisplayNames.Length)
+        {
+            return;
+        }
 
-        if (!characterStatsNameDic.ContainsKey("CurrentMaxHp"))
-            characterStatsNameDic.Add("CurrentMaxHp","最大血量" );
+        string displayName =
+            characterStatsDisplayNames[newStatIndex];
 
-        if (!characterStatsNameDic.ContainsKey("CurrentAtk"))
-            characterStatsNameDic.Add("CurrentAtk", "当前攻击力");
-
-        if (!characterStatsNameDic.ContainsKey("CurrentAtkSpeed"))
-            characterStatsNameDic.Add("CurrentAtkSpeed", "当前攻击速度");
-
-        if (!characterStatsNameDic.ContainsKey("CurrentDef"))
-            characterStatsNameDic.Add("CurrentDef", "当前防御力");
-
-        if (!characterStatsNameDic.ContainsKey("CurrentAtkRadius"))
-            characterStatsNameDic.Add("CurrentAtkRadius", "当前攻击范围");
-
-        if (!characterStatsNameDic.ContainsKey("Money"))
-            characterStatsNameDic.Add("Money", "获得的金钱或是需要的金钱");
-
-        if (!characterStatsNameDic.ContainsKey("CurrentMoveSpeed"))
-            characterStatsNameDic.Add("CurrentMoveSpeed", "当前移动速度");
-
-        if (!characterStatsNameDic.ContainsKey("DamageBoostReduction"))
-            characterStatsNameDic.Add("DamageBoostReduction", "百分比增伤减伤");
+        string key =
+            characterStatsNameDic.GetKeyByValue(
+                displayName
+            );
 
 
-        //这两个不是属于伤害型属性，它属于功能型
-        if (!characterStatsNameDic.ContainsKey("isCanMove"))
-            characterStatsNameDic.Add("isCanMove", "当前是否可以移动");
+        if (string.IsNullOrEmpty(key))
+        {
+            return;
+        }
 
-        if (!characterStatsNameDic.ContainsKey("isCanAtk"))
-            characterStatsNameDic.Add("isCanAtk", "当前是否可以攻击");
 
-        characterStatsKeyNameArray = characterStatsNameDic.Values.ToArray();
+        if (editingBuff.buffChangeDic.ContainsKey(key))
+        {
+            EditorUtility.DisplayDialog(
+                "添加失败",
+                "这个属性已经存在。",
+                "确定"
+            );
+
+            return;
+        }
+
+
+        editingBuff.buffChangeDic.Add(
+            key,
+            new PercentAndValue(
+                0,
+                false,
+                false
+            )
+        );
+
+        isDirty = true;
+    }
+
+
+    // =========================================================
+    // 底部按钮
+    // =========================================================
+
+    private void DrawBottomButtons()
+    {
+        EditorGUILayout.BeginHorizontal();
+
+        if (GUILayout.Button(
+            "保存当前Buff",
+            GUILayout.Height(35)))
+        {
+            SaveCurrentBuff();
+        }
+
+
+        if (GUILayout.Button(
+            "放弃当前修改",
+            GUILayout.Height(35)))
+        {
+            DiscardCurrentChanges();
+        }
+
+
+        if (isEditingExistingBuff)
+        {
+            if (GUILayout.Button(
+                "删除Buff",
+                GUILayout.Height(35)))
+            {
+                RemoveCurrentBuff();
+            }
+        }
+
+        EditorGUILayout.EndHorizontal();
+
+
+        if (isDirty)
+        {
+            EditorGUILayout.HelpBox(
+                "当前Buff有未保存的修改。",
+                MessageType.Warning
+            );
+        }
+    }
+
+
+    // =========================================================
+    // 保存
+    // =========================================================
+
+    private void SaveCurrentBuff()
+    {
+        if (editingBuff == null)
+            return;
+
+
+        if (editingBuff.buffId <= 0)
+        {
+            EditorUtility.DisplayDialog(
+                "保存失败",
+                "Buff ID 必须大于0。",
+                "确定"
+            );
+
+            return;
+        }
+
+
+        if (string.IsNullOrWhiteSpace(
+            editingBuff.buffName))
+        {
+            EditorUtility.DisplayDialog(
+                "保存失败",
+                "Buff名字不能为空。",
+                "确定"
+            );
+
+            return;
+        }
+
+
+        if (!isEditingExistingBuff)
+        {
+            // 新建
+            if (BuffDataMgr.Instance().IsHasThisId(editingBuff.buffId))
+            {
+                EditorUtility.DisplayDialog(
+                    "保存失败",
+                    "Buff ID 已经存在。",
+                    "确定"
+                );
+
+                return;
+            }
+
+
+            string result =
+                BuffDataMgr.Instance().AddBuffInfo(
+                    editingBuff.buffId,
+                    editingBuff.buffName,
+                    editingBuff.type,
+                    editingBuff.effect,
+                    editingBuff.iconResPath,
+                    editingBuff.maxTier,
+                    editingBuff.priority,
+                    editingBuff.tagList,
+                    editingBuff.isPermanent,
+                    editingBuff.duration,
+                    editingBuff.intervalTime,
+                    editingBuff.buffAddUpdate,
+                    editingBuff.buffRemoveUpdate
+                );
+
+
+            if (result != "添加成功")
+            {
+                EditorUtility.DisplayDialog(
+                    "保存失败",
+                    result,
+                    "确定"
+                );
+
+                return;
+            }
+
+
+            BuffDataMgr.Instance().SetBuffChangeDic(
+                editingBuff.buffId,
+                editingBuff.buffChangeDic
+            );
+
+
+            RefreshBuffNames();
+
+            selectedIndex =
+                FindBuffIndex(
+                    editingBuff.buffId
+                );
+
+            isEditingExistingBuff = true;
+
+            isDirty = false;
+
+            EditorUtility.DisplayDialog(
+                "保存成功",
+                "Buff创建成功。",
+                "确定"
+            );
+        }
+        else
+        {
+            // 修改
+            string result =
+                BuffDataMgr.Instance().ChangeBuffInfo(
+                    editingBuff.buffId,
+                    editingBuff.buffName,
+                    editingBuff.type,
+                    editingBuff.effect,
+                    editingBuff.iconResPath,
+                    editingBuff.maxTier,
+                    editingBuff.priority,
+                    editingBuff.tagList,
+                    editingBuff.isPermanent,
+                    editingBuff.duration,
+                    editingBuff.intervalTime,
+                    editingBuff.buffAddUpdate,
+                    editingBuff.buffRemoveUpdate
+                );
+
+
+            if (result != "修改完毕")
+            {
+                EditorUtility.DisplayDialog(
+                    "保存失败",
+                    result,
+                    "确定"
+                );
+
+                return;
+            }
+
+
+            BuffDataMgr.Instance().SetBuffChangeDic(
+                editingBuff.buffId,
+                editingBuff.buffChangeDic
+            );
+
+
+            RefreshBuffNames();
+
+            isDirty = false;
+
+            EditorUtility.DisplayDialog(
+                "保存成功",
+                "Buff修改成功。",
+                "确定"
+            );
+        }
+    }
+
+
+    // =========================================================
+    // 放弃修改
+    // =========================================================
+
+    private void DiscardCurrentChanges()
+    {
+        if (!isDirty)
+            return;
+
+
+        if (!isEditingExistingBuff)
+        {
+            // 新建Buff还没保存
+            if (buffData.buffInfoList.Count > 0)
+            {
+                selectedIndex = 0;
+
+                LoadBuffForEdit(
+                    selectedIndex
+                );
+            }
+            else
+            {
+                CreateNewBuff();
+            }
+
+            return;
+        }
+
+
+        // 重新从数据库Clone
+        LoadBuffForEdit(
+            selectedIndex
+        );
+    }
+
+
+    // =========================================================
+    // 切换前检查
+    // =========================================================
+
+    private bool CheckBeforeSwitch()
+    {
+        // 没有修改，直接允许切换
+        if (!isDirty)
+            return true;
+
+
+        int result =
+            EditorUtility.DisplayDialogComplex(
+                "存在未保存的修改",
+                "当前Buff有未保存的修改。",
+                "保存",
+                "取消",
+                "不保存"
+            );
+
+
+        // =========================
+        // 保存
+        // =========================
+
+        if (result == 0)
+        {
+            SaveCurrentBuff();
+
+            // Save失败，不允许切换
+            if (isDirty)
+                return false;
+
+            return true;
+        }
+
+
+        // =========================
+        // 取消
+        // =========================
+
+        if (result == 1)
+        {
+            // 什么都不要做
+            // 保持当前Buff继续编辑
+            return false;
+        }
+
+
+        // =========================
+        // 不保存
+        // =========================
+
+        if (result == 2)
+        {
+            if (isEditingExistingBuff)
+            {
+                // 重新从数据库读取
+                LoadBuffForEdit(selectedIndex);
+            }
+            else
+            {
+                // 当前是一个还没有保存的新Buff
+                editingBuff = null;
+                isEditingExistingBuff = false;
+                isDirty = false;
+            }
+
+            return true;
+        }
+
+
+        return false;
+    }
+
+
+    // =========================================================
+    // 删除
+    // =========================================================
+
+    private void RemoveCurrentBuff()
+    {
+        if (!isEditingExistingBuff ||
+            editingBuff == null)
+        {
+            return;
+        }
+
+
+        bool confirm =
+            EditorUtility.DisplayDialog(
+                "删除Buff",
+                "确定要删除：\n\n" +
+                editingBuff.buffName +
+                "\n\nID：" +
+                editingBuff.buffId,
+                "删除",
+                "取消"
+            );
+
+
+        if (!confirm)
+            return;
+
+
+        bool success =
+            BuffDataMgr.Instance()
+            .RemoveBuffInfo(
+                editingBuff.buffId
+            );
+
+
+        if (!success)
+        {
+            EditorUtility.DisplayDialog(
+                "删除失败",
+                "没有找到这个Buff。",
+                "确定"
+            );
+
+            return;
+        }
+
+
+        RefreshBuffNames();
+
+        if (buffData.buffInfoList.Count > 0)
+        {
+            selectedIndex =
+                Mathf.Clamp(
+                    selectedIndex,
+                    0,
+                    buffData.buffInfoList.Count - 1
+                );
+
+            LoadBuffForEdit(
+                selectedIndex
+            );
+        }
+        else
+        {
+            CreateNewBuff();
+        }
+
+
+        isDirty = false;
+    }
+
+
+    // =========================================================
+    // 工具
+    // =========================================================
+
+    private void RefreshBuffNames()
+    {
+        if (buffData == null)
+        {
+            buffNames =
+                new string[0];
+
+            return;
+        }
+
+
+        buffNames =
+            new string[
+                buffData.buffInfoList.Count
+            ];
+
+
+        for (int i = 0;
+             i < buffNames.Length;
+             i++)
+        {
+            buffNames[i] =
+                buffData.buffInfoList[i].buffName;
+        }
+    }
+
+
+    private int FindBuffIndex(int id)
+    {
+        for (int i = 0;
+             i < buffData.buffInfoList.Count;
+             i++)
+        {
+            if (buffData.buffInfoList[i].buffId == id)
+                return i;
+        }
+
+        return -1;
+    }
+
+
+    private string GetStatDisplayName(
+        string key)
+    {
+        if (characterStatsNameDic
+            .ContainsKey(key))
+        {
+            return characterStatsNameDic[key];
+        }
+
+        return key;
+    }
+
+
+    private void DrawTextField(
+        string label,
+        ref string value)
+    {
+        string oldValue = value;
+
+        value =
+            EditorGUILayout.TextField(
+                label,
+                value
+            );
+
+        if (oldValue != value)
+            isDirty = true;
+    }
+
+
+    private void DrawFloatField(
+        string label,
+        ref float value)
+    {
+        float oldValue = value;
+
+        value =
+            EditorGUILayout.FloatField(
+                label,
+                value
+            );
+
+        if (!Mathf.Approximately(
+            oldValue,
+            value))
+        {
+            isDirty = true;
+        }
+    }
+
+
+    // =========================================================
+    // 属性列表
+    // =========================================================
+
+    private void AddCharacterStatsNameDic()
+    {
+        characterStatsNameDic.Clear();
+
+        characterStatsNameDic.Add(
+            "CurrentHp",
+            "当前血量"
+        );
+
+        characterStatsNameDic.Add(
+            "CurrentMaxHp",
+            "最大血量"
+        );
+
+        characterStatsNameDic.Add(
+            "CurrentAtk",
+            "当前攻击力"
+        );
+
+        characterStatsNameDic.Add(
+            "CurrentAtkSpeed",
+            "当前攻击速度"
+        );
+
+        characterStatsNameDic.Add(
+            "CurrentDef",
+            "当前防御力"
+        );
+
+        characterStatsNameDic.Add(
+            "CurrentAtkRadius",
+            "当前攻击范围"
+        );
+
+        characterStatsNameDic.Add(
+            "Money",
+            "获得的金钱或是需要的金钱"
+        );
+
+        characterStatsNameDic.Add(
+            "CurrentMoveSpeed",
+            "当前移动速度"
+        );
+
+        characterStatsNameDic.Add(
+            "DamageBoostReduction",
+            "百分比增伤减伤"
+        );
+
+        characterStatsNameDic.Add(
+            "isCanMove",
+            "当前是否可以移动"
+        );
+
+        characterStatsNameDic.Add(
+            "isCanAtk",
+            "当前是否可以攻击"
+        );
+
+
+        characterStatsDisplayNames =
+            new string[
+                characterStatsNameDic.Count
+            ];
+
+
+        int index = 0;
+
+        foreach (string value
+            in characterStatsNameDic.Values)
+        {
+            characterStatsDisplayNames[index] =
+                value;
+
+            index++;
+        }
     }
 }

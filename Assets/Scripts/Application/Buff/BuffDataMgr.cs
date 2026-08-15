@@ -16,6 +16,11 @@ public class BuffDataMgr : Single<BuffDataMgr>
 
     public string AddBuffInfo(int buffId, string buffName, E_BuffType type, string effect, string iconResPath, int maxTier, int priority, int tagList, bool isPermanent, float duration, float intervalTime, E_BuffAddUpdate buffAddUpdate, E_BuffRemoveUpdate buffRemoveUpdate)
     {
+        if (IsHasThisId(buffId))
+        {
+            return "已经存在该Buff ID，无法添加";
+        }
+
         for (int i = 0; i < buffData.buffInfoList.Count; i++)
         {
             if (buffData.buffInfoList[i].buffName == buffName)
@@ -35,15 +40,10 @@ public class BuffDataMgr : Single<BuffDataMgr>
     {
         for (int i = 0; i < buffData.buffInfoList.Count; i++)
         {
-            if (buffData.buffInfoList[i].buffId == buffId)
+            BuffInfo buffInfo = buffData.buffInfoList[i];
+            if (buffInfo.buffId == buffId)
             {
-                buffData.buffInfoList[i].ChangeBuffInfo(buffId, buffName, type, effect, iconResPath, maxTier, priority, tagList, isPermanent, duration, intervalTime, buffAddUpdate, buffRemoveUpdate);
-                SaveData();
-                return "修改完毕";
-            }
-            if (buffData.buffInfoList[i].buffName == buffName)
-            {
-                buffData.buffInfoList[i].ChangeBuffInfo(buffId, buffName, type, effect, iconResPath, maxTier, priority, tagList, isPermanent, duration, intervalTime, buffAddUpdate, buffRemoveUpdate);
+                buffInfo.ChangeBuffInfo(buffId, buffName, type, effect, iconResPath, maxTier, priority, tagList, isPermanent, duration, intervalTime, buffAddUpdate, buffRemoveUpdate);
                 SaveData();
                 return "修改完毕";
             }
