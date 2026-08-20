@@ -40,10 +40,6 @@ public class SkillInfo
     [DisplayName("要添加的buff的ID")]
     public List<int> buffIdList;//要添加的buff的ID列表
     //-----------
-    //-----------新数据
-    [DisplayName("要添加的buff的列表")]
-    public List<SkillBuffConfig> buffConfigList = new List<SkillBuffConfig>(); //要添加的buff的列表
-    //-----------
 
     [DisplayName("技能释放类型")]
     public E_SkillEffectType skillEffectType;

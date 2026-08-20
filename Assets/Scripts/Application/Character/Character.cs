@@ -421,8 +421,8 @@ public class Character : MonoBehaviour
 
     #region 技能部分
 
-    Dictionary<int, List<SkillInfo>> initiactiveSkillDic = new Dictionary<int, List<SkillInfo>> ();
-    Dictionary<int, List<SkillInfo>> passivitySkillDic = new Dictionary<int, List<SkillInfo>>();
+    Dictionary<int, List<LvSkillInfo>> initiactiveSkillDic = new Dictionary<int, List<LvSkillInfo>> ();
+    Dictionary<int, List<LvSkillInfo>> passivitySkillDic = new Dictionary<int, List<LvSkillInfo>>();
 
     public List<List<SkillBase>> skillBaseList = new List<List<SkillBase>>();
     public Dictionary<int, List<SkillBase>> initiactiveSkillBaseDic = new Dictionary<int, List<SkillBase>>();
@@ -430,20 +430,20 @@ public class Character : MonoBehaviour
     public Dictionary<int, List<SkillBase>> passivitySkillBaseDic = new Dictionary<int, List<SkillBase>>();
     public Dictionary<(int, E_ElementStats), List<SkillBase>> passivitySkillBaseElementDic = new Dictionary<(int, E_ElementStats), List<SkillBase>>();
 
-    public List<SkillInfo> GetAllSkillInfo(bool isInitiactiveOrPassivity)
+    public List<LvSkillInfo> GetAllSkillInfo(bool isInitiactiveOrPassivity)
     {
-        List<SkillInfo> allSkillInfoList = new List<SkillInfo>();
+        List<LvSkillInfo> allSkillInfoList = new List<LvSkillInfo>();
         initiactiveSkillDic = itemInfo.GetAllSkillInfo(true);
         passivitySkillDic = itemInfo.GetAllSkillInfo(false);
 
         initiactiveSkillDic = initiactiveSkillDic.ToDictionary(
             kv => kv.Key,
-            kv => kv.Value.Where(skill => skill.id != 0).ToList()
+            kv => kv.Value.Where(skill => skill.skillInfo.id != 0).ToList()
         );
 
         passivitySkillDic = passivitySkillDic.ToDictionary(
             kv => kv.Key,
-            kv => kv.Value.Where(skill => skill.id != 1).ToList()
+            kv => kv.Value.Where(skill => skill.skillInfo.id != 1).ToList()
         );
 
 
@@ -458,13 +458,13 @@ public class Character : MonoBehaviour
 
         if (element != null)
         {
-            List<List<SkillInfo>> elementSkillInfoList = itemInfo.GetAllElementSkillInfo(element.elementStatsList[0], isInitiactiveOrPassivity);
+            List<List<LvSkillInfo>> elementSkillInfoList = itemInfo.GetAllElementSkillInfo(element.elementStatsList[0], isInitiactiveOrPassivity);
             
             for (int i = 0; i < elementSkillInfoList.Count; i++)
             {
-                foreach (SkillInfo skillInfo in elementSkillInfoList[i])
+                foreach (LvSkillInfo skillInfo in elementSkillInfoList[i])
                 {
-                    if (skillInfo.id != 0 && skillInfo.id != 1)
+                    if (skillInfo.skillInfo.id != 0 && skillInfo.skillInfo.id != 1)
                     {
                         allSkillInfoList.Add(skillInfo);
                     }

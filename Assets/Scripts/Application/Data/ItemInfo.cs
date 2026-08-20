@@ -107,12 +107,12 @@ public class ItemInfo
     /// 得到所有技能数据
     /// </summary>
     /// <returns></returns>
-    public Dictionary<int, List<SkillInfo>> GetAllSkillInfo(bool isInitiactiveOrPassivity)
+    public Dictionary<int, List<LvSkillInfo>> GetAllSkillInfo(bool isInitiactiveOrPassivity)
     {
-        Dictionary<int, List<SkillInfo>> skillInfoDic = new Dictionary<int, List<SkillInfo>>();
+        Dictionary<int, List<LvSkillInfo>> skillInfoDic = new Dictionary<int, List<LvSkillInfo>>();
         foreach (var lvInfo in lvInfoList)
         {
-            skillInfoDic.Add(lvInfo.lvId, lvInfo.GetSkillInfo(isInitiactiveOrPassivity));
+            skillInfoDic.Add(lvInfo.lvId, lvInfo.GetLvSkillInfo(isInitiactiveOrPassivity));
         }
         return skillInfoDic;
     }
@@ -121,9 +121,9 @@ public class ItemInfo
     /// </summary>
     /// <param name="elementStats"></param>
     /// <returns></returns>
-    public List<List<SkillInfo>> GetAllElementSkillInfo(E_ElementStats elementStats, bool isInitiactiveOrPassivity)
+    public List<List<LvSkillInfo>> GetAllElementSkillInfo(E_ElementStats elementStats, bool isInitiactiveOrPassivity)
     {
-        List<List<SkillInfo>> skillInfoList = new List<List<SkillInfo>>();
+        List<List<LvSkillInfo>> skillInfoList = new List<List<LvSkillInfo>>();
 
         for (int i = 0; i < elementInfoList.Count; i++)
         {
@@ -132,7 +132,7 @@ public class ItemInfo
                 List<LvInfo> lvInfoList = elementInfoList[i].lvInfoList;
                 for (int j = 0; j < lvInfoList.Count; j++)
                 {
-                    skillInfoList.Add(lvInfoList[j].GetSkillInfo(isInitiactiveOrPassivity));
+                    skillInfoList.Add(lvInfoList[j].GetLvSkillInfo(isInitiactiveOrPassivity));
                 }
             }
         }
@@ -144,12 +144,12 @@ public class ItemInfo
     /// <param name="lv"></param>
     /// <param name="isInitiactiveOrPassivity"></param>
     /// <returns></returns>
-    public List<SkillInfo> GetSkillInfo(int lv,bool  isInitiactiveOrPassivity)
+    public List<LvSkillInfo> GetSkillInfo(int lv,bool  isInitiactiveOrPassivity)
     {
         for (int i = 0; i < lvInfoList.Count; i++)
         {
             if (lvInfoList[i].lvId == lv)
-                return lvInfoList[i].GetSkillInfo(isInitiactiveOrPassivity);
+                return lvInfoList[i].GetLvSkillInfo(isInitiactiveOrPassivity);
         }
         return null;
     }
@@ -160,7 +160,7 @@ public class ItemInfo
     /// <param name="lv"></param>
     /// <param name="isInitiactiveOrPassivity"></param>
     /// <returns></returns>
-    public List<SkillInfo> GetElementSkillInfo(E_ElementStats elementStats,int lv,bool isInitiactiveOrPassivity)
+    public List<LvSkillInfo> GetElementSkillInfo(E_ElementStats elementStats,int lv,bool isInitiactiveOrPassivity)
     {
         for (int i = 0; i < elementInfoList.Count; i++)
         {
@@ -170,7 +170,7 @@ public class ItemInfo
                 for (int j = 0; j < lvInfoList.Count; j++)
                 {
                     if (lvInfoList[j].lvId == lv)
-                        return lvInfoList[j].GetSkillInfo(isInitiactiveOrPassivity);
+                        return lvInfoList[j].GetLvSkillInfo(isInitiactiveOrPassivity);
 
                 }
             }

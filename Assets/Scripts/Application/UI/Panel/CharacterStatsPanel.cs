@@ -354,8 +354,8 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
         initiactiveSkillCoolImageDic.Clear();
 
 
-        List<SkillInfo> initiactiveSkillInfoList = character.GetAllSkillInfo(true);
-        List<SkillInfo> passivitySkillInfoList = character.GetAllSkillInfo(false);
+        List<LvSkillInfo> initiactiveSkillInfoList = character.GetAllSkillInfo(true);
+        List<LvSkillInfo> passivitySkillInfoList = character.GetAllSkillInfo(false);
 
         for (int i = 0; i < initiactiveSkillInfoList.Count; i++)
         {
@@ -383,15 +383,15 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
     }
 
 
-    void InitiactiveSkill(List<SkillInfo> initiactiveSkillInfoList,int index)
+    void InitiactiveSkill(List<LvSkillInfo> initiactiveSkillInfoList,int index)
     {
         ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_UI_Other + "InitiactiveSkill", (initiactiveSkill) =>
         {
             initiactiveSkillObjList.Add(initiactiveSkill);
             initiactiveSkill.transform.SetParent(initiactiveSkillPanel, false);
 
-            int lv = initiactiveSkillInfoList[index].needLv;
-            E_ElementStats element = initiactiveSkillInfoList[index].needElement;
+            int lv = initiactiveSkillInfoList[index].skillInfo.needLv;
+            E_ElementStats element = initiactiveSkillInfoList[index].skillInfo.needElement;
 
             //按钮释放技能的图片
             Image initiactiveSkillButtonImage;
@@ -399,7 +399,7 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
                 initiactiveSkillButtonImage = FindComp<Image>(initiactiveSkill.transform, "SkillButton", lv,true);
             else
                 initiactiveSkillButtonImage = FindComp<Image>(initiactiveSkill.transform, "SkillButton", lv);
-            initiactiveSkillButtonImage.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("InitiactiveSkill", initiactiveSkillInfoList[index].iconName);
+            initiactiveSkillButtonImage.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("InitiactiveSkill", initiactiveSkillInfoList[index].skillInfo.iconName);
             Button skillButton = initiactiveSkillButtonImage.GetComponent<Button>();
 
             Image im = initiactiveSkillButtonImage.transform.FindSon("CountDownImage").GetComponent<Image>();
@@ -419,19 +419,19 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
 
             //所需的等级
             TextMeshProUGUI initiactiveSkillNeedLv = FindComp<TextMeshProUGUI>(initiactiveSkill.transform, "NeedLv", lv);
-            initiactiveSkillNeedLv.text = "Lv" + initiactiveSkillInfoList[index].needLv;
+            initiactiveSkillNeedLv.text = "Lv" + initiactiveSkillInfoList[index].skillInfo.needLv;
             //是否手动的开关
             Toggle initiactiveSkillmanualToggle = FindComp<Toggle>(initiactiveSkill.transform, "ManualToggle", lv);
-            initiactiveSkillmanualToggle.isOn = !initiactiveSkillInfoList[index].isAuto;
+            initiactiveSkillmanualToggle.isOn = !initiactiveSkillInfoList[index].skillInfo.isAuto;
             //是否自动的开关
             Toggle initiactiveSkillautoToggle = FindComp<Toggle>(initiactiveSkill.transform, "AutoToggle", lv);
-            initiactiveSkillautoToggle.isOn = initiactiveSkillInfoList[index].isAuto;
+            initiactiveSkillautoToggle.isOn = initiactiveSkillInfoList[index].skillInfo.isAuto;
             //冷却时间
             TextMeshProUGUI initiactiveSkillCoolTime = FindComp<TextMeshProUGUI>(initiactiveSkill.transform, "CoolTimeText", lv);
-            initiactiveSkillCoolTime.text = initiactiveSkillInfoList[index].coolTime.ToString();
+            initiactiveSkillCoolTime.text = initiactiveSkillInfoList[index].skillInfo.coolTime.ToString();
             //蓝量
             TextMeshProUGUI initiactiveSkillMp = FindComp<TextMeshProUGUI>(initiactiveSkill.transform, "MpText", lv);
-            initiactiveSkillMp.text = initiactiveSkillInfoList[index].mp.ToString();
+            initiactiveSkillMp.text = initiactiveSkillInfoList[index].skillInfo.mp.ToString();
             //需要的元素
             Image initiactiveSkillElementImage = FindComp<Image>(initiactiveSkill.transform, "NeedElement", lv);
             if (element != E_ElementStats.None)
@@ -443,7 +443,7 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
                 initiactiveSkillElementImage.gameObject.SetActive(false);
             //描述
             TextMeshProUGUI initiactiveDescription = FindComp<TextMeshProUGUI>(initiactiveSkill.transform, "DescriptionText", lv);
-            initiactiveDescription.text = initiactiveSkillInfoList[index].description.ToString();
+            initiactiveDescription.text = initiactiveSkillInfoList[index].skillInfo.description.ToString();
 
             //技能锁
             Image initiactiveSkillLockImage = FindComp<Image>(initiactiveSkill.transform, "SkillLock", lv);
@@ -468,21 +468,21 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
         });
     }
 
-    void PassivitySkill(List<SkillInfo> passivitySkillInfoList,int index)
+    void PassivitySkill(List<LvSkillInfo> passivitySkillInfoList,int index)
     {
-        if (passivitySkillInfoList[index].needLv == 0)
+        if (passivitySkillInfoList[index].skillInfo.needLv == 0)
             return;
         ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_UI_Other + "PassivitySkill", (passivitySkill) =>
         {
-            int lv = passivitySkillInfoList[index].needLv;
-            E_ElementStats element = passivitySkillInfoList[index].needElement;
+            int lv = passivitySkillInfoList[index].skillInfo.needLv;
+            E_ElementStats element = passivitySkillInfoList[index].skillInfo.needElement;
             passivitySkill.transform.SetParent(passivitySkillPanel, false);
 
             TextMeshProUGUI passivityDescription = FindComp<TextMeshProUGUI>(passivitySkill.transform, "SkillText", lv);
-            passivityDescription.text = passivitySkillInfoList[index].description;
+            passivityDescription.text = passivitySkillInfoList[index].skillInfo.description;
 
             TextMeshProUGUI passivitySkillNeedLv = FindComp<TextMeshProUGUI>(passivitySkill.transform, "NeedLv", lv);
-            passivitySkillNeedLv.text = "Lv" + passivitySkillInfoList[index].needLv;
+            passivitySkillNeedLv.text = "Lv" + passivitySkillInfoList[index].skillInfo.needLv;
 
             Image passivitySkillNeedElement = FindComp<Image>(passivitySkill.transform, "NeedElement", lv);
             if (element != E_ElementStats.None)

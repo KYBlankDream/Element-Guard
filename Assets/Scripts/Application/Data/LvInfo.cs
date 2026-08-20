@@ -48,10 +48,9 @@ public class LvInfo : CharacterInfo
     public float comboIntervalTime;//连击间隔时间
 
     [HideInEditor]
-    public List<SkillInfo> initiactiveSkillInfoList = new List<SkillInfo>();//主动技能数据
+    public List<LvSkillInfo> initiactiveSkillInfoList = new List<LvSkillInfo>();//主动技能数据
     [HideInEditor]
-    public List<SkillInfo> passivitySkillInfoList = new List<SkillInfo>();//被动技能数据
-
+    public List<LvSkillInfo> passivitySkillInfoList = new List<LvSkillInfo>();//被动技能数据
 
     [HideInEditor]
     public E_ElementStats element;//元素
@@ -62,15 +61,15 @@ public class LvInfo : CharacterInfo
         this.lvId = lvId;
     }
 
-    public List<SkillInfo> GetSkillInfo(bool isInitiactiveOrPassivity)
+    public List<LvSkillInfo> GetLvSkillInfo(bool isInitiactiveOrPassivity)
     {
         if (isInitiactiveOrPassivity)
         {
             for (int i = 0; i < initiactiveSkillInfoList.Count; i++)
             {
                 if (element != E_ElementStats.None)
-                    initiactiveSkillInfoList[i].needElement = element;
-                initiactiveSkillInfoList[i].needLv = lvId;
+                    initiactiveSkillInfoList[i].skillInfo.needElement = element;
+                initiactiveSkillInfoList[i].skillInfo.needLv = lvId;
             }
 
             return initiactiveSkillInfoList;
@@ -80,11 +79,32 @@ public class LvInfo : CharacterInfo
             for (int i = 0; i < passivitySkillInfoList.Count; i++)
             {
                 if (element != E_ElementStats.None)
-                    passivitySkillInfoList[i].needElement = element;
-                passivitySkillInfoList[i].needLv = lvId;
+                    passivitySkillInfoList[i].skillInfo.needElement = element;
+                passivitySkillInfoList[i].skillInfo.needLv = lvId;
             }
             
             return passivitySkillInfoList;
         }
+    }
+
+    public List<SkillInfo> GetSkillInfo(bool isInitiactiveOrPassivity)
+    {
+        List<SkillInfo> skillInfoList = new List<SkillInfo>();
+        if (isInitiactiveOrPassivity)
+        {
+            foreach (var item in initiactiveSkillInfoList)
+            {
+                skillInfoList.Add(item.skillInfo);
+            }
+            
+        }
+        else
+        {
+            foreach (var item in passivitySkillInfoList)
+            {
+                skillInfoList.Add(item.skillInfo);
+            }
+        }
+        return skillInfoList;
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -16,6 +17,8 @@ public class ItemListEditor : EditorWindow
 
 
     List<SkillInfo> skillInfoList = new List<SkillInfo>();
+    List<LvSkillInfo> lvSkillInfoList = new List<LvSkillInfo>();
+
     int initiactiveSkillIndex = 0;
     int passivitySkillIndex = 0;
     //int initiactiveSkillSelectGroupIndex;
@@ -53,6 +56,11 @@ public class ItemListEditor : EditorWindow
 
 
         skillInfoList = DataMgr.Instance().GetAllSkillInfo();
+
+        foreach (var item in skillInfoList)
+        {
+            lvSkillInfoList.Add(new LvSkillInfo(item));
+        }
     }
 
     private void OnGUI()
@@ -183,10 +191,10 @@ public class ItemListEditor : EditorWindow
         LvInfo currentLvInfo = lvInfoList[lvIndex];
 
         if (currentLvInfo.initiactiveSkillInfoList == null)
-            currentLvInfo.initiactiveSkillInfoList = new List<SkillInfo>();
+            currentLvInfo.initiactiveSkillInfoList = new List<LvSkillInfo>();
 
         if (currentLvInfo.passivitySkillInfoList == null)
-            currentLvInfo.passivitySkillInfoList = new List<SkillInfo>();
+            currentLvInfo.passivitySkillInfoList = new List<LvSkillInfo>();
 
 
         // =========================
@@ -206,9 +214,12 @@ public class ItemListEditor : EditorWindow
             GUILayout.Height(150)
         );
 
-        for (int i = 0; i < skillInfoList.Count; i++)
+        
+
+
+        for (int i = 0; i < lvSkillInfoList.Count; i++)
         {
-            SkillInfo skill = skillInfoList[i];
+            SkillInfo skill = lvSkillInfoList[i].skillInfo;
 
             if (skill.skillType != E_SkillType.Initiactive)
                 continue;
@@ -220,28 +231,28 @@ public class ItemListEditor : EditorWindow
                 continue;
             }
 
-            bool isSelected =
-                currentLvInfo.initiactiveSkillInfoList.Contains(skill);
+            bool isSelected = currentLvInfo.GetSkillInfo(true).Contains(skill);
 
             bool newSelected = EditorGUILayout.ToggleLeft(
-                skill.skillName,
-                isSelected
+            skill.skillName,
+            isSelected
             );
 
             if (newSelected != isSelected)
             {
                 if (newSelected)
                 {
-                    if (!currentLvInfo.initiactiveSkillInfoList.Contains(skill))
+                    if (!currentLvInfo.GetSkillInfo(true).Contains(skill))
                     {
-                        currentLvInfo.initiactiveSkillInfoList.Add(skill);
+                        //currentLvInfo.initiactiveSkillInfoList.Add(skill);
                     }
                 }
                 else
                 {
-                    currentLvInfo.initiactiveSkillInfoList.Remove(skill);
+                    //currentLvInfo.initiactiveSkillInfoList.Remove(skill);
                 }
             }
+
         }
 
         EditorGUILayout.EndScrollView();
@@ -279,7 +290,7 @@ public class ItemListEditor : EditorWindow
             }
 
             bool isSelected =
-                currentLvInfo.passivitySkillInfoList.Contains(skill);
+                currentLvInfo.GetSkillInfo(false).Contains(skill);
 
             bool newSelected = EditorGUILayout.ToggleLeft(
                 skill.skillName,
@@ -290,14 +301,14 @@ public class ItemListEditor : EditorWindow
             {
                 if (newSelected)
                 {
-                    if (!currentLvInfo.passivitySkillInfoList.Contains(skill))
+                    if (!currentLvInfo.GetSkillInfo(false).Contains(skill))
                     {
-                        currentLvInfo.passivitySkillInfoList.Add(skill);
+                        //currentLvInfo.passivitySkillInfoList.Add(skill);
                     }
                 }
                 else
                 {
-                    currentLvInfo.passivitySkillInfoList.Remove(skill);
+                    //currentLvInfo.passivitySkillInfoList.Remove(skill);
                 }
             }
         }
