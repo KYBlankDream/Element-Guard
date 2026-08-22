@@ -112,7 +112,7 @@ public class ItemInfo
         Dictionary<int, List<LvSkillInfo>> skillInfoDic = new Dictionary<int, List<LvSkillInfo>>();
         foreach (var lvInfo in lvInfoList)
         {
-            skillInfoDic.Add(lvInfo.lvId, lvInfo.GetLvSkillInfo(isInitiactiveOrPassivity));
+            skillInfoDic.Add(lvInfo.lvId, lvInfo.GetLvSkillInfoList(isInitiactiveOrPassivity));
         }
         return skillInfoDic;
     }
@@ -132,7 +132,7 @@ public class ItemInfo
                 List<LvInfo> lvInfoList = elementInfoList[i].lvInfoList;
                 for (int j = 0; j < lvInfoList.Count; j++)
                 {
-                    skillInfoList.Add(lvInfoList[j].GetLvSkillInfo(isInitiactiveOrPassivity));
+                    skillInfoList.Add(lvInfoList[j].GetLvSkillInfoList(isInitiactiveOrPassivity));
                 }
             }
         }
@@ -149,7 +149,7 @@ public class ItemInfo
         for (int i = 0; i < lvInfoList.Count; i++)
         {
             if (lvInfoList[i].lvId == lv)
-                return lvInfoList[i].GetLvSkillInfo(isInitiactiveOrPassivity);
+                return lvInfoList[i].GetLvSkillInfoList(isInitiactiveOrPassivity);
         }
         return null;
     }
@@ -170,7 +170,7 @@ public class ItemInfo
                 for (int j = 0; j < lvInfoList.Count; j++)
                 {
                     if (lvInfoList[j].lvId == lv)
-                        return lvInfoList[j].GetLvSkillInfo(isInitiactiveOrPassivity);
+                        return lvInfoList[j].GetLvSkillInfoList(isInitiactiveOrPassivity);
 
                 }
             }

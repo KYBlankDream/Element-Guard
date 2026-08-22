@@ -61,7 +61,7 @@ public class LvInfo : CharacterInfo
         this.lvId = lvId;
     }
 
-    public List<LvSkillInfo> GetLvSkillInfo(bool isInitiactiveOrPassivity)
+    public List<LvSkillInfo> GetLvSkillInfoList(bool isInitiactiveOrPassivity)
     {
         if (isInitiactiveOrPassivity)
         {
@@ -87,7 +87,7 @@ public class LvInfo : CharacterInfo
         }
     }
 
-    public List<SkillInfo> GetSkillInfo(bool isInitiactiveOrPassivity)
+    public List<SkillInfo> GetSkillInfoList(bool isInitiactiveOrPassivity)
     {
         List<SkillInfo> skillInfoList = new List<SkillInfo>();
         if (isInitiactiveOrPassivity)
@@ -107,4 +107,6 @@ public class LvInfo : CharacterInfo
         }
         return skillInfoList;
     }
+
+    
 }

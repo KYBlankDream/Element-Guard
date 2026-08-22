@@ -219,22 +219,25 @@ public class ItemListEditor : EditorWindow
 
         for (int i = 0; i < lvSkillInfoList.Count; i++)
         {
-            SkillInfo skill = lvSkillInfoList[i].skillInfo;
+            LvSkillInfo skill = lvSkillInfoList[i];
 
-            if (skill.skillType != E_SkillType.Initiactive)
+            if (skill.skillInfo.skillType != E_SkillType.Initiactive)
                 continue;
 
             // 搜索过滤
             if (!string.IsNullOrEmpty(activeSkillSearch) &&
-                !skill.skillName.Contains(activeSkillSearch))
+                !skill.skillInfo.skillName.Contains(activeSkillSearch))
             {
                 continue;
             }
 
-            bool isSelected = currentLvInfo.GetSkillInfo(true).Contains(skill);
+            bool isSelected = currentLvInfo.GetSkillInfoList(true).Contains(skill.skillInfo);
+
+            //=======
+            EditorGUILayout.BeginHorizontal();
 
             bool newSelected = EditorGUILayout.ToggleLeft(
-            skill.skillName,
+            skill.skillInfo.skillName,
             isSelected
             );
 
@@ -242,17 +245,33 @@ public class ItemListEditor : EditorWindow
             {
                 if (newSelected)
                 {
-                    if (!currentLvInfo.GetSkillInfo(true).Contains(skill))
+                    if (!currentLvInfo.GetSkillInfoList(true).Contains(skill.skillInfo))
                     {
-                        //currentLvInfo.initiactiveSkillInfoList.Add(skill);
+                        currentLvInfo.initiactiveSkillInfoList.Add(skill);
                     }
                 }
                 else
                 {
-                    //currentLvInfo.initiactiveSkillInfoList.Remove(skill);
+                    currentLvInfo.initiactiveSkillInfoList.Remove(skill);
                 }
             }
 
+            if (newSelected)
+            {
+                
+                if (GUILayout.Button(
+                    "技能数值配置",
+                    GUILayout.Width(100)))
+                {
+                    SkillConfigEditor.Open(
+                        currentLvInfo,
+                        skill
+                    );
+                }
+            }
+
+            EditorGUILayout.EndHorizontal();
+            //=======
         }
 
         EditorGUILayout.EndScrollView();
@@ -275,25 +294,28 @@ public class ItemListEditor : EditorWindow
             GUILayout.Height(150)
         );
 
-        for (int i = 0; i < skillInfoList.Count; i++)
+        for (int i = 0; i < lvSkillInfoList.Count; i++)
         {
-            SkillInfo skill = skillInfoList[i];
+            LvSkillInfo skill = lvSkillInfoList[i];
 
-            if (skill.skillType != E_SkillType.Passivity)
+            if (skill.skillInfo.skillType != E_SkillType.Passivity)
                 continue;
 
             // 搜索过滤
             if (!string.IsNullOrEmpty(passiveSkillSearch) &&
-                !skill.skillName.Contains(passiveSkillSearch))
+                !skill.skillInfo.skillName.Contains(passiveSkillSearch))
             {
                 continue;
             }
 
             bool isSelected =
-                currentLvInfo.GetSkillInfo(false).Contains(skill);
+                currentLvInfo.GetSkillInfoList(false).Contains(skill.skillInfo);
+
+            //=======
+            EditorGUILayout.BeginHorizontal();
 
             bool newSelected = EditorGUILayout.ToggleLeft(
-                skill.skillName,
+                skill.skillInfo.skillName,
                 isSelected
             );
 
@@ -301,16 +323,32 @@ public class ItemListEditor : EditorWindow
             {
                 if (newSelected)
                 {
-                    if (!currentLvInfo.GetSkillInfo(false).Contains(skill))
+                    if (!currentLvInfo.GetSkillInfoList(false).Contains(skill.skillInfo))
                     {
-                        //currentLvInfo.passivitySkillInfoList.Add(skill);
+                        currentLvInfo.passivitySkillInfoList.Add(skill);
                     }
                 }
                 else
                 {
-                    //currentLvInfo.passivitySkillInfoList.Remove(skill);
+                    currentLvInfo.passivitySkillInfoList.Remove(skill);
                 }
             }
+
+            if (newSelected)
+            {
+
+                if (GUILayout.Button(
+                    "技能数值配置",
+                    GUILayout.Width(100)))
+                {
+                    SkillConfigEditor.Open(
+                        currentLvInfo,
+                        skill
+                    );
+                }
+            }
+            EditorGUILayout.EndHorizontal();
+            //=======
         }
 
         EditorGUILayout.EndScrollView();

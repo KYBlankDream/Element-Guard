@@ -94,6 +94,20 @@ public class BuffDataMgr : Single<BuffDataMgr>
         return null;
     }
 
+    public BuffInfo GetBuffInfo(string name)
+    {
+        for (int i = 0; i < buffData.buffInfoList.Count; i++)
+        {
+            if (buffData.buffInfoList[i].buffName == name)
+                return buffData.buffInfoList[i];
+        }
+        return null;
+    }
+
+    public List<BuffInfo> GetAllBuffInfo()
+    {
+        return buffData.buffInfoList;
+    }
 
 
     public void SaveData()

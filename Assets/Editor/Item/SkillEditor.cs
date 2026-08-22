@@ -8,14 +8,17 @@ public class SkillEditor : EditorWindow
     // 数据
     // =========================================================
 
-    private List<SkillInfo> skillInfoList =
-        new List<SkillInfo>();
+    private List<SkillInfo> skillInfoList = new List<SkillInfo>();
+    private List<BuffInfo> buffInfoList = new List<BuffInfo>();
 
     // 当前正在编辑的副本
     private SkillInfo editingSkill;
 
     // 当前选择的技能
-    private int selectedIndex = 0;
+    private int skillSelectedIndex = 0;
+
+    //当前选择的Buff
+    private int buffSelectedIndex = 0;
 
     // 是否正在编辑已经保存的技能
     private bool isEditingExistingSkill = false;
@@ -24,6 +27,7 @@ public class SkillEditor : EditorWindow
     private bool isDirty = false;
 
     private string[] skillNames = new string[0];
+    private string[] buffNames = new string[0];
 
     private Vector2 scroll;
 
@@ -35,8 +39,7 @@ public class SkillEditor : EditorWindow
     [MenuItem("编辑器拓展/道具/技能")]
     public static void Create()
     {
-        SkillEditor window =
-            GetWindow<SkillEditor>("技能");
+        SkillEditor window = GetWindow<SkillEditor>("技能");
 
         window.Show();
     }
@@ -48,15 +51,16 @@ public class SkillEditor : EditorWindow
 
     private void OnEnable()
     {
-        skillInfoList =
-            DataMgr.Instance().GetAllSkillInfo();
+        skillInfoList = DataMgr.Instance().GetAllSkillInfo();
+        buffInfoList = BuffDataMgr.Instance().GetAllBuffInfo();
 
         RefreshSkillNames();
+        RefreashBuffNames();
 
         if (skillInfoList.Count > 0)
         {
-            selectedIndex = 0;
-            LoadSkillForEdit(selectedIndex);
+            skillSelectedIndex = 0;
+            LoadSkillForEdit(skillSelectedIndex);
         }
         else
         {
@@ -81,10 +85,7 @@ public class SkillEditor : EditorWindow
 
         if (editingSkill == null)
         {
-            EditorGUILayout.HelpBox(
-                "当前没有正在编辑的技能",
-                MessageType.Info
-            );
+            EditorGUILayout.HelpBox("当前没有正在编辑的技能",MessageType.Info);
 
             if (GUILayout.Button("新建技能"))
             {
@@ -94,8 +95,7 @@ public class SkillEditor : EditorWindow
             return;
         }
 
-        scroll =
-            EditorGUILayout.BeginScrollView(scroll);
+        scroll = EditorGUILayout.BeginScrollView(scroll);
 
         DrawSkillInfo();
 
@@ -115,20 +115,13 @@ public class SkillEditor : EditorWindow
     {
         EditorGUILayout.BeginHorizontal();
 
-        EditorGUILayout.LabelField(
-            "当前技能",
-            GUILayout.Width(70)
-        );
+        EditorGUILayout.LabelField("当前技能",GUILayout.Width(70));
 
         if (skillNames.Length > 0)
         {
-            int newIndex =
-                EditorGUILayout.Popup(
-                    selectedIndex,
-                    skillNames
-                );
+            int newIndex = EditorGUILayout.Popup(skillSelectedIndex,skillNames);
 
-            if (newIndex != selectedIndex)
+            if (newIndex != skillSelectedIndex)
             {
                 if (!CheckBeforeSwitch())
                 {
@@ -136,9 +129,9 @@ public class SkillEditor : EditorWindow
                     return;
                 }
 
-                selectedIndex = newIndex;
+                skillSelectedIndex = newIndex;
 
-                LoadSkillForEdit(selectedIndex);
+                LoadSkillForEdit(skillSelectedIndex);
             }
         }
         else
@@ -146,9 +139,7 @@ public class SkillEditor : EditorWindow
             EditorGUILayout.LabelField("暂无技能");
         }
 
-        if (GUILayout.Button(
-            "新建",
-            GUILayout.Width(70)))
+        if (GUILayout.Button("新建",GUILayout.Width(70)))
         {
             if (!CheckBeforeSwitch())
             {
@@ -161,10 +152,7 @@ public class SkillEditor : EditorWindow
 
         EditorGUILayout.EndHorizontal();
 
-        EditorGUILayout.LabelField(
-            "技能数量：" +
-            skillInfoList.Count
-        );
+        EditorGUILayout.LabelField("技能数量：" + skillInfoList.Count);
     }
 
 
@@ -174,15 +162,13 @@ public class SkillEditor : EditorWindow
 
     private void LoadSkillForEdit(int index)
     {
-        if (index < 0 ||
-            index >= skillInfoList.Count)
+        if (index < 0 || index >= skillInfoList.Count)
         {
             editingSkill = null;
             return;
         }
 
-        SkillInfo source =
-            skillInfoList[index];
+        SkillInfo source = skillInfoList[index];
 
         // SkillInfo 目前没有 Clone 方法的话，
         // 这里先直接引用。
@@ -237,10 +223,7 @@ public class SkillEditor : EditorWindow
 
     private void DrawSkillInfo()
     {
-        EditorGUILayout.LabelField(
-            "技能基础信息",
-            EditorStyles.boldLabel
-        );
+        EditorGUILayout.LabelField("技能基础信息",EditorStyles.boldLabel);
 
         EditorGUILayout.BeginVertical("box");
 
@@ -249,18 +232,11 @@ public class SkillEditor : EditorWindow
         // ID
         // -----------------------------------------------------
 
-        EditorGUI.BeginDisabledGroup(
-            isEditingExistingSkill
-        );
+        EditorGUI.BeginDisabledGroup(isEditingExistingSkill);
 
-        int oldId =
-            editingSkill.id;
+        int oldId =editingSkill.id;
 
-        int newId =
-            EditorGUILayout.IntField(
-                "技能ID",
-                oldId
-            );
+        int newId =EditorGUILayout.IntField("技能ID",oldId);
 
         if (newId != oldId)
         {
@@ -275,34 +251,23 @@ public class SkillEditor : EditorWindow
         // 技能名字
         // -----------------------------------------------------
 
-        DrawTextField(
-            "技能名字",
-            ref editingSkill.skillName
-        );
+        DrawTextField("技能名字",ref editingSkill.skillName);
 
 
         // -----------------------------------------------------
         // 图片
         // -----------------------------------------------------
 
-        DrawTextField(
-            "图片名字",
-            ref editingSkill.iconName
-        );
+        DrawTextField("图片名字",ref editingSkill.iconName);
 
 
         // -----------------------------------------------------
         // 是否自动
         // -----------------------------------------------------
 
-        bool oldAuto =
-            editingSkill.isAuto;
+        bool oldAuto = editingSkill.isAuto;
 
-        editingSkill.isAuto =
-            EditorGUILayout.Toggle(
-                "是否是自动",
-                editingSkill.isAuto
-            );
+        editingSkill.isAuto =EditorGUILayout.Toggle("是否是自动",editingSkill.isAuto);
 
         if (oldAuto != editingSkill.isAuto)
             isDirty = true;
@@ -312,14 +277,12 @@ public class SkillEditor : EditorWindow
         // 描述
         // -----------------------------------------------------
 
-        string oldDescription =
-            editingSkill.description;
+        EditorGUILayout.LabelField("描述");
+        EditorGUILayout.Space(1);
 
-        editingSkill.description =
-            EditorGUILayout.TextArea(
-                editingSkill.description,
-                GUILayout.MinHeight(60)
-            );
+        string oldDescription = editingSkill.description;
+
+        editingSkill.description =EditorGUILayout.TextArea(editingSkill.description,GUILayout.MinHeight(60));
 
         if (oldDescription != editingSkill.description)
             isDirty = true;
@@ -329,14 +292,9 @@ public class SkillEditor : EditorWindow
         // 技能类型
         // -----------------------------------------------------
 
-        E_SkillType oldSkillType =
-            editingSkill.skillType;
+        E_SkillType oldSkillType =editingSkill.skillType;
 
-        editingSkill.skillType =
-            (E_SkillType)EditorGUILayout.EnumPopup(
-                "技能类型",
-                editingSkill.skillType
-            );
+        editingSkill.skillType =(E_SkillType)EditorGUILayout.EnumPopup("技能类型",editingSkill.skillType);
 
         if (oldSkillType != editingSkill.skillType)
             isDirty = true;
@@ -346,30 +304,55 @@ public class SkillEditor : EditorWindow
         // 技能触发类型
         // -----------------------------------------------------
 
-        E_SkillTriggerType oldTriggerType =
-            editingSkill.skillTriggerType;
+        E_SkillTriggerType oldTriggerType =editingSkill.skillTriggerType;
 
-        editingSkill.skillTriggerType =
-            (E_SkillTriggerType)EditorGUILayout.EnumPopup(
-                "技能触发类型",
-                editingSkill.skillTriggerType
+        editingSkill.skillTriggerType =(E_SkillTriggerType)EditorGUILayout.EnumPopup("技能触发类型",editingSkill.skillTriggerType);
+
+        if (oldTriggerType != editingSkill.skillTriggerType)
+            isDirty = true;
+
+        // -----------------------------------------------------
+        // 拥有的Buff
+        // -----------------------------------------------------
+        EditorGUILayout.LabelField("技能 Buff 配置",EditorStyles.boldLabel);
+        List<int> buffIdList = new List<int>();
+
+        for (int i = 0; i < buffInfoList.Count; i++)
+        {
+            BuffInfo buffInfo = buffInfoList[i];
+
+
+            bool isSelected = editingSkill.buffIdList.Contains(buffInfo.buffId);
+
+            bool newSelected = EditorGUILayout.ToggleLeft(
+                buffInfo.buffName,
+                isSelected
             );
 
-        if (oldTriggerType !=
-            editingSkill.skillTriggerType)
-        {
-            isDirty = true;
+            if (newSelected != isSelected)
+            {
+                if (newSelected)
+                {
+                    if (!editingSkill.buffIdList.Contains(buffInfo.buffId))
+                    {
+                        editingSkill.buffIdList.Add(buffInfo.buffId);
+                    }
+                }
+                else
+                {
+                    editingSkill.buffIdList.Remove(buffInfo.buffId);
+                }
+            }
         }
 
 
         EditorGUILayout.EndVertical();
 
-
         EditorGUILayout.Space(10);
 
         EditorGUILayout.HelpBox(
-            "技能的具体数值、Buff参数、冷却、持续时间等效果参数，不在这里配置。\n" +
-            "这些数据由实体自己的等级配置决定。",
+            "技能的具体数值、Buff具体参数、冷却、持续时间等效果参数，不在这里配置。\n" +
+            "这些数据由实体自己的等级配置决定",
             MessageType.Info
         );
     }
@@ -460,7 +443,7 @@ public class SkillEditor : EditorWindow
              i < skillInfoList.Count;
              i++)
         {
-            if (i == selectedIndex)
+            if (i == skillSelectedIndex)
                 continue;
 
             if (skillInfoList[i].id ==
@@ -487,7 +470,7 @@ public class SkillEditor : EditorWindow
                 editingSkill
             );
 
-            selectedIndex =
+            skillSelectedIndex =
                 skillInfoList.Count - 1;
 
             isEditingExistingSkill = true;
@@ -499,7 +482,7 @@ public class SkillEditor : EditorWindow
 
         else
         {
-            skillInfoList[selectedIndex] =
+            skillInfoList[skillSelectedIndex] =
                 editingSkill;
         }
 
@@ -543,7 +526,7 @@ public class SkillEditor : EditorWindow
 
         // 重新从数据读取
         LoadSkillForEdit(
-            selectedIndex
+            skillSelectedIndex
         );
     }
 
@@ -593,7 +576,7 @@ public class SkillEditor : EditorWindow
             if (isEditingExistingSkill)
             {
                 LoadSkillForEdit(
-                    selectedIndex
+                    skillSelectedIndex
                 );
             }
             else
@@ -643,7 +626,7 @@ public class SkillEditor : EditorWindow
 
 
         skillInfoList.RemoveAt(
-            selectedIndex
+            skillSelectedIndex
         );
 
 
@@ -657,15 +640,15 @@ public class SkillEditor : EditorWindow
 
         if (skillInfoList.Count > 0)
         {
-            selectedIndex =
+            skillSelectedIndex =
                 Mathf.Clamp(
-                    selectedIndex,
+                    skillSelectedIndex,
                     0,
                     skillInfoList.Count - 1
                 );
 
             LoadSkillForEdit(
-                selectedIndex
+                skillSelectedIndex
             );
         }
         else
@@ -699,6 +682,14 @@ public class SkillEditor : EditorWindow
         }
     }
 
+    private void RefreashBuffNames()
+    {
+        buffNames = new string[buffInfoList.Count];
+        for (int i = 0; i < buffNames.Length; i++)
+        {
+            buffNames[i] = buffInfoList[i].buffName;
+        }
+    }
 
     private int GetNextSkillId()
     {
