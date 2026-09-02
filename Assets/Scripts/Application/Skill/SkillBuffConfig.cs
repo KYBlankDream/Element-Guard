@@ -24,6 +24,7 @@ public class SkillBuffConfig
     public SkillBuffConfig(int buffId)
     {
         this.buffId = buffId;
+        buffChangeDic.Add("CurrentAtkSpeed", new PercentAndValue());
     }
 
     public SkillBuffConfig Clone()

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEditor;
 using UnityEngine;
 
@@ -313,8 +314,8 @@ public class SkillConfigEditor : EditorWindow
         SkillInfo skillInfo =
             lvSkillInfo.skillInfo;
 
-        if (skillInfo.buffIdList == null ||
-            skillInfo.buffIdList.Count == 0)
+        if (lvSkillInfo.buffConfigList == null ||
+            lvSkillInfo.buffConfigList.Count == 0)
         {
             EditorGUILayout.HelpBox(
                 "这个技能没有配置 Buff。\n" +
@@ -363,6 +364,8 @@ public class SkillConfigEditor : EditorWindow
         );
 
         EditorGUILayout.Space(5);
+
+
 
         if (templateBuff.buffChangeDic == null ||
             templateBuff.buffChangeDic.Count == 0)

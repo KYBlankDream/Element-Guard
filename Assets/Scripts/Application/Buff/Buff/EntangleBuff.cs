@@ -18,13 +18,13 @@ public class EntangleBuff : Buff
 
         PoolMgr.Instance().OnEnter(Consts.Res_Effect_SkillEffect + "²øÔ¹ÌÙ", (o) =>
         {
-            if (currentTime < buffInfo.duration && this.o != null)
-            {
-                Debug.Log("2");
-                PoolMgr.Instance().OnDisable(o);
-                o = null;
-                return;
-            }
+            //if (currentTime < buffInfo.duration && this.o != null)
+            //{
+            //    Debug.Log("2");
+            //    PoolMgr.Instance().OnDisable(o);
+            //    o = null;
+            //    return;
+            //}
             
             o.transform.position = target.transform.position;
             this.o = o;

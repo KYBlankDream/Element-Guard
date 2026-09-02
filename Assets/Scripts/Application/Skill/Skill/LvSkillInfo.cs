@@ -23,5 +23,15 @@ public class LvSkillInfo
     public LvSkillInfo(SkillInfo skillInfo)
     {
         this.skillInfo = skillInfo;
+
+        if (skillInfo.buffIdList == null ||
+            skillInfo.buffIdList.Count <= 0)
+            return;
+
+        foreach (int buffId in skillInfo.buffIdList)
+        {
+            SkillBuffConfig config = new SkillBuffConfig(buffId);
+            buffConfigList.Add(config);
+        }
     }
 }

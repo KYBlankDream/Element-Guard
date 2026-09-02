@@ -22,12 +22,12 @@ public class TimeAtkSpeedUpBuff : Buff
 
     public override void OnUpdate()
     {
-        if (pier >= buffInfo.maxTier)
-            return;
-        float value = create.ChangeAtkSpeed(percentAndValue.value, percentAndValue.isPercent, percentAndValue.isMaxOrCurrent);
-        Debug.Log("百分比增加的值:" + percentAndValue.value+"==="+ buffInfo.buffChangeDic["CurrentAtkSpeed"].value);
-        addValue += value;//增加的值
-        pier++;
+        //if (pier >= buffInfo.maxTier)
+        //    return;
+        //float value = create.ChangeAtkSpeed(percentAndValue.value, percentAndValue.isPercent, percentAndValue.isMaxOrCurrent);
+        //Debug.Log("百分比增加的值:" + percentAndValue.value+"==="+ buffInfo.buffChangeDic["CurrentAtkSpeed"].value);
+        //addValue += value;//增加的值
+        //pier++;
     }
 
     public override void OnRemove()
@@ -57,7 +57,6 @@ public class TimeAtkSpeedUpBuff : Buff
         percentAndValue.isMaxOrCurrent = isMaxOrCurrent;
 
         SetIntervalTime(intervalTime);
-        buffInfo.maxTier = maxTier;
 
         // 保留原来的层数
         pier = currentTier;

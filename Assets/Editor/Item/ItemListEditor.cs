@@ -256,7 +256,7 @@ public class ItemListEditor : EditorWindow
                 }
             }
 
-            if (newSelected)
+            if (isSelected)
             {
                 
                 if (GUILayout.Button(
@@ -334,7 +334,7 @@ public class ItemListEditor : EditorWindow
                 }
             }
 
-            if (newSelected)
+            if (isSelected)
             {
 
                 if (GUILayout.Button(
