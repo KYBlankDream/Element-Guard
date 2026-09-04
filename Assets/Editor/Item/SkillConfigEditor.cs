@@ -1,4 +1,7 @@
+using Codice.Client.Commands;
+using System;
 using System.Collections.Generic;
+using System.Windows.Forms;
 using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEditor;
 using UnityEngine;
@@ -113,11 +116,6 @@ public class SkillConfigEditor : EditorWindow
          * SkillInfo 中定义的 Buff 是否已经存在于当前 LvSkillInfo。
          */
 
-        foreach (int buffId in skillInfo.buffIdList)
-        {
-
-        }
-
         foreach (SkillBuffConfig templateBuff in lvSkillInfo.buffConfigList)
         {
             if (templateBuff == null)
@@ -176,6 +174,11 @@ public class SkillConfigEditor : EditorWindow
         }
 
         return null;
+    }
+
+    private BuffInfo FindBuff(int buffId)
+    {
+        return BuffDataMgr.Instance().GetBuffInfo(buffId);
     }
 
     /// <summary>
@@ -326,6 +329,23 @@ public class SkillConfigEditor : EditorWindow
             return;
         }
 
+        BuffInfo buffInfo = null;
+
+        foreach (int buffId in skillInfo.buffIdList)
+        {
+            buffInfo = FindBuff(buffId);
+
+            if (buffInfo == null)
+                return;
+
+            EditorGUILayout.LabelField(
+                buffInfo.buffName,
+                EditorStyles.boldLabel
+            );
+
+            DrawSingleBuff(buffInfo);
+        }
+
         for (int i = 0;i < lvSkillInfo.buffConfigList.Count;i++)
         {
             SkillBuffConfig templateBuff = lvSkillInfo.buffConfigList[i];
@@ -346,6 +366,7 @@ public class SkillConfigEditor : EditorWindow
 
             EditorGUILayout.Space(10);
         }
+
     }
 
     /// <summary>
@@ -356,12 +377,6 @@ public class SkillConfigEditor : EditorWindow
         SkillBuffConfig currentBuff)
     {
         EditorGUILayout.BeginVertical("box");
-
-        EditorGUILayout.LabelField(
-            "Buff ID：",
-            templateBuff.buffId.ToString(),
-            EditorStyles.boldLabel
-        );
 
         EditorGUILayout.Space(5);
 
@@ -405,6 +420,31 @@ public class SkillConfigEditor : EditorWindow
         }
 
         EditorGUILayout.EndVertical();
+    }
+
+    private void DrawSingleBuff(BuffInfo buffInfo)
+    {
+
+
+        buffInfo.maxTier = 
+            EditorGUILayout.IntField(
+            "最大层级",
+            buffInfo.maxTier);
+
+        buffInfo.duration =
+            EditorGUILayout.FloatField(
+            "持续时间",
+            buffInfo.duration);
+
+        buffInfo.intervalTime =
+            EditorGUILayout.FloatField(
+            "间隔时间",
+            buffInfo.intervalTime);
+
+        buffInfo.isPermanent =
+            EditorGUILayout.Toggle(
+                "是否永久",
+                buffInfo.isPermanent);
     }
 
     /// <summary>
