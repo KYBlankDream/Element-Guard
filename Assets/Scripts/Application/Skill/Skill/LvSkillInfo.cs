@@ -177,6 +177,7 @@ public class LvSkillInfo
         SkillInfo result = new SkillInfo();
 
         result.skillName = source.skillName;
+        result.runtimeSkillClassNameList = source.runtimeSkillClassNameList;
         result.id = source.id;
         result.iconName = source.iconName;
         result.isAuto = source.isAuto;
