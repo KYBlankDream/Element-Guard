@@ -213,8 +213,19 @@ public class ChineseDisplayField : Single<ChineseDisplayField>
                 if(v != null)
                     shootObjIndex = DataMgr.Instance().GetIndexByName(v.resName);
 
+                // [v4修改] 防止子弹数据为空，或者当前索引已经超出范围时访问 names[shootObjIndex] 导致 IndexOutOfRangeException。
                 string[] names = DataMgr.Instance().GetAllShootObjName();
+
+                if (names == null || names.Length == 0)
+                {
+                    EditorGUILayout.HelpBox("当前没有可用的子弹数据，请先配置子弹数据。", MessageType.Warning);
+                    continue;
+                }
+
+                // [v4修改] GetIndexByName 找不到时可能返回 -1，这里统一限制在合法范围。
+                shootObjIndex = Mathf.Clamp(shootObjIndex, 0, names.Length - 1);
                 shootObjIndex = EditorGUILayout.Popup("哪个子弹", shootObjIndex, names);
+                shootObjIndex = Mathf.Clamp(shootObjIndex, 0, names.Length - 1);
 
                 ShootObjInfo newvalue = DataMgr.Instance().GetShootObjInfo(names[shootObjIndex]);
                 field.SetValue(info, newvalue);

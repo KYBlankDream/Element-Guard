@@ -176,6 +176,14 @@ public class SkillConfigEditor : EditorWindow
                 EditorStyles.boldLabel
             );
 
+            int oldMaxTier = config.maxTier;
+            config.maxTier = EditorGUILayout.IntField(
+                "最大层级",
+                config.maxTier
+            );
+            if (oldMaxTier != config.maxTier)
+                isDirty = true;
+
             bool oldPermanent = config.isPermanent;
             config.isPermanent = EditorGUILayout.Toggle(
                 "是否永久",

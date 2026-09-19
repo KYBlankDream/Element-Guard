@@ -731,16 +731,15 @@ public class Character : MonoBehaviour
 
         for (int i = 0; i < lvSkillInfoList.Count; i++)
         {
-            SkillBase skill = SkillRuntimeFactory.Create(
+            List<SkillBase> createdList = SkillRuntimeFactory.CreateAll(
                 lvSkillInfoList[i],
                 createdSkills
             );
 
-            if (skill == null)
+            if (createdList == null || createdList.Count == 0)
                 continue;
 
-            result.Add(skill);
-            createdSkills.Add(skill);
+            result.AddRange(createdList);
         }
 
         return result;

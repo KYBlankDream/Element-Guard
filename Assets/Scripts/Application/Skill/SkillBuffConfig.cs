@@ -9,6 +9,11 @@ public class SkillBuffConfig
     public int buffId;
 
     /// <summary>
+    /// 当前等级这个Buff的最大层级
+    /// </summary>
+    public int maxTier;
+
+    /// <summary>
     /// 当前等级这个 Buff 是否永久存在。
     /// </summary>
     public bool isPermanent;
@@ -48,6 +53,7 @@ public class SkillBuffConfig
         SkillBuffConfig result = new SkillBuffConfig();
 
         result.buffId = buffId;
+        result.maxTier = maxTier;
         result.isPermanent = isPermanent;
         result.duration = duration;
         result.intervalTime = intervalTime;

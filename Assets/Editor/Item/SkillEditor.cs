@@ -379,6 +379,9 @@ public class SkillEditor : EditorWindow
     {
         EditorGUILayout.LabelField("技能运行脚本");
 
+        if (editingSkill.runtimeSkillClassNameList == null)
+            editingSkill.runtimeSkillClassNameList = new List<string>();
+
         List<Type> skillTypes = new List<Type>();
         Type[] types = TypeCache.GetTypesDerivedFrom<SkillBase>().ToArray();
 
@@ -393,57 +396,62 @@ public class SkillEditor : EditorWindow
         skillTypes.Sort((a, b) =>
             string.Compare(a.Name, b.Name, StringComparison.Ordinal));
 
-        string[] names = new string[skillTypes.Count + 1];
-        names[0] = "不绑定";
+        EditorGUILayout.BeginVertical("box");
 
-        int currentIndex = 0;
-
-        for (int i = 0; i < skillTypes.Count; i++)
-        {
-            names[i + 1] = skillTypes[i].Name;
-
-            if (skillTypes[i].Name ==
-                editingSkill.runtimeSkillClassName)
-            {
-                currentIndex = i + 1;
-            }
-        }
-
-        int newIndex = EditorGUILayout.Popup(
-            "运行脚本",
-            currentIndex,
-            names
-        );
-
-        string newClassName =
-            newIndex == 0
-                ? ""
-                : skillTypes[newIndex - 1].Name;
-
-        if (newClassName != editingSkill.runtimeSkillClassName)
-        {
-            // [v3修改] 选择具体 SkillBase 后直接写入 SkillInfo。
-            // SaveCurrentSkill() 会把这个字段保存进 Skill.json。
-            editingSkill.runtimeSkillClassName = newClassName;
-            isDirty = true;
-        }
-
-        // [v3修改] 旧的 Skill.json 没有这个字段时，已有技能会为空。
-        // 不阻止保存，但明确提示：必须绑定后运行时才知道创建哪个 SkillBase。
-        if (string.IsNullOrEmpty(editingSkill.runtimeSkillClassName))
+        if (skillTypes.Count == 0)
         {
             EditorGUILayout.HelpBox(
-                "当前技能还没有绑定运行脚本。\n" +
-                "运行游戏时不会创建对应的 SkillBase，因此该技能不会生效。\n" +
-                "请选择一个具体的 SkillBase 脚本。",
-                MessageType.Warning
+                "当前没有找到可用的 SkillBase 运行脚本。",
+                MessageType.Info
             );
         }
         else
         {
-            EditorGUILayout.LabelField(
-                "已绑定：" + editingSkill.runtimeSkillClassName,
-                EditorStyles.miniLabel
+            for (int i = 0; i < skillTypes.Count; i++)
+            {
+                string className = skillTypes[i].Name;
+                bool isSelected =
+                    editingSkill.runtimeSkillClassNameList.Contains(className);
+
+                bool newSelected = EditorGUILayout.ToggleLeft(
+                    className,
+                    isSelected
+                );
+
+                if (newSelected != isSelected)
+                {
+                    if (newSelected)
+                    {
+                        if (!editingSkill.runtimeSkillClassNameList.Contains(className))
+                        {
+                            editingSkill.runtimeSkillClassNameList.Add(className);
+                        }
+                    }
+                    else
+                    {
+                        editingSkill.runtimeSkillClassNameList.Remove(className);
+                    }
+
+                    isDirty = true;
+                }
+            }
+        }
+
+        EditorGUILayout.EndVertical();
+
+        if (editingSkill.runtimeSkillClassNameList.Count > 0)
+        {
+            EditorGUILayout.HelpBox(
+                "已选择运行脚本：" +
+                string.Join("、", editingSkill.runtimeSkillClassNameList),
+                MessageType.None
+            );
+        }
+        else
+        {
+            EditorGUILayout.HelpBox(
+                "当前没有绑定运行脚本。",
+                MessageType.Warning
             );
         }
     }
@@ -910,8 +918,10 @@ public class SkillEditor : EditorWindow
             lvSkill.skillInfo.iconName =
                 newSkill.iconName;
 
-            lvSkill.skillInfo.runtimeSkillClassName =
-                newSkill.runtimeSkillClassName;
+            lvSkill.skillInfo.runtimeSkillClassNameList =
+                newSkill.runtimeSkillClassNameList != null
+                    ? new List<string>(newSkill.runtimeSkillClassNameList)
+                    : new List<string>();
 
             lvSkill.skillInfo.buffIdList =
                 newSkill.buffIdList != null
@@ -982,8 +992,8 @@ public class SkillEditor : EditorWindow
         clone.needElement =
             source.needElement;
 
-        clone.runtimeSkillClassName =
-            source.runtimeSkillClassName;
+        clone.runtimeSkillClassNameList =
+            source.runtimeSkillClassNameList;
 
         clone.buffIdList =
             source.buffIdList != null

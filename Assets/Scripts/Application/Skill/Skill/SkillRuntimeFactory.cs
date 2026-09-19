@@ -12,16 +12,24 @@ using UnityEngine;
 public static class SkillRuntimeFactory
 {
     // [v3修改] 所有道具技能统一从这里创建具体 SkillBase。
-    public static SkillBase Create(
+
+    public static List<SkillBase> CreateAll(
         LvSkillInfo lvSkillInfo,
         List<SkillBase> createdSkills = null)
     {
+        List<SkillBase> resultList = new List<SkillBase>();
+
         if (lvSkillInfo == null || lvSkillInfo.skillInfo == null)
-            return null;
+            return resultList;
 
         SkillInfo skillInfo = lvSkillInfo.skillInfo;
 
-        if (string.IsNullOrEmpty(skillInfo.runtimeSkillClassName))
+        List<string> classNameList =
+            skillInfo.runtimeSkillClassNameList != null
+                ? new List<string>(skillInfo.runtimeSkillClassNameList)
+                : new List<string>();
+
+        if (classNameList.Count == 0)
         {
             Debug.LogWarning(
                 "技能没有绑定运行脚本：" +
@@ -29,13 +37,54 @@ public static class SkillRuntimeFactory
                 " ID:" +
                 skillInfo.id
             );
-            return null;
+            return resultList;
         }
+
+        for (int i = 0; i < classNameList.Count; i++)
+        {
+            string className = classNameList[i];
+
+            if (string.IsNullOrEmpty(className))
+                continue;
+
+            SkillBase skill = CreateSingle(
+                lvSkillInfo,
+                className,
+                createdSkills
+            );
+
+            if (skill == null)
+                continue;
+
+            resultList.Add(skill);
+
+            if (createdSkills != null)
+                createdSkills.Add(skill);
+        }
+
+        return resultList;
+    }
+
+
+
+    public static SkillBase CreateSingle(
+        LvSkillInfo lvSkillInfo,
+        string runtimeSkillClassName,
+        List<SkillBase> createdSkills = null)
+    {
+        if (lvSkillInfo == null || lvSkillInfo.skillInfo == null)
+            return null;
+
+        SkillInfo skillInfo = lvSkillInfo.skillInfo;
+
+        if (string.IsNullOrEmpty(runtimeSkillClassName))
+            return null;
 
         SkillBase result = null;
 
+
         // [v3修改] 根据技能编辑器绑定的脚本名称选择具体技能类型。
-        switch (skillInfo.runtimeSkillClassName)
+        switch (runtimeSkillClassName)
         {
             case "BlastMarkSkill":
                 result = new BlastMarkSkill(
@@ -131,7 +180,7 @@ public static class SkillRuntimeFactory
                     GetFirstBuffMaxOrCurrent(lvSkillInfo),
                     skillInfo.damageIntervalTime,
                     skillInfo.duration,
-                    1
+                    GetFirstBuffConfig(lvSkillInfo).maxTier
                     );
                 break;
 
@@ -249,7 +298,7 @@ public static class SkillRuntimeFactory
             default:
                 Debug.LogError(
                     "找不到技能运行脚本：" +
-                    skillInfo.runtimeSkillClassName
+                    runtimeSkillClassName
                 );
                 break;
         }

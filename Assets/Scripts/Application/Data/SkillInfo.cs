@@ -7,8 +7,8 @@ public class SkillInfo
     [DisplayName("技能名字")]
     public string skillName = "默认";
 
-    [DisplayName("运行时技能配置的名字")]
-    public string runtimeSkillClassName;
+    [DisplayName("运行时技能配置的名字列表")]
+    public List<string> runtimeSkillClassNameList = new List<string>();
 
     [DisplayName("技能ID")]
     public int id;

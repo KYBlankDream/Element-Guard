@@ -113,6 +113,18 @@ public class LvSkillInfo
         BuffInfo buffInfo =
             BuffDataMgr.Instance().GetBuffInfo(buffId);
 
+        if (buffInfo != null)
+        {
+            config.isPermanent = buffInfo.isPermanent;
+            config.duration = buffInfo.duration;
+            config.intervalTime = buffInfo.intervalTime;
+            config.maxTier = buffInfo.maxTier;
+        }
+
+        if (config.buffChangeDic == null)
+            config.buffChangeDic =
+                new Dictionary<string, PercentAndValue>();
+
         if (buffInfo != null &&
             buffInfo.buffChangeDic != null)
         {
