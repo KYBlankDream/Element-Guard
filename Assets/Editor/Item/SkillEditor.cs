@@ -1,29 +1,36 @@
+// ============================================================
+// [v3 ä¿®æ”¹è¯´æ˜] æŠ€èƒ½ç¼–è¾‘å™¨ï¼šå¢åŠ å…·ä½“è¿è¡Œè„šæœ¬ç»‘å®šï¼›Buff åªè´Ÿè´£é€‰æ‹©å“ªäº› Buffï¼Œå…·ä½“ç­‰çº§æ•°å€¼ç”± LvSkillInfo é…ç½®ã€‚
+// ä¿®æ”¹ä½ç½®è¯·æœç´¢â€œ[v3ä¿®æ”¹]â€ã€‚
+// ============================================================
+
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
 public class SkillEditor : EditorWindow
 {
     // =========================================================
-    // Êı¾İ
+    // æ•°æ®
     // =========================================================
 
     private List<SkillInfo> skillInfoList = new List<SkillInfo>();
     private List<BuffInfo> buffInfoList = new List<BuffInfo>();
 
-    // µ±Ç°ÕıÔÚ±à¼­µÄ¸±±¾
+    // å½“å‰æ­£åœ¨ç¼–è¾‘çš„å‰¯æœ¬
     private SkillInfo editingSkill;
 
-    // µ±Ç°Ñ¡ÔñµÄ¼¼ÄÜ
+    // å½“å‰é€‰æ‹©çš„æŠ€èƒ½
     private int skillSelectedIndex = 0;
 
-    //µ±Ç°Ñ¡ÔñµÄBuff
+    //å½“å‰é€‰æ‹©çš„Buff
     private int buffSelectedIndex = 0;
 
-    // ÊÇ·ñÕıÔÚ±à¼­ÒÑ¾­±£´æµÄ¼¼ÄÜ
+    // æ˜¯å¦æ­£åœ¨ç¼–è¾‘å·²ç»ä¿å­˜çš„æŠ€èƒ½
     private bool isEditingExistingSkill = false;
 
-    // ÊÇ·ñÓĞÎ´±£´æĞŞ¸Ä
+    // æ˜¯å¦æœ‰æœªä¿å­˜ä¿®æ”¹
     private bool isDirty = false;
 
     private string[] skillNames = new string[0];
@@ -33,20 +40,20 @@ public class SkillEditor : EditorWindow
 
 
     // =========================================================
-    // ´´½¨
+    // åˆ›å»º
     // =========================================================
 
-    [MenuItem("±à¼­Æ÷ÍØÕ¹/µÀ¾ß/¼¼ÄÜ")]
+    [MenuItem("ç¼–è¾‘å™¨æ‹“å±•/é“å…·/æŠ€èƒ½")]
     public static void Create()
     {
-        SkillEditor window = GetWindow<SkillEditor>("¼¼ÄÜ");
+        SkillEditor window = GetWindow<SkillEditor>("æŠ€èƒ½");
 
         window.Show();
     }
 
 
     // =========================================================
-    // ³õÊ¼»¯
+    // åˆå§‹åŒ–
     // =========================================================
 
     private void OnEnable()
@@ -85,9 +92,9 @@ public class SkillEditor : EditorWindow
 
         if (editingSkill == null)
         {
-            EditorGUILayout.HelpBox("µ±Ç°Ã»ÓĞÕıÔÚ±à¼­µÄ¼¼ÄÜ",MessageType.Info);
+            EditorGUILayout.HelpBox("å½“å‰æ²¡æœ‰æ­£åœ¨ç¼–è¾‘çš„æŠ€èƒ½",MessageType.Info);
 
-            if (GUILayout.Button("ĞÂ½¨¼¼ÄÜ"))
+            if (GUILayout.Button("æ–°å»ºæŠ€èƒ½"))
             {
                 CreateNewSkill();
             }
@@ -108,14 +115,14 @@ public class SkillEditor : EditorWindow
 
 
     // =========================================================
-    // ¼¼ÄÜÑ¡Ôñ
+    // æŠ€èƒ½é€‰æ‹©
     // =========================================================
 
     private void DrawSkillSelector()
     {
         EditorGUILayout.BeginHorizontal();
 
-        EditorGUILayout.LabelField("µ±Ç°¼¼ÄÜ",GUILayout.Width(70));
+        EditorGUILayout.LabelField("å½“å‰æŠ€èƒ½",GUILayout.Width(70));
 
         if (skillNames.Length > 0)
         {
@@ -136,10 +143,10 @@ public class SkillEditor : EditorWindow
         }
         else
         {
-            EditorGUILayout.LabelField("ÔİÎŞ¼¼ÄÜ");
+            EditorGUILayout.LabelField("æš‚æ— æŠ€èƒ½");
         }
 
-        if (GUILayout.Button("ĞÂ½¨",GUILayout.Width(70)))
+        if (GUILayout.Button("æ–°å»º",GUILayout.Width(70)))
         {
             if (!CheckBeforeSwitch())
             {
@@ -152,12 +159,12 @@ public class SkillEditor : EditorWindow
 
         EditorGUILayout.EndHorizontal();
 
-        EditorGUILayout.LabelField("¼¼ÄÜÊıÁ¿£º" + skillInfoList.Count);
+        EditorGUILayout.LabelField("æŠ€èƒ½æ•°é‡ï¼š" + skillInfoList.Count);
     }
 
 
     // =========================================================
-    // ¼ÓÔØ¼¼ÄÜ
+    // åŠ è½½æŠ€èƒ½
     // =========================================================
 
     private void LoadSkillForEdit(int index)
@@ -170,11 +177,11 @@ public class SkillEditor : EditorWindow
 
         SkillInfo source = skillInfoList[index];
 
-        // SkillInfo Ä¿Ç°Ã»ÓĞ Clone ·½·¨µÄ»°£¬
-        // ÕâÀïÏÈÖ±½ÓÒıÓÃ¡£
+        // SkillInfo ç›®å‰æ²¡æœ‰ Clone æ–¹æ³•çš„è¯ï¼Œ
+        // è¿™é‡Œå…ˆç›´æ¥å¼•ç”¨ã€‚
         //
-        // Èç¹ûÄãµÄ SkillInfo ºóÃæÔö¼Ó Clone£¬
-        // ½¨Òé¸Ä³É£º
+        // å¦‚æœä½ çš„ SkillInfo åé¢å¢åŠ  Cloneï¼Œ
+        // å»ºè®®æ”¹æˆï¼š
         //
         // editingSkill = source.Clone();
 
@@ -186,7 +193,7 @@ public class SkillEditor : EditorWindow
 
 
     // =========================================================
-    // ĞÂ½¨¼¼ÄÜ
+    // æ–°å»ºæŠ€èƒ½
     // =========================================================
 
     private void CreateNewSkill()
@@ -197,7 +204,7 @@ public class SkillEditor : EditorWindow
             GetNextSkillId();
 
         editingSkill.skillName =
-            "ĞÂ¼¼ÄÜ";
+            "æ–°æŠ€èƒ½";
 
         editingSkill.iconName = "";
 
@@ -218,12 +225,12 @@ public class SkillEditor : EditorWindow
 
 
     // =========================================================
-    // ¼¼ÄÜĞÅÏ¢
+    // æŠ€èƒ½ä¿¡æ¯
     // =========================================================
 
     private void DrawSkillInfo()
     {
-        EditorGUILayout.LabelField("¼¼ÄÜ»ù´¡ĞÅÏ¢",EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("æŠ€èƒ½åŸºç¡€ä¿¡æ¯",EditorStyles.boldLabel);
 
         EditorGUILayout.BeginVertical("box");
 
@@ -236,7 +243,7 @@ public class SkillEditor : EditorWindow
 
         int oldId =editingSkill.id;
 
-        int newId =EditorGUILayout.IntField("¼¼ÄÜID",oldId);
+        int newId =EditorGUILayout.IntField("æŠ€èƒ½ID",oldId);
 
         if (newId != oldId)
         {
@@ -248,36 +255,36 @@ public class SkillEditor : EditorWindow
 
 
         // -----------------------------------------------------
-        // ¼¼ÄÜÃû×Ö
+        // æŠ€èƒ½åå­—
         // -----------------------------------------------------
 
-        DrawTextField("¼¼ÄÜÃû×Ö",ref editingSkill.skillName);
-
-
-        // -----------------------------------------------------
-        // Í¼Æ¬
-        // -----------------------------------------------------
-
-        DrawTextField("Í¼Æ¬Ãû×Ö",ref editingSkill.iconName);
+        DrawTextField("æŠ€èƒ½åå­—",ref editingSkill.skillName);
 
 
         // -----------------------------------------------------
-        // ÊÇ·ñ×Ô¶¯
+        // å›¾ç‰‡
+        // -----------------------------------------------------
+
+        DrawTextField("å›¾ç‰‡åå­—",ref editingSkill.iconName);
+
+
+        // -----------------------------------------------------
+        // æ˜¯å¦è‡ªåŠ¨
         // -----------------------------------------------------
 
         bool oldAuto = editingSkill.isAuto;
 
-        editingSkill.isAuto =EditorGUILayout.Toggle("ÊÇ·ñÊÇ×Ô¶¯",editingSkill.isAuto);
+        editingSkill.isAuto =EditorGUILayout.Toggle("æ˜¯å¦æ˜¯è‡ªåŠ¨",editingSkill.isAuto);
 
         if (oldAuto != editingSkill.isAuto)
             isDirty = true;
 
 
         // -----------------------------------------------------
-        // ÃèÊö
+        // æè¿°
         // -----------------------------------------------------
 
-        EditorGUILayout.LabelField("ÃèÊö");
+        EditorGUILayout.LabelField("æè¿°");
         EditorGUILayout.Space(1);
 
         string oldDescription = editingSkill.description;
@@ -289,32 +296,37 @@ public class SkillEditor : EditorWindow
 
 
         // -----------------------------------------------------
-        // ¼¼ÄÜÀàĞÍ
+        // æŠ€èƒ½ç±»å‹
         // -----------------------------------------------------
 
         E_SkillType oldSkillType =editingSkill.skillType;
 
-        editingSkill.skillType =(E_SkillType)EditorGUILayout.EnumPopup("¼¼ÄÜÀàĞÍ",editingSkill.skillType);
+        editingSkill.skillType =(E_SkillType)EditorGUILayout.EnumPopup("æŠ€èƒ½ç±»å‹",editingSkill.skillType);
 
         if (oldSkillType != editingSkill.skillType)
             isDirty = true;
 
 
         // -----------------------------------------------------
-        // ¼¼ÄÜ´¥·¢ÀàĞÍ
+        // æŠ€èƒ½è§¦å‘ç±»å‹
         // -----------------------------------------------------
 
         E_SkillTriggerType oldTriggerType =editingSkill.skillTriggerType;
 
-        editingSkill.skillTriggerType =(E_SkillTriggerType)EditorGUILayout.EnumPopup("¼¼ÄÜ´¥·¢ÀàĞÍ",editingSkill.skillTriggerType);
+        editingSkill.skillTriggerType =(E_SkillTriggerType)EditorGUILayout.EnumPopup("æŠ€èƒ½è§¦å‘ç±»å‹",editingSkill.skillTriggerType);
 
         if (oldTriggerType != editingSkill.skillTriggerType)
             isDirty = true;
 
         // -----------------------------------------------------
-        // ÓµÓĞµÄBuff
+        // æŠ€èƒ½è¿è¡Œè„šæœ¬
         // -----------------------------------------------------
-        EditorGUILayout.LabelField("¼¼ÄÜ Buff ÅäÖÃ",EditorStyles.boldLabel);
+        DrawRuntimeSkillClass();
+
+        // -----------------------------------------------------
+        // æ‹¥æœ‰çš„Buff
+        // -----------------------------------------------------
+        EditorGUILayout.LabelField("æŠ€èƒ½ Buff é…ç½®",EditorStyles.boldLabel);
         List<int> buffIdList = new List<int>();
 
         for (int i = 0; i < buffInfoList.Count; i++)
@@ -322,7 +334,11 @@ public class SkillEditor : EditorWindow
             BuffInfo buffInfo = buffInfoList[i];
 
 
-            bool isSelected = editingSkill.buffIdList.Contains(buffInfo.buffId);
+            if (editingSkill.buffIdList == null)
+                editingSkill.buffIdList = new List<int>();
+
+            bool isSelected =
+                editingSkill.buffIdList.Contains(buffInfo.buffId);
 
             bool newSelected = EditorGUILayout.ToggleLeft(
                 buffInfo.buffName,
@@ -351,15 +367,89 @@ public class SkillEditor : EditorWindow
         EditorGUILayout.Space(10);
 
         EditorGUILayout.HelpBox(
-            "¼¼ÄÜµÄ¾ßÌåÊıÖµ¡¢Buff¾ßÌå²ÎÊı¡¢ÀäÈ´¡¢³ÖĞøÊ±¼äµÈĞ§¹û²ÎÊı£¬²»ÔÚÕâÀïÅäÖÃ¡£\n" +
-            "ÕâĞ©Êı¾İÓÉÊµÌå×Ô¼ºµÄµÈ¼¶ÅäÖÃ¾ö¶¨",
+            "æŠ€èƒ½çš„å…·ä½“æ•°å€¼ã€Buffå…·ä½“å‚æ•°ã€å†·å´ã€æŒç»­æ—¶é—´ç­‰æ•ˆæœå‚æ•°ï¼Œä¸åœ¨è¿™é‡Œé…ç½®ã€‚\n" +
+            "è¿™äº›æ•°æ®ç”±å®ä½“è‡ªå·±çš„ç­‰çº§é…ç½®å†³å®š",
             MessageType.Info
         );
     }
 
 
+    // [v3ä¿®æ”¹] ç»™ SkillInfo ç»‘å®šçœŸæ­£æ‰§è¡Œçš„ SkillBase ç±»å‹ã€‚
+    private void DrawRuntimeSkillClass()
+    {
+        EditorGUILayout.LabelField("æŠ€èƒ½è¿è¡Œè„šæœ¬");
+
+        List<Type> skillTypes = new List<Type>();
+        Type[] types = TypeCache.GetTypesDerivedFrom<SkillBase>().ToArray();
+
+        for (int i = 0; i < types.Length; i++)
+        {
+            if (types[i].IsAbstract)
+                continue;
+
+            skillTypes.Add(types[i]);
+        }
+
+        skillTypes.Sort((a, b) =>
+            string.Compare(a.Name, b.Name, StringComparison.Ordinal));
+
+        string[] names = new string[skillTypes.Count + 1];
+        names[0] = "ä¸ç»‘å®š";
+
+        int currentIndex = 0;
+
+        for (int i = 0; i < skillTypes.Count; i++)
+        {
+            names[i + 1] = skillTypes[i].Name;
+
+            if (skillTypes[i].Name ==
+                editingSkill.runtimeSkillClassName)
+            {
+                currentIndex = i + 1;
+            }
+        }
+
+        int newIndex = EditorGUILayout.Popup(
+            "è¿è¡Œè„šæœ¬",
+            currentIndex,
+            names
+        );
+
+        string newClassName =
+            newIndex == 0
+                ? ""
+                : skillTypes[newIndex - 1].Name;
+
+        if (newClassName != editingSkill.runtimeSkillClassName)
+        {
+            // [v3ä¿®æ”¹] é€‰æ‹©å…·ä½“ SkillBase åç›´æ¥å†™å…¥ SkillInfoã€‚
+            // SaveCurrentSkill() ä¼šæŠŠè¿™ä¸ªå­—æ®µä¿å­˜è¿› Skill.jsonã€‚
+            editingSkill.runtimeSkillClassName = newClassName;
+            isDirty = true;
+        }
+
+        // [v3ä¿®æ”¹] æ—§çš„ Skill.json æ²¡æœ‰è¿™ä¸ªå­—æ®µæ—¶ï¼Œå·²æœ‰æŠ€èƒ½ä¼šä¸ºç©ºã€‚
+        // ä¸é˜»æ­¢ä¿å­˜ï¼Œä½†æ˜ç¡®æç¤ºï¼šå¿…é¡»ç»‘å®šåè¿è¡Œæ—¶æ‰çŸ¥é“åˆ›å»ºå“ªä¸ª SkillBaseã€‚
+        if (string.IsNullOrEmpty(editingSkill.runtimeSkillClassName))
+        {
+            EditorGUILayout.HelpBox(
+                "å½“å‰æŠ€èƒ½è¿˜æ²¡æœ‰ç»‘å®šè¿è¡Œè„šæœ¬ã€‚\n" +
+                "è¿è¡Œæ¸¸æˆæ—¶ä¸ä¼šåˆ›å»ºå¯¹åº”çš„ SkillBaseï¼Œå› æ­¤è¯¥æŠ€èƒ½ä¸ä¼šç”Ÿæ•ˆã€‚\n" +
+                "è¯·é€‰æ‹©ä¸€ä¸ªå…·ä½“çš„ SkillBase è„šæœ¬ã€‚",
+                MessageType.Warning
+            );
+        }
+        else
+        {
+            EditorGUILayout.LabelField(
+                "å·²ç»‘å®šï¼š" + editingSkill.runtimeSkillClassName,
+                EditorStyles.miniLabel
+            );
+        }
+    }
+
     // =========================================================
-    // µ×²¿°´Å¥
+    // åº•éƒ¨æŒ‰é’®
     // =========================================================
 
     private void DrawBottomButtons()
@@ -367,14 +457,14 @@ public class SkillEditor : EditorWindow
         EditorGUILayout.BeginHorizontal();
 
         if (GUILayout.Button(
-            "±£´æµ±Ç°¼¼ÄÜ",
+            "ä¿å­˜å½“å‰æŠ€èƒ½",
             GUILayout.Height(35)))
         {
             SaveCurrentSkill();
         }
 
         if (GUILayout.Button(
-            "·ÅÆúµ±Ç°ĞŞ¸Ä",
+            "æ”¾å¼ƒå½“å‰ä¿®æ”¹",
             GUILayout.Height(35)))
         {
             DiscardCurrentChanges();
@@ -383,7 +473,7 @@ public class SkillEditor : EditorWindow
         if (isEditingExistingSkill)
         {
             if (GUILayout.Button(
-                "É¾³ı¼¼ÄÜ",
+                "åˆ é™¤æŠ€èƒ½",
                 GUILayout.Height(35)))
             {
                 RemoveCurrentSkill();
@@ -396,7 +486,7 @@ public class SkillEditor : EditorWindow
         if (isDirty)
         {
             EditorGUILayout.HelpBox(
-                "µ±Ç°¼¼ÄÜÓĞÎ´±£´æµÄĞŞ¸Ä¡£",
+                "å½“å‰æŠ€èƒ½æœ‰æœªä¿å­˜çš„ä¿®æ”¹ã€‚",
                 MessageType.Warning
             );
         }
@@ -404,7 +494,7 @@ public class SkillEditor : EditorWindow
 
 
     // =========================================================
-    // ±£´æ
+    // ä¿å­˜
     // =========================================================
 
     private void SaveCurrentSkill()
@@ -416,9 +506,9 @@ public class SkillEditor : EditorWindow
         if (editingSkill.id <= 0)
         {
             EditorUtility.DisplayDialog(
-                "±£´æÊ§°Ü",
-                "¼¼ÄÜID±ØĞë´óÓÚ0¡£",
-                "È·¶¨"
+                "ä¿å­˜å¤±è´¥",
+                "æŠ€èƒ½IDå¿…é¡»å¤§äº0ã€‚",
+                "ç¡®å®š"
             );
 
             return;
@@ -429,16 +519,16 @@ public class SkillEditor : EditorWindow
             editingSkill.skillName))
         {
             EditorUtility.DisplayDialog(
-                "±£´æÊ§°Ü",
-                "¼¼ÄÜÃû×Ö²»ÄÜÎª¿Õ¡£",
-                "È·¶¨"
+                "ä¿å­˜å¤±è´¥",
+                "æŠ€èƒ½åå­—ä¸èƒ½ä¸ºç©ºã€‚",
+                "ç¡®å®š"
             );
 
             return;
         }
 
 
-        // ·ÀÖ¹IDÖØ¸´
+        // é˜²æ­¢IDé‡å¤
         for (int i = 0;
              i < skillInfoList.Count;
              i++)
@@ -450,9 +540,9 @@ public class SkillEditor : EditorWindow
                 editingSkill.id)
             {
                 EditorUtility.DisplayDialog(
-                    "±£´æÊ§°Ü",
-                    "¼¼ÄÜIDÒÑ¾­´æÔÚ¡£",
-                    "È·¶¨"
+                    "ä¿å­˜å¤±è´¥",
+                    "æŠ€èƒ½IDå·²ç»å­˜åœ¨ã€‚",
+                    "ç¡®å®š"
                 );
 
                 return;
@@ -461,7 +551,7 @@ public class SkillEditor : EditorWindow
 
 
         // =====================================================
-        // ĞÂ½¨
+        // æ–°å»º
         // =====================================================
 
         if (!isEditingExistingSkill)
@@ -477,13 +567,21 @@ public class SkillEditor : EditorWindow
         }
 
         // =====================================================
-        // ĞŞ¸ÄÒÑÓĞ¼¼ÄÜ
+        // ä¿®æ”¹å·²æœ‰æŠ€èƒ½
         // =====================================================
 
         else
         {
+            SkillInfo oldSkill =
+                skillInfoList[skillSelectedIndex];
+
             skillInfoList[skillSelectedIndex] =
                 editingSkill;
+
+            SyncSkillBuffDefinitionsToItems(
+                oldSkill,
+                editingSkill
+            );
         }
 
 
@@ -491,20 +589,27 @@ public class SkillEditor : EditorWindow
             skillInfoList
         );
 
+        // SkillInfo è¢«ä¿å­˜åï¼Œå·²ç»å­˜åœ¨äºå„ä¸ªç­‰çº§ä¸­çš„
+        // LvSkillInfo ä¹Ÿéœ€è¦åŒæ­¥ Buff é€‰æ‹©ã€‚
+        // å…·ä½“æ•°å€¼ä»ç„¶ä¿ç•™å„ç­‰çº§è‡ªå·±çš„é…ç½®ã€‚
+        DataMgr.Instance().SaveItemData(
+            DataMgr.Instance().GetAllItemInfo()
+        );
+
         RefreshSkillNames();
 
         isDirty = false;
 
         EditorUtility.DisplayDialog(
-            "±£´æ³É¹¦",
-            "¼¼ÄÜ±£´æ³É¹¦¡£",
-            "È·¶¨"
+            "ä¿å­˜æˆåŠŸ",
+            "æŠ€èƒ½ä¿å­˜æˆåŠŸã€‚",
+            "ç¡®å®š"
         );
     }
 
 
     // =========================================================
-    // ·ÅÆúĞŞ¸Ä
+    // æ”¾å¼ƒä¿®æ”¹
     // =========================================================
 
     private void DiscardCurrentChanges()
@@ -515,7 +620,7 @@ public class SkillEditor : EditorWindow
 
         if (!isEditingExistingSkill)
         {
-            // ĞÂ¼¼ÄÜ»¹Ã»ÓĞ±£´æ
+            // æ–°æŠ€èƒ½è¿˜æ²¡æœ‰ä¿å­˜
             editingSkill = null;
 
             isDirty = false;
@@ -524,7 +629,7 @@ public class SkillEditor : EditorWindow
         }
 
 
-        // ÖØĞÂ´ÓÊı¾İ¶ÁÈ¡
+        // é‡æ–°ä»æ•°æ®è¯»å–
         LoadSkillForEdit(
             skillSelectedIndex
         );
@@ -532,7 +637,7 @@ public class SkillEditor : EditorWindow
 
 
     // =========================================================
-    // ÇĞ»»Ç°¼ì²é
+    // åˆ‡æ¢å‰æ£€æŸ¥
     // =========================================================
 
     private bool CheckBeforeSwitch()
@@ -543,15 +648,15 @@ public class SkillEditor : EditorWindow
 
         int result =
             EditorUtility.DisplayDialogComplex(
-                "´æÔÚÎ´±£´æµÄĞŞ¸Ä",
-                "µ±Ç°¼¼ÄÜÓĞÎ´±£´æµÄĞŞ¸Ä¡£",
-                "±£´æ",
-                "È¡Ïû",
-                "²»±£´æ"
+                "å­˜åœ¨æœªä¿å­˜çš„ä¿®æ”¹",
+                "å½“å‰æŠ€èƒ½æœ‰æœªä¿å­˜çš„ä¿®æ”¹ã€‚",
+                "ä¿å­˜",
+                "å–æ¶ˆ",
+                "ä¸ä¿å­˜"
             );
 
 
-        // ±£´æ
+        // ä¿å­˜
         if (result == 0)
         {
             SaveCurrentSkill();
@@ -563,14 +668,14 @@ public class SkillEditor : EditorWindow
         }
 
 
-        // È¡Ïû
+        // å–æ¶ˆ
         if (result == 1)
         {
             return false;
         }
 
 
-        // ²»±£´æ
+        // ä¸ä¿å­˜
         if (result == 2)
         {
             if (isEditingExistingSkill)
@@ -597,7 +702,7 @@ public class SkillEditor : EditorWindow
 
 
     // =========================================================
-    // É¾³ı
+    // åˆ é™¤
     // =========================================================
 
     private void RemoveCurrentSkill()
@@ -611,13 +716,13 @@ public class SkillEditor : EditorWindow
 
         bool confirm =
             EditorUtility.DisplayDialog(
-                "É¾³ı¼¼ÄÜ",
-                "È·¶¨ÒªÉ¾³ı£º\n\n" +
+                "åˆ é™¤æŠ€èƒ½",
+                "ç¡®å®šè¦åˆ é™¤ï¼š\n\n" +
                 editingSkill.skillName +
-                "\n\nID£º" +
+                "\n\nIDï¼š" +
                 editingSkill.id,
-                "É¾³ı",
-                "È¡Ïû"
+                "åˆ é™¤",
+                "å–æ¶ˆ"
             );
 
 
@@ -663,7 +768,7 @@ public class SkillEditor : EditorWindow
 
 
     // =========================================================
-    // ¹¤¾ß
+    // å·¥å…·
     // =========================================================
 
     private void RefreshSkillNames()
@@ -718,6 +823,105 @@ public class SkillEditor : EditorWindow
     }
 
 
+
+
+    /// <summary>
+    /// åŒæ­¥æŠ€èƒ½å®šä¹‰ä¸­ä¸ Buff ç›¸å…³çš„å†…å®¹åˆ°æ‰€æœ‰å·²ç»é…ç½®è¯¥æŠ€èƒ½çš„ç­‰çº§ã€‚
+    /// æ³¨æ„ï¼šè¿™é‡ŒåªåŒæ­¥ Buff é€‰æ‹©ï¼Œä¸åŒæ­¥ç­‰çº§æ•°å€¼ã€‚
+    /// </summary>
+    // [v3ä¿®æ”¹] ä¿®æ”¹æŠ€èƒ½å®šä¹‰ä¸­çš„ Buff åˆ—è¡¨åï¼ŒåŒæ­¥åˆ°å·²ä½¿ç”¨è¯¥æŠ€èƒ½çš„æ™®é€š/å…ƒç´ ç­‰çº§ã€‚
+    private void SyncSkillBuffDefinitionsToItems(
+        SkillInfo oldSkill,
+        SkillInfo newSkill)
+    {
+        if (oldSkill == null ||
+            newSkill == null)
+        {
+            return;
+        }
+
+        List<ItemInfo> itemList =
+            DataMgr.Instance().GetAllItemInfo();
+
+        if (itemList == null)
+            return;
+
+        for (int i = 0; i < itemList.Count; i++)
+        {
+            ItemInfo item = itemList[i];
+
+            if (item == null ||
+                item.lvInfoList == null)
+            {
+                continue;
+            }
+
+            for (int j = 0;
+                 j < item.lvInfoList.Count;
+                 j++)
+            {
+                LvInfo lvInfo = item.lvInfoList[j];
+
+                if (lvInfo == null)
+                    continue;
+
+                SyncLvSkillList(
+                    lvInfo.initiactiveSkillInfoList,
+                    oldSkill,
+                    newSkill
+                );
+
+                SyncLvSkillList(
+                    lvInfo.passivitySkillInfoList,
+                    oldSkill,
+                    newSkill
+                );
+            }
+        }
+    }
+
+    private void SyncLvSkillList(
+        List<LvSkillInfo> list,
+        SkillInfo oldSkill,
+        SkillInfo newSkill)
+    {
+        if (list == null)
+            return;
+
+        for (int i = 0; i < list.Count; i++)
+        {
+            LvSkillInfo lvSkill = list[i];
+
+            if (lvSkill == null ||
+                lvSkill.skillInfo == null)
+            {
+                continue;
+            }
+
+            if (lvSkill.skillInfo.id != oldSkill.id)
+                continue;
+
+            // åå­—/å›¾æ ‡/æŠ€èƒ½ç±»å‹å±äºæŠ€èƒ½å®šä¹‰ã€‚
+            // æè¿°ã€å†·å´ã€æ•°å€¼ç­‰ä¸åœ¨è¿™é‡Œè¦†ç›–ï¼Œ
+            // ä¸ºç­‰çº§é…ç½®é¢„ç•™ç‹¬ç«‹ç©ºé—´ã€‚
+            lvSkill.skillInfo.skillName =
+                newSkill.skillName;
+
+            lvSkill.skillInfo.iconName =
+                newSkill.iconName;
+
+            lvSkill.skillInfo.runtimeSkillClassName =
+                newSkill.runtimeSkillClassName;
+
+            lvSkill.skillInfo.buffIdList =
+                newSkill.buffIdList != null
+                    ? new List<int>(newSkill.buffIdList)
+                    : new List<int>();
+
+            lvSkill.SyncBuffConfigsFromSkill();
+        }
+    }
+
     private void DrawTextField(
         string label,
         ref string value)
@@ -736,7 +940,7 @@ public class SkillEditor : EditorWindow
 
 
     // =========================================================
-    // SkillInfo¸´ÖÆ
+    // SkillInfoå¤åˆ¶
     // =========================================================
 
     private SkillInfo CloneSkillInfo(
@@ -777,6 +981,9 @@ public class SkillEditor : EditorWindow
 
         clone.needElement =
             source.needElement;
+
+        clone.runtimeSkillClassName =
+            source.runtimeSkillClassName;
 
         clone.buffIdList =
             source.buffIdList != null

@@ -24,7 +24,7 @@ public class BuffDataMgr : Single<BuffDataMgr>
         for (int i = 0; i < buffData.buffInfoList.Count; i++)
         {
             if (buffData.buffInfoList[i].buffName == buffName)
-                return "已经存在该ID的数据，你需要修改此内容";
+                return "你定义的名字存在重复，你需要修改此内容";
 
         }
 

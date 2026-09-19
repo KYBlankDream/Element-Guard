@@ -9,6 +9,21 @@ public class SkillBuffConfig
     public int buffId;
 
     /// <summary>
+    /// 当前等级这个 Buff 是否永久存在。
+    /// </summary>
+    public bool isPermanent;
+
+    /// <summary>
+    /// 当前等级这个 Buff 的持续时间。
+    /// </summary>
+    public float duration;
+
+    /// <summary>
+    /// 当前等级这个 Buff 的触发间隔。
+    /// </summary>
+    public float intervalTime;
+
+    /// <summary>
     /// 这个技能对Buff具体提供的数值
     ///
     /// 例如：
@@ -24,7 +39,8 @@ public class SkillBuffConfig
     public SkillBuffConfig(int buffId)
     {
         this.buffId = buffId;
-        buffChangeDic.Add("CurrentAtkSpeed", new PercentAndValue());
+        buffChangeDic =
+            new Dictionary<string, PercentAndValue>();
     }
 
     public SkillBuffConfig Clone()
@@ -32,6 +48,9 @@ public class SkillBuffConfig
         SkillBuffConfig result = new SkillBuffConfig();
 
         result.buffId = buffId;
+        result.isPermanent = isPermanent;
+        result.duration = duration;
+        result.intervalTime = intervalTime;
 
         result.buffChangeDic = new Dictionary<string, PercentAndValue>();
 

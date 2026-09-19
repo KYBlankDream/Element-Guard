@@ -275,6 +275,8 @@ public class Character : MonoBehaviour
             ChangeAtkType(lvInfo.attackType);
             SkillMgr.Instance().RefreshSkill(this, currentLv);
         }
+
+        RebuildSkillBaseList();
     }
 
     /// <summary>
@@ -449,11 +451,11 @@ public class Character : MonoBehaviour
 
         if (isInitiactiveOrPassivity)
         {
-            allSkillInfoList.AddRange(initiactiveSkillDic.Values);
+            allSkillInfoList.AddRange(initiactiveSkillDic.Values.SelectMany(skillList => skillList));
         }
         else
         {
-            allSkillInfoList.AddRange(passivitySkillDic.Values);
+            allSkillInfoList.AddRange(passivitySkillDic.Values.SelectMany(skillList => skillList));
         }
 
         if (element != null)
@@ -626,6 +628,119 @@ public class Character : MonoBehaviour
                     result.Add(item);
                 }
             }
+        }
+
+        return result;
+    }
+
+
+
+    //根据普通等级和当前元素等级的 LvSkillInfo 自动创建具体 SkillBase。
+    private void RebuildSkillBaseList()
+    {
+        if (itemInfo == null)
+            return;
+
+        if (skillBaseList == null)
+            skillBaseList = new List<List<SkillBase>>();
+
+        if (itemInfo.lvInfoList != null &&
+            skillBaseList.Count == 0)
+        {
+            List<SkillBase> createdSkills = new List<SkillBase>();
+
+            for (int i = 0; i < itemInfo.lvInfoList.Count; i++)
+            {
+                LvInfo currentLvInfo = itemInfo.lvInfoList[i];
+                if (currentLvInfo == null)
+                    continue;
+
+                List<SkillBase> activeSkills = CreateSkillList(
+                    currentLvInfo.initiactiveSkillInfoList,
+                    createdSkills
+                );
+                List<SkillBase> passiveSkills = CreateSkillList(
+                    currentLvInfo.passivitySkillInfoList,
+                    createdSkills
+                );
+
+                List<SkillBase> currentList = new List<SkillBase>();
+                currentList.AddRange(activeSkills);
+                currentList.AddRange(passiveSkills);
+                skillBaseList.Add(currentList);
+
+                initiactiveSkillBaseDic[currentLvInfo.lvId] = activeSkills;
+                passivitySkillBaseDic[currentLvInfo.lvId] = passiveSkills;
+            }
+        }
+
+        if (element == null ||
+            element.elementStatsList == null ||
+            element.elementStatsList.Count == 0 ||
+            itemInfo.elementInfoList == null)
+            return;
+
+        E_ElementStats elementStats = element.elementStatsList[0];
+
+        if (initiactiveSkillBaseElementDic.ContainsKey((currentLv, elementStats)) ||
+            passivitySkillBaseElementDic.ContainsKey((currentLv, elementStats)))
+            return;
+
+        List<SkillBase> createdElementSkills = new List<SkillBase>();
+
+        for (int i = 0; i < itemInfo.elementInfoList.Count; i++)
+        {
+            ElementInfo elementInfo = itemInfo.elementInfoList[i];
+            if (elementInfo == null ||
+                elementInfo.element != elementStats ||
+                elementInfo.lvInfoList == null)
+                continue;
+
+            for (int j = 0; j < elementInfo.lvInfoList.Count; j++)
+            {
+                LvInfo currentLvInfo = elementInfo.lvInfoList[j];
+                if (currentLvInfo == null)
+                    continue;
+
+                initiactiveSkillBaseElementDic[
+                    (currentLvInfo.lvId, elementStats)
+                ] = CreateSkillList(
+                    currentLvInfo.initiactiveSkillInfoList,
+                    createdElementSkills
+                );
+
+                passivitySkillBaseElementDic[
+                    (currentLvInfo.lvId, elementStats)
+                ] = CreateSkillList(
+                    currentLvInfo.passivitySkillInfoList,
+                    createdElementSkills
+                );
+            }
+        }
+    }
+
+    // [v3修改] 将编辑器配置的 LvSkillInfo 转成真正运行时的 SkillBase。
+    private List<SkillBase> CreateSkillList(
+        List<LvSkillInfo> lvSkillInfoList,
+        List<SkillBase> createdSkills)
+    {
+        List<SkillBase> result = new List<SkillBase>();
+
+        if (lvSkillInfoList == null)
+            return result;
+
+        for (int i = 0; i < lvSkillInfoList.Count; i++)
+        {
+            SkillBase skill = SkillRuntimeFactory.Create(
+                lvSkillInfoList[i],
+                createdSkills
+            );
+
+            if (skill == null)
+                continue;
+
+            result.Add(skill);
+            createdSkills.Add(skill);
         }
 
         return result;

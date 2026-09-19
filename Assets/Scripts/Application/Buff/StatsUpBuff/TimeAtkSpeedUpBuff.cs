@@ -22,6 +22,7 @@ public class TimeAtkSpeedUpBuff : Buff
 
     public override void OnUpdate()
     {
+        Debug.Log("´¥·¢");
         //if (pier >= buffInfo.maxTier)
         //    return;
         //float value = create.ChangeAtkSpeed(percentAndValue.value, percentAndValue.isPercent, percentAndValue.isMaxOrCurrent);

@@ -8,25 +8,13 @@ public class TimeAtkSpeedUpSkill : SkillBase
 {
     public TimeAtkSpeedUpBuff timeAtkSpeedUpBuff;
 
-    private float atkSpeedUpValue;
-    private bool isPercent;
-    private bool isMaxOrCurrent;
-    private float intervalTime;
-    private int maxTier;
-
-    public TimeAtkSpeedUpSkill(SkillInfo skillInfo,float atkSpeedUpValue, bool isPercent, bool isMaxOrCurrent, float intervalTime,float buffDuration,bool isInfinity,int maxTier) : base(skillInfo)
+    public TimeAtkSpeedUpSkill(SkillInfo skillInfo,float atkSpeedUpValue,bool isPercent,bool isMaxOrCurrent,float intervalTime,float buffDuration,int maxTier) : base(skillInfo)
     {
-        //timeAtkSpeedUpBuff = new TimeAtkSpeedUpBuff(skillInfo.buffIdList);
+        timeAtkSpeedUpBuff = new TimeAtkSpeedUpBuff(skillInfo.buffIdList[0]);
         timeAtkSpeedUpBuff.SetPercentAndValue(atkSpeedUpValue, isPercent, isMaxOrCurrent);
         timeAtkSpeedUpBuff.SetIntervalTime(intervalTime);
         timeAtkSpeedUpBuff.SetDuration(buffDuration);
         timeAtkSpeedUpBuff.buffInfo.maxTier = maxTier;
-
-        this.atkSpeedUpValue = atkSpeedUpValue;
-        this.isPercent = isPercent;
-        this.isMaxOrCurrent = isMaxOrCurrent;
-        this.intervalTime = intervalTime;
-        this.maxTier = maxTier;
 
     }
 

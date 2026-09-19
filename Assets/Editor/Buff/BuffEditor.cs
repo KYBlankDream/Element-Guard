@@ -768,6 +768,7 @@ public class BuffEditor : EditorWindow
                 RemoveCurrentBuff();
             }
         }
+        
 
         EditorGUILayout.EndHorizontal();
 
@@ -867,6 +868,13 @@ public class BuffEditor : EditorWindow
                 editingBuff.buffChangeDic
             );
 
+            // 保存后重新读取，确保刚刚添加的属性选择已经进入 BuffData
+            int savedIndex = FindBuffIndex(editingBuff.buffId);
+            if (savedIndex >= 0)
+            {
+                selectedIndex = savedIndex;
+                LoadBuffForEdit(selectedIndex);
+            }
 
             RefreshBuffNames();
 
@@ -888,41 +896,26 @@ public class BuffEditor : EditorWindow
         else
         {
             // 修改
-            string result =
-                BuffDataMgr.Instance().ChangeBuffInfo(
-                    editingBuff.buffId,
-                    editingBuff.buffName,
-                    editingBuff.type,
-                    editingBuff.effect,
-                    editingBuff.iconResPath,
-                    editingBuff.maxTier,
-                    editingBuff.priority,
-                    editingBuff.tagList,
-                    editingBuff.isPermanent,
-                    editingBuff.duration,
-                    editingBuff.intervalTime,
-                    editingBuff.buffAddUpdate,
-                    editingBuff.buffRemoveUpdate
-                );
-
-
-            if (result != "修改完毕")
+            // 这里直接把当前编辑对象的完整副本写回列表。
+            // 这样 Buff 修改属性的选择和值会和其它 Buff 信息一起保存。
+            int saveIndex = FindBuffIndex(editingBuff.buffId);
+            if (saveIndex < 0)
             {
                 EditorUtility.DisplayDialog(
                     "保存失败",
-                    result,
+                    "没有找到当前 Buff 数据。",
                     "确定"
                 );
 
                 return;
             }
 
+            buffData.buffInfoList[saveIndex] = editingBuff.Clone();
+            BuffDataMgr.Instance().SaveData();
 
-            BuffDataMgr.Instance().SetBuffChangeDic(
-                editingBuff.buffId,
-                editingBuff.buffChangeDic
-            );
-
+            // 保存完成后重新读取一次，确认编辑器当前显示的就是已经保存的数据
+            selectedIndex = saveIndex;
+            LoadBuffForEdit(selectedIndex);
 
             RefreshBuffNames();
 

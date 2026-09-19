@@ -43,13 +43,6 @@ public class SkillMgr : Single<SkillMgr>
 
         foreach (var skill in skills)
         {
-            Debug.Log(
-            "Ë¢ÐÂ¶ÔÏó:"
-            + skill.GetHashCode()
-            + " value:"
-            + (skill as TimeAtkSpeedUpSkill)
-            .timeAtkSpeedUpBuff.percentAndValue.value);
-
             skill.Refresh();
         }
     }

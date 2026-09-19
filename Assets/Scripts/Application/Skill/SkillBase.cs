@@ -1,24 +1,224 @@
-using System.Collections;
+// ============================================================
+// [v3 修改说明] SkillBase：保存当前 LvSkillInfo，并提供读取/应用等级 Buff 配置的公共基础逻辑。
+// 修改位置请搜索“[v3修改]”。
+// ============================================================
+
+using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
+using System.Reflection;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.UIElements;
+
 
 public abstract class SkillBase 
 {
     public SkillInfo skillInfo;
+    protected LvSkillInfo lvSkillInfo;
     protected Character thisChar;
 
-    public bool isSkillUpdateCool;//�Ƿ�������ȴ
+    public bool isSkillUpdateCool;//是否正在冷却
 
     public SkillBase(SkillInfo skillInfo)
     {
         this.skillInfo = skillInfo;
     }
+
+    // [v3修改] 具体技能创建完成后，把“当前等级数据”传进来。
+    public void SetLvSkillInfo(LvSkillInfo lvSkillInfo)
+    {
+        this.lvSkillInfo = lvSkillInfo;
+
+        if (lvSkillInfo != null && lvSkillInfo.skillInfo != null)
+            skillInfo = lvSkillInfo.skillInfo;
+
+        InitLevelBuffs();
+    }
+
+    protected SkillBuffConfig GetBuffConfig(int buffId)
+    {
+        if (lvSkillInfo == null ||
+            lvSkillInfo.buffConfigList == null)
+            return null;
+
+        for (int i = 0; i < lvSkillInfo.buffConfigList.Count; i++)
+        {
+            SkillBuffConfig config = lvSkillInfo.buffConfigList[i];
+
+            if (config != null && config.buffId == buffId)
+                return config;
+        }
+
+        return null;
+    }
+
+    protected int GetBuffId(int index, int defaultId = 0)
+    {
+        if (skillInfo != null &&
+            skillInfo.buffIdList != null &&
+            index >= 0 &&
+            index < skillInfo.buffIdList.Count)
+        {
+            return skillInfo.buffIdList[index];
+        }
+
+        return defaultId;
+    }
+
+    protected float GetBuffDuration(int buffId, float defaultValue = 0)
+    {
+        SkillBuffConfig config = GetBuffConfig(buffId);
+        if (config != null)
+            return config.duration;
+
+        return defaultValue;
+    }
+
+    protected float GetBuffInterval(int buffId, float defaultValue = 0)
+    {
+        SkillBuffConfig config = GetBuffConfig(buffId);
+        if (config != null)
+            return config.intervalTime;
+
+        return defaultValue;
+    }
+
+    protected bool GetBuffPermanent(int buffId, bool defaultValue = false)
+    {
+        SkillBuffConfig config = GetBuffConfig(buffId);
+        if (config != null)
+            return config.isPermanent;
+
+        return defaultValue;
+    }
+
+    protected float GetSkillValue(int index, float defaultValue = 0)
+    {
+        if (skillInfo != null &&
+            skillInfo.valueList != null &&
+            index >= 0 &&
+            index < skillInfo.valueList.Length)
+        {
+            return skillInfo.valueList[index];
+        }
+
+        return defaultValue;
+    }
+
+    // [v3修改] 将当前等级的永久/持续/间隔/属性数值应用到真正运行的 Buff。
+    protected void ApplyBuffConfig(Buff buff, int buffId)
+    {
+        if (buff == null)
+            return;
+
+        SkillBuffConfig config = GetBuffConfig(buffId);
+        if (config == null || buff.buffInfo == null)
+            return;
+
+        buff.buffInfo.isPermanent = config.isPermanent;
+        buff.buffInfo.duration = config.duration;
+        buff.buffInfo.intervalTime = config.intervalTime;
+
+        if (buff.buffInfo.buffChangeDic == null)
+            buff.buffInfo.buffChangeDic =
+                new Dictionary<string, PercentAndValue>();
+
+        if (config.buffChangeDic == null)
+            return;
+
+        foreach (var item in config.buffChangeDic)
+        {
+            if (item.Value == null)
+                continue;
+
+            if (buff.buffInfo.buffChangeDic.ContainsKey(item.Key))
+            {
+                PercentAndValue target =
+                    buff.buffInfo.buffChangeDic[item.Key];
+
+                if (target == null)
+                {
+                    target = new PercentAndValue();
+                    buff.buffInfo.buffChangeDic[item.Key] = target;
+                }
+
+                target.value = item.Value.value;
+                target.isPercent = item.Value.isPercent;
+                target.isMaxOrCurrent = item.Value.isMaxOrCurrent;
+            }
+            else
+            {
+                buff.buffInfo.buffChangeDic[item.Key] =
+                    new PercentAndValue(
+                        item.Value.value,
+                        item.Value.isPercent,
+                        item.Value.isMaxOrCurrent
+                    );
+            }
+        }
+    }
+
+    // [v3修改] 初始化具体技能内部的 Buff，并套用当前 LvSkillInfo 的配置。
+    private void InitLevelBuffs()
+    {
+        if (skillInfo == null ||
+            skillInfo.buffIdList == null ||
+            skillInfo.buffIdList.Count == 0)
+            return;
+
+        int buffIndex = 0;
+
+        FieldInfo[] fields =
+            GetType().GetFields(
+                BindingFlags.Instance |
+                BindingFlags.Public |
+                BindingFlags.NonPublic
+            );
+
+        for (int i = 0; i < fields.Length; i++)
+        {
+            if (!typeof(Buff).IsAssignableFrom(fields[i].FieldType))
+                continue;
+
+            int buffId = GetBuffId(buffIndex);
+            if (buffId == 0)
+                continue;
+
+            Buff buff = fields[i].GetValue(this) as Buff;
+
+            if (buff == null)
+            {
+                try
+                {
+                    buff = Activator.CreateInstance(
+                        fields[i].FieldType,
+                        (float)buffId
+                    ) as Buff;
+
+                    fields[i].SetValue(this, buff);
+                }
+                catch
+                {
+                    try
+                    {
+                        buff = Activator.CreateInstance(
+                            fields[i].FieldType,
+                            buffId
+                        ) as Buff;
+
+                        fields[i].SetValue(this, buff);
+                    }
+                    catch
+                    {
+                        continue;
+                    }
+                }
+            }
+
+            ApplyBuffConfig(buff, buffId);
+            buffIndex++;
+        }
+    }
     /// <summary>
-/// �����Ƿ��Ǹ��ʴ���
+/// 设置是否是概率触发
 /// </summary>
 /// <param name="isOn"></param>
     public void SetIsProbabilityTrigger(bool isOn)
@@ -26,7 +226,7 @@ public abstract class SkillBase
         skillInfo.isProbabilityTrigger = isOn;
     }
     /// <summary>
-    /// ���ô�������
+    /// 设置触发概率
     /// </summary>
     /// <param name="value"></param>
     public void SetTriggerProbability(float value)
@@ -49,7 +249,7 @@ public abstract class SkillBase
 
         if (skillInfo.isProbabilityTrigger)
         {
-            float random = Random.Range((float)0, (float)1);
+            float random = UnityEngine.Random.Range((float)0, (float)1);
             if (random > skillInfo.triggerProbability)
                 return false;
         }
@@ -59,7 +259,7 @@ public abstract class SkillBase
             case E_SkillTriggerType.OnAtk:
                 if (targetList == null)
                 {
-                    Debug.LogError("û�е����б�");
+                    Debug.LogError("没有敌人列表");
                     return false;
                 }
                 else
@@ -79,10 +279,10 @@ public abstract class SkillBase
                 break;
         }
 
-        //��ʼ��ȴ��ʱ
+        //开始冷却计时
         if (skillInfo.coolTime != 0)
             SkillCoolMgr.Instance().StartCool(this, skillInfo.coolTime);
-        //��������
+        //蓝量消耗
         if(skillInfo.mp != 0)
             LevelMgr.Instance().ChangeMp(-skillInfo.mp);
         return true;
@@ -95,19 +295,19 @@ public abstract class SkillBase
         switch (skillInfo.skillEffectType)
         {
             case E_SkillEffectType.Targeted:
-                // ��Ŀ��ʩ�ţ����������
+                // 对目标施放（如火球术）
                 Targeted(targetList);
                 break;
             case E_SkillEffectType.Area:
-                // ��ָ������ʩ�ţ�����꣩
+                // 在指定区域施放（如箭雨）
                 Area(spawnPosition);
                 break;
             case E_SkillEffectType.Self:
-                // ���Լ��ͷţ����Ѫ��
+                // 对自己释放（如回血）
                 Self(thisChar);
                 break;
             case E_SkillEffectType.Directional:
-                // �ڷ������ͷţ��缤�⣩
+                // 在方向上释放（如激光）
                 Directional();
                 break;
         }
@@ -130,11 +330,11 @@ public abstract class SkillBase
             EffectHandler handler = obj.GetComponent<EffectHandler>();
             if (handler == null)
             {
-                Debug.LogError("û��EffectHandler");
+                Debug.LogError("没有EffectHandler");
                 return;
             }
             handler.InitInfo(skillInfo);
-            EventEnterMgr.Instance().EventTrigger<ParticleSystem>("����Ч������", ps);
+            EventEnterMgr.Instance().EventTrigger<ParticleSystem>("粒子效果生成", ps);
         });
     }
 

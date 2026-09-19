@@ -1,47 +1,33 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
 public class ItemListEditor : EditorWindow
 {
-    private List<ItemInfo> ItemInfoList = new List<ItemInfo>(); // ¥Ê¥¢ ˝æ›
-    ItemInfo itemInfo;
-    string[] itemNames;
-    private int selectedIndex = 0; // µ±«∞—°÷–µƒ ˝æ›À˜“˝
-    int beforeIndex = -1;
+    private List<ItemInfo> ItemInfoList = new List<ItemInfo>();
+    private ItemInfo itemInfo;
+    private string[] itemNames;
 
-    List<LvInfo> lvInfoList = new List<LvInfo>();//µ»º∂¥Ê¥¢ ˝æ›
-    int lvIndex = 0;
-    int beforeLvIndex = 0;
+    private int selectedIndex = 0;
+    private int beforeIndex = -1;
 
+    private List<LvInfo> lvInfoList = new List<LvInfo>();
+    private int lvIndex = 0;
+    private int beforeLvIndex = -1;
 
-    List<SkillInfo> skillInfoList = new List<SkillInfo>();
-    List<LvSkillInfo> lvSkillInfoList = new List<LvSkillInfo>();
-
-    int initiactiveSkillIndex = 0;
-    int passivitySkillIndex = 0;
-    //int initiactiveSkillSelectGroupIndex;
-    //int passivitySkillSelectGroupIndex;
-    //string[] initiactiveNames;
-    //string[] passivityNames;
+    private List<SkillInfo> skillInfoList = new List<SkillInfo>();
 
     private Vector2 skillScroll;
-
     private Vector2 activeSkillScroll;
     private Vector2 passiveSkillScroll;
 
     private string activeSkillSearch = "";
     private string passiveSkillSearch = "";
 
-
-    List<string> initiactiveNamesCount;
-    List<string> passivityNamesCount;
-
-    [MenuItem("±‡º≠∆˜Õÿ’π/µ¿æﬂ/«Ω¡–±Ì")]
+    [MenuItem("ÁºñËæëÂô®ÊãìÂ±ï/ÈÅìÂÖ∑/Â¢ôÂàóË°®")]
     public static void Create()
     {
-        EditorWindow win = EditorWindow.GetWindow(typeof(ItemListEditor));
+        EditorWindow win = EditorWindow.GetWindow<ItemListEditor>();
         win.Show();
     }
 
@@ -49,330 +35,598 @@ public class ItemListEditor : EditorWindow
     {
         ItemInfoList = DataMgr.Instance().GetAllItemInfo();
 
+        if (ItemInfoList == null)
+            ItemInfoList = new List<ItemInfo>();
+
+        skillInfoList = DataMgr.Instance().GetAllSkillInfo();
+
+        if (skillInfoList == null)
+            skillInfoList = new List<SkillInfo>();
+
         if (ItemInfoList.Count == 0)
         {
             AddNewData();
         }
-
-
-        skillInfoList = DataMgr.Instance().GetAllSkillInfo();
-
-        foreach (var item in skillInfoList)
+        else
         {
-            lvSkillInfoList.Add(new LvSkillInfo(item));
+            selectedIndex = Mathf.Clamp(
+                selectedIndex,
+                0,
+                ItemInfoList.Count - 1
+            );
+
+            lvInfoList = ItemInfoList[selectedIndex].lvInfoList;
+
+            if (lvInfoList == null)
+                lvInfoList = new List<LvInfo>();
+
+            if (lvInfoList.Count > 0)
+            {
+                lvIndex = Mathf.Clamp(
+                    ChineseDisplayField.Instance().lvIndex,
+                    0,
+                    lvInfoList.Count - 1
+                );
+            }
+            else
+            {
+                lvIndex = 0;
+            }
+
+            ChineseDisplayField.Instance().lvIndex = lvIndex;
+            beforeIndex = selectedIndex;
+            beforeLvIndex = lvIndex;
         }
     }
 
     private void OnGUI()
     {
-        skillScroll = EditorGUILayout.BeginScrollView(skillScroll, GUILayout.Height(800));
+        skillScroll = EditorGUILayout.BeginScrollView(
+            skillScroll,
+            GUILayout.Height(800)
+        );
 
         lvIndex = ChineseDisplayField.Instance().lvIndex;
-        // œ‘ æ ˝æ›¡–±Ì
-        
-        if(ItemInfoList.Count > 0)
+
+        if (ItemInfoList != null && ItemInfoList.Count > 0)
         {
+            DrawItemSelector();
 
-            itemNames = new string[ItemInfoList.Count];
-            for (int i = 0; i < ItemInfoList.Count; i++)
+            if (selectedIndex >= 0 &&
+                selectedIndex < ItemInfoList.Count)
             {
-                itemNames[i] = ItemInfoList[i].itemName;
-            }
-            selectedIndex = EditorGUILayout.Popup("≤Èø¥£∫", selectedIndex, itemNames);
+                itemInfo = ItemInfoList[selectedIndex];
 
-            itemInfo = ItemInfoList[selectedIndex];
-
-            if (beforeIndex != selectedIndex)
-            {
-                beforeIndex = selectedIndex;
-                lvInfoList = ItemInfoList[selectedIndex].lvInfoList;
-                ChineseDisplayField.Instance().lvIndex = 0;
-                ChineseDisplayField.Instance().shootObjIndex = 0;
-                ChangeSkillIndex();
-            }
-            if(beforeLvIndex != lvIndex)
-            {
-                ChangeSkillIndex();
-            }
-
-            if (lvInfoList.Count > 0 && lvIndex < lvInfoList.Count)
-            {
-                itemInfo.itemName = lvInfoList[lvIndex].characterName = EditorGUILayout.TextField("√˚◊÷", itemInfo.itemName);
-                itemInfo.itemDescription = lvInfoList[lvIndex].description = EditorGUILayout.TextField("√Ë ˆ", itemInfo.itemDescription);
-            }
-
-
-            // œ‘ æ—°÷– ˝æ›µƒ◊÷∂Œ
-            ItemInfo selectedInfo = ItemInfoList[selectedIndex];
-            ChineseDisplayField.Instance().DrawFields(selectedInfo);
-
-
-            //ººƒ‹–≈œ¢≤ø∑÷
-            SkillInfo();
-        }
-
-
-
-
-        // ∞¥≈•«¯
-        if (GUILayout.Button("ÃÌº”–¬ ˝æ›"))
-        {
-            
-                AddNewData();
-        }
-        if (GUILayout.Button("±£¥Êµ±«∞ ˝æ›"))
-        {
-            if (EditorUtility.DisplayDialogComplex("", "»∑∂®“™±£¥Ê?", "»∑∂®±£¥Ê", "»°œ˚", "≤ª±£¥Ê") == 0)
-            {
-                if (!IsHasThisName())
+                if (beforeIndex != selectedIndex)
                 {
-                    ItemInfoList[selectedIndex].SaveLvInfoList(lvInfoList);//µ»º∂µƒ ˝æ›
-                    DataMgr.Instance().SaveItemData(ItemInfoList);
+                    beforeIndex = selectedIndex;
+
+                    lvInfoList = itemInfo.lvInfoList ??
+                                 new List<LvInfo>();
+
+                    ChineseDisplayField.Instance().lvIndex = 0;
+                    ChineseDisplayField.Instance().shootObjIndex = 0;
+
+                    lvIndex = 0;
+                    beforeLvIndex = -1;
                 }
-                else
-                    EditorUtility.DisplayDialog("", "∫‹±ß«∏£¨∏√≈⁄À˛“—æ≠¥¥Ω®£¨«Î÷ÿ–¬ ‰»Î√˚◊÷", "»∑∂®");
-            }
 
+                if (lvInfoList == null)
+                    lvInfoList = new List<LvInfo>();
+
+                if (lvInfoList.Count > 0)
+                {
+                    lvIndex = Mathf.Clamp(
+                        lvIndex,
+                        0,
+                        lvInfoList.Count - 1
+                    );
+
+                    ChineseDisplayField.Instance().lvIndex = lvIndex;
+                }
+
+                if (beforeLvIndex != lvIndex)
+                {
+                    ChangeSkillIndex();
+                }
+
+                if (lvInfoList.Count > 0)
+                {
+                    itemInfo.itemName =
+                        lvInfoList[lvIndex].characterName =
+                            EditorGUILayout.TextField(
+                                "ÂêçÂ≠ó",
+                                itemInfo.itemName
+                            );
+
+                    itemInfo.itemDescription =
+                        lvInfoList[lvIndex].description =
+                            EditorGUILayout.TextField(
+                                "ÊèèËø∞",
+                                itemInfo.itemDescription
+                            );
+                }
+
+                ChineseDisplayField.Instance().DrawFields(itemInfo);
+
+                DrawSkillInfo();
+            }
         }
-        if (ItemInfoList.Count > 0 && GUILayout.Button("“∆≥˝µ±«∞ ˝æ›"))
+
+        EditorGUILayout.Space(10);
+
+        if (GUILayout.Button("Ê∑ªÂä†Êñ∞Êï∞ÊçÆ"))
         {
-            if (EditorUtility.DisplayDialogComplex("", "»∑∂®“™“∆≥˝∏√ ˝æ›", "»∑∂®", "»°œ˚", "∑Ò") == 0)
-            {
-                ItemInfoList.RemoveAt(selectedIndex);
-                selectedIndex = Mathf.Clamp(selectedIndex - 1, 0, ItemInfoList.Count - 1);
-                DataMgr.Instance().SaveItemData(ItemInfoList);
-            }
+            AddNewData();
         }
 
+        if (GUILayout.Button("‰øùÂ≠òÂΩìÂâçÊï∞ÊçÆ"))
+        {
+            SaveCurrentData();
+        }
 
-        if (GUILayout.Button("ÃÌº”∏√ ˝æ›÷–µƒµ»º∂"))
+        if (ItemInfoList.Count > 0 &&
+            GUILayout.Button("ÁßªÈô§ÂΩìÂâçÊï∞ÊçÆ"))
+        {
+            RemoveCurrentData();
+        }
+
+        if (GUILayout.Button("Ê∑ªÂä†ËØ•Êï∞ÊçÆ‰∏≠ÁöÑÁ≠âÁ∫ß"))
         {
             AddNewLv();
         }
 
         EditorGUILayout.EndScrollView();
-
     }
 
+    private void DrawItemSelector()
+    {
+        itemNames = new string[ItemInfoList.Count];
 
-    void AddNewData()
+        for (int i = 0; i < ItemInfoList.Count; i++)
+        {
+            itemNames[i] = ItemInfoList[i].itemName;
+        }
+
+        int newSelectedIndex =
+            EditorGUILayout.Popup(
+                "Êü•ÁúãÔºö",
+                selectedIndex,
+                itemNames
+            );
+
+        if (newSelectedIndex != selectedIndex)
+        {
+            selectedIndex = newSelectedIndex;
+        }
+
+        EditorGUILayout.LabelField(
+            "Á≠âÁ∫ß",
+            lvInfoList != null && lvInfoList.Count > 0
+                ? (lvIndex + 1).ToString()
+                : "ÊöÇÊó†Á≠âÁ∫ß"
+        );
+    }
+
+    private void SaveCurrentData()
+    {
+        if (ItemInfoList == null ||
+            ItemInfoList.Count == 0 ||
+            selectedIndex < 0 ||
+            selectedIndex >= ItemInfoList.Count)
+        {
+            return;
+        }
+
+        if (EditorUtility.DisplayDialogComplex(
+                "",
+                "Á°ÆÂÆöË¶Å‰øùÂ≠ò?",
+                "Á°ÆÂÆö‰øùÂ≠ò",
+                "ÂèñÊ∂à",
+                "‰∏ç‰øùÂ≠ò") != 0)
+        {
+            return;
+        }
+
+        if (IsHasThisName())
+        {
+            EditorUtility.DisplayDialog(
+                "",
+                "ÂæàÊä±Ê≠âÔºåËØ•ÁÇÆÂ°îÂ∑≤ÁªèÂàõÂª∫ÔºåËØ∑ÈáçÊñ∞ËæìÂÖ•ÂêçÂ≠ó",
+                "Á°ÆÂÆö"
+            );
+
+            return;
+        }
+
+        ItemInfoList[selectedIndex].SaveLvInfoList(
+            lvInfoList
+        );
+
+        DataMgr.Instance().SaveItemData(
+            ItemInfoList
+        );
+
+        Debug.Log(
+            "ItemData ‰øùÂ≠òÊàêÂäüÔºö" +
+            ItemInfoList[selectedIndex].itemName
+        );
+    }
+
+    private void AddNewData()
     {
         lvInfoList = new List<LvInfo>();
 
-        ItemInfo itemInfo = new ItemInfo();
-        itemInfo.itemName = "ƒ¨»œ";
-        itemInfo.SaveLvInfoList(lvInfoList);
-        ItemInfoList.Add(itemInfo);
-        selectedIndex = ItemInfoList.Count - 1; // ◊‘∂Ø—°÷––¬ÃÌº”µƒ ˝æ›
+        ItemInfo newItemInfo = new ItemInfo();
+        newItemInfo.itemName = "ÈªòËÆ§";
+        newItemInfo.SaveLvInfoList(lvInfoList);
+
+        ItemInfoList.Add(newItemInfo);
+
+        selectedIndex = ItemInfoList.Count - 1;
+        beforeIndex = selectedIndex;
 
         AddNewLv();
+
+        DataMgr.Instance().SaveItemData(ItemInfoList);
     }
-    void AddNewLv()
+
+    private void AddNewLv()
     {
-        LvInfo lvInfo = new LvInfo(lvInfoList.Count + 1);
+        if (lvInfoList == null)
+            lvInfoList = new List<LvInfo>();
+
+        LvInfo lvInfo =
+            new LvInfo(lvInfoList.Count + 1);
+
         lvInfoList.Add(lvInfo);
+
         lvIndex = lvInfoList.Count - 1;
+
         ChineseDisplayField.Instance().lvIndex = lvIndex;
         ChineseDisplayField.Instance().shootObjIndex = 0;
+
+        beforeLvIndex = -1;
     }
 
-
-    private void SkillInfo()
+    private void RemoveCurrentData()
     {
-        if (skillInfoList == null || skillInfoList.Count == 0)
+        if (ItemInfoList == null ||
+            ItemInfoList.Count == 0)
+        {
             return;
+        }
 
-        if (lvInfoList == null || lvInfoList.Count == 0)
+        if (EditorUtility.DisplayDialogComplex(
+                "",
+                "Á°ÆÂÆöË¶ÅÁßªÈô§ËØ•Êï∞ÊçÆ",
+                "Á°ÆÂÆö",
+                "ÂèñÊ∂à",
+                "Âê¶") != 0)
+        {
             return;
+        }
 
-        if (lvIndex < 0 || lvIndex >= lvInfoList.Count)
+        ItemInfoList.RemoveAt(selectedIndex);
+
+        if (ItemInfoList.Count == 0)
+        {
+            selectedIndex = 0;
+            itemInfo = null;
+            lvInfoList = new List<LvInfo>();
+            DataMgr.Instance().SaveItemData(ItemInfoList);
             return;
+        }
+
+        selectedIndex = Mathf.Clamp(
+            selectedIndex - 1,
+            0,
+            ItemInfoList.Count - 1
+        );
+
+        beforeIndex = -1;
+
+        lvInfoList =
+            ItemInfoList[selectedIndex].lvInfoList ??
+            new List<LvInfo>();
+
+        DataMgr.Instance().SaveItemData(ItemInfoList);
+    }
+
+    private void DrawSkillInfo()
+    {
+        if (skillInfoList == null ||
+            skillInfoList.Count == 0)
+        {
+            return;
+        }
+
+        if (lvInfoList == null ||
+            lvInfoList.Count == 0)
+        {
+            return;
+        }
+
+        if (lvIndex < 0 ||
+            lvIndex >= lvInfoList.Count)
+        {
+            return;
+        }
 
         LvInfo currentLvInfo = lvInfoList[lvIndex];
 
         if (currentLvInfo.initiactiveSkillInfoList == null)
-            currentLvInfo.initiactiveSkillInfoList = new List<LvSkillInfo>();
+        {
+            currentLvInfo.initiactiveSkillInfoList =
+                new List<LvSkillInfo>();
+        }
 
         if (currentLvInfo.passivitySkillInfoList == null)
-            currentLvInfo.passivitySkillInfoList = new List<LvSkillInfo>();
-
-
-        // =========================
-        // ÷˜∂Øººƒ‹
-        // =========================
+        {
+            currentLvInfo.passivitySkillInfoList =
+                new List<LvSkillInfo>();
+        }
 
         EditorGUILayout.Space(10);
-        EditorGUILayout.LabelField("÷˜∂Øººƒ‹", EditorStyles.boldLabel);
-
-        activeSkillSearch = EditorGUILayout.TextField(
-            "À—À˜",
-            activeSkillSearch
+        EditorGUILayout.LabelField(
+            "‰∏ªÂä®ÊäÄËÉΩ",
+            EditorStyles.boldLabel
         );
 
-        activeSkillScroll = EditorGUILayout.BeginScrollView(
-            activeSkillScroll,
-            GUILayout.Height(150)
-        );
+        activeSkillSearch =
+            EditorGUILayout.TextField(
+                "ÊêúÁ¥¢",
+                activeSkillSearch
+            );
 
-        
+        activeSkillScroll =
+            EditorGUILayout.BeginScrollView(
+                activeSkillScroll,
+                GUILayout.Height(150)
+            );
 
-
-        for (int i = 0; i < lvSkillInfoList.Count; i++)
+        for (int i = 0; i < skillInfoList.Count; i++)
         {
-            LvSkillInfo skill = lvSkillInfoList[i];
+            SkillInfo skill = skillInfoList[i];
 
-            if (skill.skillInfo.skillType != E_SkillType.Initiactive)
-                continue;
-
-            // À—À˜π˝¬À
-            if (!string.IsNullOrEmpty(activeSkillSearch) &&
-                !skill.skillInfo.skillName.Contains(activeSkillSearch))
+            if (skill == null ||
+                skill.skillType != E_SkillType.Initiactive)
             {
                 continue;
             }
 
-            bool isSelected = currentLvInfo.GetSkillInfoList(true).Contains(skill.skillInfo);
+            if (!string.IsNullOrEmpty(activeSkillSearch) &&
+                !skill.skillName.Contains(activeSkillSearch))
+            {
+                continue;
+            }
 
-            //=======
+            LvSkillInfo selectedSkill =
+                FindLvSkillInfo(
+                    currentLvInfo.initiactiveSkillInfoList,
+                    skill.id
+                );
+
+            bool isSelected = selectedSkill != null;
+
             EditorGUILayout.BeginHorizontal();
 
-            bool newSelected = EditorGUILayout.ToggleLeft(
-            skill.skillInfo.skillName,
-            isSelected
-            );
+            bool newSelected =
+                EditorGUILayout.ToggleLeft(
+                    skill.skillName,
+                    isSelected
+                );
 
             if (newSelected != isSelected)
             {
                 if (newSelected)
                 {
-                    if (!currentLvInfo.GetSkillInfoList(true).Contains(skill.skillInfo))
-                    {
-                        currentLvInfo.initiactiveSkillInfoList.Add(skill);
-                    }
+                    selectedSkill =
+                        CreateLvSkillInfo(skill);
+
+                    currentLvInfo.initiactiveSkillInfoList.Add(
+                        selectedSkill
+                    );
                 }
                 else
                 {
-                    currentLvInfo.initiactiveSkillInfoList.Remove(skill);
+                    RemoveLvSkillInfo(
+                        currentLvInfo.initiactiveSkillInfoList,
+                        skill.id
+                    );
                 }
             }
 
             if (isSelected)
             {
-                
                 if (GUILayout.Button(
-                    "ººƒ‹ ˝÷µ≈‰÷√",
+                    "ÊäÄËÉΩÊï∞ÂÄºÈÖçÁΩÆ",
                     GUILayout.Width(100)))
                 {
                     SkillConfigEditor.Open(
                         currentLvInfo,
-                        skill
+                        selectedSkill
                     );
                 }
             }
 
             EditorGUILayout.EndHorizontal();
-            //=======
         }
 
         EditorGUILayout.EndScrollView();
 
-
-        // =========================
-        // ±ª∂Øººƒ‹
-        // =========================
-
         EditorGUILayout.Space(10);
-        EditorGUILayout.LabelField("±ª∂Øººƒ‹", EditorStyles.boldLabel);
-
-        passiveSkillSearch = EditorGUILayout.TextField(
-            "À—À˜",
-            passiveSkillSearch
+        EditorGUILayout.LabelField(
+            "Ë¢´Âä®ÊäÄËÉΩ",
+            EditorStyles.boldLabel
         );
 
-        passiveSkillScroll = EditorGUILayout.BeginScrollView(
-            passiveSkillScroll,
-            GUILayout.Height(150)
-        );
+        passiveSkillSearch =
+            EditorGUILayout.TextField(
+                "ÊêúÁ¥¢",
+                passiveSkillSearch
+            );
 
-        for (int i = 0; i < lvSkillInfoList.Count; i++)
+        passiveSkillScroll =
+            EditorGUILayout.BeginScrollView(
+                passiveSkillScroll,
+                GUILayout.Height(150)
+            );
+
+        for (int i = 0; i < skillInfoList.Count; i++)
         {
-            LvSkillInfo skill = lvSkillInfoList[i];
+            SkillInfo skill = skillInfoList[i];
 
-            if (skill.skillInfo.skillType != E_SkillType.Passivity)
-                continue;
-
-            // À—À˜π˝¬À
-            if (!string.IsNullOrEmpty(passiveSkillSearch) &&
-                !skill.skillInfo.skillName.Contains(passiveSkillSearch))
+            if (skill == null ||
+                skill.skillType != E_SkillType.Passivity)
             {
                 continue;
             }
 
-            bool isSelected =
-                currentLvInfo.GetSkillInfoList(false).Contains(skill.skillInfo);
+            if (!string.IsNullOrEmpty(passiveSkillSearch) &&
+                !skill.skillName.Contains(passiveSkillSearch))
+            {
+                continue;
+            }
 
-            //=======
+            LvSkillInfo selectedSkill =
+                FindLvSkillInfo(
+                    currentLvInfo.passivitySkillInfoList,
+                    skill.id
+                );
+
+            bool isSelected = selectedSkill != null;
+
             EditorGUILayout.BeginHorizontal();
 
-            bool newSelected = EditorGUILayout.ToggleLeft(
-                skill.skillInfo.skillName,
-                isSelected
-            );
+            bool newSelected =
+                EditorGUILayout.ToggleLeft(
+                    skill.skillName,
+                    isSelected
+                );
 
             if (newSelected != isSelected)
             {
                 if (newSelected)
                 {
-                    if (!currentLvInfo.GetSkillInfoList(false).Contains(skill.skillInfo))
-                    {
-                        currentLvInfo.passivitySkillInfoList.Add(skill);
-                    }
+                    selectedSkill =
+                        CreateLvSkillInfo(skill);
+
+                    currentLvInfo.passivitySkillInfoList.Add(
+                        selectedSkill
+                    );
                 }
                 else
                 {
-                    currentLvInfo.passivitySkillInfoList.Remove(skill);
+                    RemoveLvSkillInfo(
+                        currentLvInfo.passivitySkillInfoList,
+                        skill.id
+                    );
                 }
             }
 
             if (isSelected)
             {
-
                 if (GUILayout.Button(
-                    "ººƒ‹ ˝÷µ≈‰÷√",
+                    "ÊäÄËÉΩÊï∞ÂÄºÈÖçÁΩÆ",
                     GUILayout.Width(100)))
                 {
                     SkillConfigEditor.Open(
                         currentLvInfo,
-                        skill
+                        selectedSkill
                     );
                 }
             }
+
             EditorGUILayout.EndHorizontal();
-            //=======
         }
 
         EditorGUILayout.EndScrollView();
     }
 
+    private LvSkillInfo CreateLvSkillInfo(SkillInfo skill)
+    {
+        LvSkillInfo result =
+            new LvSkillInfo(skill);
+
+        if (result.skillInfo != null)
+        {
+            result.skillInfo.needLv =
+                lvInfoList[lvIndex].lvId;
+        }
+
+        return result;
+    }
+
+    private LvSkillInfo FindLvSkillInfo(
+        List<LvSkillInfo> list,
+        int skillId)
+    {
+        if (list == null)
+            return null;
+
+        for (int i = 0; i < list.Count; i++)
+        {
+            LvSkillInfo info = list[i];
+
+            if (info == null ||
+                info.skillInfo == null)
+            {
+                continue;
+            }
+
+            if (info.skillInfo.id == skillId)
+                return info;
+        }
+
+        return null;
+    }
+
+    private void RemoveLvSkillInfo(
+        List<LvSkillInfo> list,
+        int skillId)
+    {
+        if (list == null)
+            return;
+
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            LvSkillInfo info = list[i];
+
+            if (info != null &&
+                info.skillInfo != null &&
+                info.skillInfo.id == skillId)
+            {
+                list.RemoveAt(i);
+            }
+        }
+    }
 
     private void ChangeSkillIndex()
     {
         beforeLvIndex = lvIndex;
-        //initiactiveSkillIndex = DataMgr.Instance().GetSkillIndex(lvInfoList[lvIndex].initiactiveSkillInfoList.skillName, true);
-        //passivitySkillIndex = DataMgr.Instance().GetSkillIndex(lvInfoList[lvIndex].passivitySkillInfoList.skillName, false);
     }
 
-
-
-    bool IsHasThisName()
+    private bool IsHasThisName()
     {
+        if (ItemInfoList == null ||
+            ItemInfoList.Count == 0)
+        {
+            return false;
+        }
+
         for (int i = 0; i < ItemInfoList.Count; i++)
         {
             if (i == selectedIndex)
                 continue;
-            if (ItemInfoList[i].itemName == ItemInfoList[selectedIndex].itemName)
+
+            if (ItemInfoList[i].itemName ==
+                ItemInfoList[selectedIndex].itemName)
+            {
                 return true;
+            }
         }
+
         return false;
     }
 
