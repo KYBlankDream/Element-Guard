@@ -954,14 +954,14 @@ public class Character : MonoBehaviour
         Debug.Log("火");
     }
     /// <summary>
-    /// ˮ
+    /// 水
     /// </summary>
     public virtual void Water()
     {
         
     }
     /// <summary>
-    /// ľ
+    /// 木
     /// </summary>
     public virtual void Wood()
     {

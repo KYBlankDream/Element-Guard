@@ -475,31 +475,31 @@ public class GamePanel : UIBasePanel
         switch (combinationType)
         {
             case E_WallCombinationType.O:
-                SetPaperSprite("Oֽ");
+                SetPaperSprite("O纸");
                 break;
             case E_WallCombinationType.I:
-                SetPaperSprite("Iֽ");
+                SetPaperSprite("I纸");
                 break;
             case E_WallCombinationType.S:
-                SetPaperSprite("Sֽ");
+                SetPaperSprite("S纸");
                 break;
             case E_WallCombinationType.Z:
-                SetPaperSprite("Zֽ");
+                SetPaperSprite("Z纸");
                 break;
             case E_WallCombinationType.短J:
                 SetPaperSprite("短J纸");
                 break;
             case E_WallCombinationType.J:
-                SetPaperSprite("Jֽ");
+                SetPaperSprite("J纸");
                 break;
             case E_WallCombinationType.L:
-                SetPaperSprite("Lֽ");
+                SetPaperSprite("L纸");
                 break;
             case E_WallCombinationType.T:
-                SetPaperSprite("Tֽ");
+                SetPaperSprite("T纸");
                 break;
             case E_WallCombinationType.N:
-                SetPaperSprite("Nֽ");
+                SetPaperSprite("N纸");
                 break;
             case E_WallCombinationType.十字架:
                 SetPaperSprite("十字架纸");

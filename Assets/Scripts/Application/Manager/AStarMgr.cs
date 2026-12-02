@@ -5,20 +5,20 @@ using UnityEngine.UIElements;
 
 public class AStarMgr : Single<AStarMgr>
 {
-    public int gridX;//X¸ñ×ÓÊı
-    public int gridZ;//Z¸ñ×ÓÊı
+    public int gridX;//Xæ ¼å­æ•°
+    public int gridZ;//Zæ ¼å­æ•°
 
-    public Cell upCell;//ÉÏÒ»¸ö¸ñ×Ó
+    public Cell upCell;//ä¸Šä¸€ä¸ªæ ¼å­
 
-    public Cell endCell;//½áÊø¸ñ×Ó
+    public Cell endCell;//ç»“æŸæ ¼å­
 
-    public List<Cell> openList = new List<Cell>();//´ò¿ªÁĞ±í£¨ÓÃÀ´´æ·ÅÒÑ¾­ÕÒ¹ıµÄÎ»ÖÃ£©
-    public List<Cell> closeList = new List<Cell>();//¹Ø±ÕÁĞ±í£¨ÓÃÀ´´æ·Å×î¶ÌµÄÂ·¾¶£©
+    public List<Cell> openList = new List<Cell>();//æ‰“å¼€åˆ—è¡¨ï¼ˆç”¨æ¥å­˜æ”¾å·²ç»æ‰¾è¿‡çš„ä½ç½®ï¼‰
+    public List<Cell> closeList = new List<Cell>();//å…³é—­åˆ—è¡¨ï¼ˆç”¨æ¥å­˜æ”¾æœ€çŸ­çš„è·¯å¾„ï¼‰
 
-    bool isCheckCanDestroy;//ÊÇ·ñ¼ì²â¿É´İ»ÙÎïÌå
+    bool isCheckCanDestroy;//æ˜¯å¦æ£€æµ‹å¯æ‘§æ¯ç‰©ä½“
 
     /// <summary>
-    /// Ñ°ÕÒ×î¶ÌÂ·¾¶
+    /// å¯»æ‰¾æœ€çŸ­è·¯å¾„
     /// </summary>
     /// <param name="startPos"></param>
     /// <param name="endPos"></param>
@@ -26,15 +26,15 @@ public class AStarMgr : Single<AStarMgr>
     public List<Cell> FindShortestPath(Cell startCell, Cell endCell)
     {
         isCheckCanDestroy = false;
-        //µÚÒ»ÂÖ£ºÕı³£Â·¾¶¼ÆËã,²»¿¼ÂÇÕÏ°­Îï
+        //ç¬¬ä¸€è½®ï¼šæ­£å¸¸è·¯å¾„è®¡ç®—,ä¸è€ƒè™‘éšœç¢ç‰©
         List<Cell> path = FindPathWithCanDestroy(startCell, endCell);
 
-        // ÕÒµ½Â·¾¶ÔòÖ±½Ó·µ»Ø
+        // æ‰¾åˆ°è·¯å¾„åˆ™ç›´æ¥è¿”å›
         if (path != null) return path;
 
 
         isCheckCanDestroy = true;
-        //µÚ¶şÂÖ£º¿¼ÂÇÕÏ°­Îï
+        //ç¬¬äºŒè½®ï¼šè€ƒè™‘éšœç¢ç‰©
         path = FindPathWithCanDestroy(startCell, endCell);
 
         return path;
@@ -49,6 +49,9 @@ public class AStarMgr : Single<AStarMgr>
         this.endCell = endCell;
 
         upCell.cellFather = null;
+        upCell.g = 0;
+        upCell.h = Mathf.Abs(endCell.X - upCell.X) + Mathf.Abs(endCell.Z - upCell.Z);
+        upCell.f = upCell.g + upCell.h;
 
         gridX = LevelMgr.Instance().levelInfo.gridX;
         gridZ = LevelMgr.Instance().levelInfo.gridZ;
@@ -56,43 +59,43 @@ public class AStarMgr : Single<AStarMgr>
         closeList.Add(upCell);
         do
         {
-            //×ó
+            //å·¦
             FindLeftUpRightDown(new CellVector(upCell.X - 1, 0, upCell.Z));
-            //ÉÏ
+            //ä¸Š
             FindLeftUpRightDown(new CellVector(upCell.X, 0, upCell.Z + 1));
-            //ÓÒ
+            //å³
             FindLeftUpRightDown(new CellVector(upCell.X + 1, 0, upCell.Z));
-            //ÏÂ
+            //ä¸‹
             FindLeftUpRightDown(new CellVector(upCell.X, 0, upCell.Z - 1));
 
             if (openList.Count <= 0)
                 return null;
 
-            //´ò¿ªÁĞ±í½øĞĞÅÅĞò£¬ÕÒµ½×îĞ¡µÄfµÄÄÇ¸öµã
+            //æ‰“å¼€åˆ—è¡¨è¿›è¡Œæ’åºï¼Œæ‰¾åˆ°æœ€å°çš„fçš„é‚£ä¸ªç‚¹
             openList.Sort(OpenListSort);
-            //°Ñ×îĞ¡µÄµã¼ÓÈë¹Ø±ÕÁĞ±íÖĞ
+            //æŠŠæœ€å°çš„ç‚¹åŠ å…¥å…³é—­åˆ—è¡¨ä¸­
             closeList.Add(openList[0]);
 
-            //ÉÏÒ»¸ö¸ñ×Ó = ´ò¿ªÁĞ±íÖĞµÄµÚÒ»¸ö¸ñ×Ó£¬Ò²¾ÍÊÇ×îĞ¡fµÄÄÇ¸öµã
+            //ä¸Šä¸€ä¸ªæ ¼å­ = æ‰“å¼€åˆ—è¡¨ä¸­çš„ç¬¬ä¸€ä¸ªæ ¼å­ï¼Œä¹Ÿå°±æ˜¯æœ€å°fçš„é‚£ä¸ªç‚¹
             upCell = openList[0];
-            //²¢ÇÒ´Ó¿ªÊ¼ÁĞ±íÖĞÒÆ³ı
+            //å¹¶ä¸”ä»å¼€å§‹åˆ—è¡¨ä¸­ç§»é™¤
             openList.RemoveAt(0);
         }
         while (upCell.cellPos != endCell.cellPos);
 
-        //´´½¨¸ñ×ÓÁĞ±í£¬°Ñ½áÊø¸ñ×Ó·ÅÈëÁĞ±í
+        //åˆ›å»ºæ ¼å­åˆ—è¡¨ï¼ŒæŠŠç»“æŸæ ¼å­æ”¾å…¥åˆ—è¡¨
         List<Cell> cellList = new List<Cell>() { upCell };
 
-        //µ±ÉÏÒ»¸ö¸ñ×ÓµÄ¸¸Ç×²»ÊÇ¿Õ
+        //å½“ä¸Šä¸€ä¸ªæ ¼å­çš„çˆ¶äº²ä¸æ˜¯ç©º
         while (upCell.cellFather != null)
         {
-            //ÁĞ±í¾ÍÌí¼ÓËüµÄ¸¸Ç×£¬²¢ÇÒ°ÑËüÉèÖÃ³ÉËüµÄ¸¸Ç×
+            //åˆ—è¡¨å°±æ·»åŠ å®ƒçš„çˆ¶äº²ï¼Œå¹¶ä¸”æŠŠå®ƒè®¾ç½®æˆå®ƒçš„çˆ¶äº²
             cellList.Add(upCell.cellFather);
 
             upCell = upCell.cellFather;
         }
 
-        //ÁĞ±í·´×ª
+        //åˆ—è¡¨åè½¬
         cellList.Reverse();
 
         return cellList;
@@ -100,26 +103,20 @@ public class AStarMgr : Single<AStarMgr>
 
 
     /// <summary>
-    /// ´ò¿ªÁĞ±íµÄ×Ô¶¨Òå¹æÔòÅÅĞò
+    /// æ‰“å¼€åˆ—è¡¨çš„è‡ªå®šä¹‰è§„åˆ™æ’åº
     /// </summary>
     /// <param name="a"></param>
     /// <param name="b"></param>
     /// <returns></returns>
-    private int OpenListSort(Cell a,Cell b)
+    private int OpenListSort(Cell a, Cell b)
     {
-        if (a.f > b.f)
-            return 1;
-        else if (a.f == b.f)
-        {
-            if(a.h <b.h) return -1;
-            return 1;
-        }
-        else
-            return -1;
+        if (a.f != b.f)
+            return a.f.CompareTo(b.f);
+        return a.h.CompareTo(b.h);
     }
 
     /// <summary>
-    /// ÕÒµ½ÉÏÏÂ×óÓÒ¸ñ×Ó£¬²¢ÇÒÉèÖÃºÃÑ°Â·ÏûºÄ
+    /// æ‰¾åˆ°ä¸Šä¸‹å·¦å³æ ¼å­ï¼Œå¹¶ä¸”è®¾ç½®å¥½å¯»è·¯æ¶ˆè€—
     /// </summary>
     /// <param name="cellPos"></param>
     public void FindLeftUpRightDown(CellVector cellPos)
@@ -127,64 +124,62 @@ public class AStarMgr : Single<AStarMgr>
         if (cellPos.x < 0 || cellPos.x > gridX || cellPos.z < 0 || cellPos.z > gridZ)
             return;
 
-        //¸ù¾İÉÏÏÂ×óÓÒÎ»ÖÃµÃµ½¶ÔÓ¦¸ñ×Ó
+        //æ ¹æ®ä¸Šä¸‹å·¦å³ä½ç½®å¾—åˆ°å¯¹åº”æ ¼å­
         Cell cell = LevelMgr.Instance().GetCellByVector(cellPos);
 
         if(cell == null)
             return;
 
 
-        //Èç¹ûÊÇÖÕµã¾Í²»ĞèÒªÅĞ¶ÏÕâ¸ö£¬Èç¹û²»ÊÇÖÕµã¾ÍĞèÒª
-        if (cell.X != endCell.X || cell.Z != endCell.Z)
-        {
-
-            if (openList.Contains(cell))
-            {
-                int newg = upCell.g + Mathf.Abs(upCell.X - cell.X) + Mathf.Abs(upCell.Z - cell.Z);
-                if (newg < cell.g)
-                {
-                    cell.g = newg;
-                    cell.cellFather = upCell;
-                    cell.f = cell.g + cell.h;
-                }
-            }
-
-        }
-
         if (closeList.Contains(cell))
             return;
 
-        //ÅĞ¶Ï¸ñ×ÓÊÇ·ñ¿ÉÒÔĞĞ×ß
+        //åˆ¤æ–­æ ¼å­æ˜¯å¦å¯ä»¥è¡Œèµ°
         if ((!cell.IsCanWalk() || cell.IsPreviewWall) && (cell.X != endCell.X || cell.Z != endCell.Z))
         {
-            //¼ì²âµ½ÓĞÑªÁ¿µÄÕÏ°­Îï
-            if (isCheckCanDestroy &&(( cell.previewWall!= null  &&  cell.previewWall.CurrentHp > 0) || (cell.wallList.Count>0 && cell.wallList[0].hp >0)))
+            //æ£€æµ‹åˆ°æœ‰è¡€é‡çš„éšœç¢ç‰©
+            if (isCheckCanDestroy && ((cell.previewWall != null && cell.previewWall.CurrentHp > 0) || (cell.wallList.Count > 0 && cell.wallList[0].hp > 0)))
             {
-                // ÕÏ°­Îï¸ñ×Ó±»±ê¼ÇÎª×èµ²
+                // éšœç¢ç‰©æ ¼å­è¢«æ ‡è®°ä¸ºé˜»æŒ¡
                 cell.isBlockedByWall = true;
 
-                // Èç¹ûËüÃ»ÓĞ±»¼ÓÈëopenList£¬¼ÓÈëËü£¬ÕâÑùÂ·¾¶¼ÆËã»á¿¼ÂÇµ½Õâ¸öÕÏ°­Îï
+                // å¦‚æœå®ƒæ²¡æœ‰è¢«åŠ å…¥openListï¼ŒåŠ å…¥å®ƒï¼›å¦åˆ™ä»…åœ¨è·¯å¾„æ›´çŸ­æ—¶æ›´æ–°
                 if (!openList.Contains(cell))
                 {
                     openList.Add(cell);
-
-                    //ÉèÖÃÑ°Â·ÏûºÄ
                     cell.FindPathExpand(upCell, endCell);
+                }
+                else
+                {
+                    int newg = upCell.g + Mathf.Abs(upCell.X - cell.X) + Mathf.Abs(upCell.Z - cell.Z);
+                    if (newg < cell.g)
+                    {
+                        cell.g = newg;
+                        cell.cellFather = upCell;
+                        cell.f = cell.g + cell.h;
+                    }
                 }
             }
             return;
         }
-            
 
         if (!openList.Contains(cell))
         {
-            //´ò¿ªÁĞ±íÌí¼ÓÉÏÏÂ×óÓÒ¸ñ×Ó
+            //æ‰“å¼€åˆ—è¡¨æ·»åŠ ä¸Šä¸‹å·¦å³æ ¼å­ï¼Œå¹¶åˆå§‹åŒ–å¯»è·¯æ¶ˆè€—
             openList.Add(cell);
+            cell.FindPathExpand(upCell, endCell);
         }
-
-
-        //ÉèÖÃÑ°Â·ÏûºÄ
-        cell.FindPathExpand( upCell, endCell);
+        else
+        {
+            // å·²åœ¨openListä¸­æ—¶ï¼Œä»…å½“æ–°è·¯å¾„gå€¼æ›´çŸ­æ‰æ›´æ–°çˆ¶èŠ‚ç‚¹ä¸æ¶ˆè€—
+            int newg = upCell.g + Mathf.Abs(upCell.X - cell.X) + Mathf.Abs(upCell.Z - cell.Z);
+            if (newg < cell.g)
+            {
+                cell.g = newg;
+                cell.cellFather = upCell;
+                cell.f = cell.g + cell.h;
+            }
+        }
 
     }
 }
