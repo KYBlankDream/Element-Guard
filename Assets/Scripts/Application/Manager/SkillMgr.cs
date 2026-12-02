@@ -37,20 +37,61 @@ public class SkillMgr : Single<SkillMgr>
         }
     }
 
+    /// <summary>
+    /// 刷新当前等级的普通技能和元素技能配置。
+    /// </summary>
     public void RefreshSkill(Character character, int level)
     {
-        var skills = character.GetSkill(level);
+        if (character == null || character.itemInfo == null)
+            return;
 
-        foreach (var skill in skills)
+        List<SkillBase> skills = character.GetSkill(level);
+        List<LvSkillInfo> levelSkillInfos = new List<LvSkillInfo>();
+        List<LvSkillInfo> activeSkillInfos =
+            character.itemInfo.GetSkillInfo(level, true);
+        List<LvSkillInfo> passiveSkillInfos =
+            character.itemInfo.GetSkillInfo(level, false);
+
+        if (activeSkillInfos != null)
+            levelSkillInfos.AddRange(activeSkillInfos);
+        if (passiveSkillInfos != null)
+            levelSkillInfos.AddRange(passiveSkillInfos);
+
+        if (character.Element != null &&
+            character.Element.elementStatsList != null &&
+            character.Element.elementStatsList.Count > 0)
         {
+            E_ElementStats elementStats = character.Element.elementStatsList[0];
+            List<LvSkillInfo> activeElementSkillInfos =
+                character.itemInfo.GetElementSkillInfo(elementStats, level, true);
+            List<LvSkillInfo> passiveElementSkillInfos =
+                character.itemInfo.GetElementSkillInfo(elementStats, level, false);
+
+            if (activeElementSkillInfos != null)
+                levelSkillInfos.AddRange(activeElementSkillInfos);
+            if (passiveElementSkillInfos != null)
+                levelSkillInfos.AddRange(passiveElementSkillInfos);
+        }
+
+        foreach (SkillBase skill in skills)
+        {
+            if (skill == null || skill.skillInfo == null)
+                continue;
+
+            LvSkillInfo levelInfo = levelSkillInfos.Find(info =>
+                info != null && info.skillInfo != null &&
+                info.skillInfo.id == skill.skillInfo.id &&
+                info.skillInfo.needElement == skill.skillInfo.needElement &&
+                info.skillInfo.runtimeSkillClassNameList != null &&
+                info.skillInfo.runtimeSkillClassNameList.Contains(skill.GetType().Name));
+
+            if (levelInfo == null)
+                continue;
+
+            skill.SetLvSkillInfo(levelInfo);
             skill.Refresh();
         }
     }
-
-
-
-
-
     void Targeted()
     {
 

@@ -15,7 +15,7 @@ public class Entrance : MonoBehaviour
         //放主界面的音乐
         MusicMgr.Instance().PlayMusic("主界面");
 
-        LevelMgr.Instance().StartLevel(1);
-        GameMgr.Instance().InitInfo();
+        //LevelMgr.Instance().StartLevel(1);
+        //GameMgr.Instance().InitInfo();
     }
 }

@@ -20,7 +20,7 @@ Shader "Unlit/Outline"
             Stencil
             {
                 Ref 1
-                Comp GEqual //该ref值(1)比缓冲中的值大于等于时通过
+                Comp GEqual // 褰撶紦鍐插尯涓殑鍊煎ぇ浜庢垨绛変簬 Ref 鍊兼椂閫氳繃
                 Pass Replace
             }
             CGPROGRAM

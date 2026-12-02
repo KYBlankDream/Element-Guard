@@ -1,17 +1,17 @@
 // ============================================================
-// [v3 修改说明] SkillRuntimeFactory：根据 SkillInfo.runtimeSkillClassName 创建具体 SkillBase，并把 LvSkillInfo 传入具体技能。
-// 修改位置请搜索“[v3修改]”。
+// [v3 修改说明] SkillRuntimeFactory：根�?SkillInfo.runtimeSkillClassName 创建具体 SkillBase，并�?LvSkillInfo 传入具体技能�?
+// 修改位置请搜索“[v3修改]”�?
 // ============================================================
 
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 根据技能编辑器绑定的技能脚本，创建真正运行时使用的 SkillBase。
+/// 根据技能编辑器绑定的技能脚本，创建真正运行时使用的 SkillBase�?
 /// </summary>
 public static class SkillRuntimeFactory
 {
-    // [v3修改] 所有道具技能统一从这里创建具体 SkillBase。
+    // [v3修改] 所有道具技能统一从这里创建具�?SkillBase�?
 
     public static List<SkillBase> CreateAll(
         LvSkillInfo lvSkillInfo,
@@ -83,7 +83,7 @@ public static class SkillRuntimeFactory
         SkillBase result = null;
 
 
-        // [v3修改] 根据技能编辑器绑定的脚本名称选择具体技能类型。
+        // [v3修改] 根据技能编辑器绑定的脚本名称选择具体技能类型�?
         switch (runtimeSkillClassName)
         {
             case "BlastMarkSkill":
@@ -98,6 +98,7 @@ public static class SkillRuntimeFactory
             case "BlastSkill": result = new BlastSkill(skillInfo); break;
             case "BlazingBarrageSkill": result = new BlazingBarrageSkill(skillInfo); break;
             case "BurnSkill": result = new BurnSkill(skillInfo); break;
+            case "FlameCriticalSkill": result = new FlameCriticalSkill(skillInfo); break;
             case "CumulativeDamageSkill": result = new CumulativeDamageSkill(skillInfo); break;
             case "DestructionBlowSkill": result = new DestructionBlowSkill(skillInfo); break;
             case "FireAreaSkill": result = new FireAreaSkill(skillInfo); break;
@@ -174,13 +175,7 @@ public static class SkillRuntimeFactory
 
             case "TimeAtkSpeedUpSkill":
                 result = new TimeAtkSpeedUpSkill(
-                    lvSkillInfo.skillInfo,
-                    GetValue(skillInfo, 0),
-                    GetFirstBuffPercent(lvSkillInfo),
-                    GetFirstBuffMaxOrCurrent(lvSkillInfo),
-                    skillInfo.damageIntervalTime,
-                    skillInfo.duration,
-                    GetFirstBuffConfig(lvSkillInfo).maxTier
+                    lvSkillInfo.skillInfo
                     );
                 break;
 

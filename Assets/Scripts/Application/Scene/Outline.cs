@@ -6,14 +6,14 @@ using UnityEngine.UI;
 public class Outline
 {
 
-    //Ãè±ß
-    public Color outlineColor = Color.yellow; // Ãè±ßÑÕÉ«
-    public float outlineWidth = 0.2f;       // Ãè±ß¿í¶È
-    public Color topOutlineColor = Color.green; // Ãè±ßÑÕÉ«
-    public float topOutlineWidth = 0.025f;//¶¥²¿Ãè±ß¿í¶È
+    // æè¾¹æ ·å¼é…ç½®
+    public Color outlineColor = Color.yellow; // æè¾¹é¢œè‰²
+    public float outlineWidth = 0.2f;       // æè¾¹å®½åº¦
+    public Color topOutlineColor = Color.green; // é¡¶éƒ¨æè¾¹é¢œè‰²
+    public float topOutlineWidth = 0.025f;//é¡¶éƒ¨æè¾¹å®½åº¦
 
-    public List<Material[]> normalMaterialList = new List<Material[]>();//Ä¬ÈÏ²ÄÖÊ
-    private List<Material[]> outlineMaterialList = new List<Material[]>();// Ãè±ß²ÄÖÊ
+    public List<Material[]> normalMaterialList = new List<Material[]>();// é»˜è®¤æè´¨
+    private List<Material[]> outlineMaterialList = new List<Material[]>();// æè¾¹æè´¨
 
 
     public void SetOutline(GameObject obj, bool isOn)
@@ -29,7 +29,7 @@ public class Outline
             {
                 for (int j = 0; j < normalMaterialList.Count; j++)
                 {
-                    // ´´½¨Ò»¸öĞÂµÄ²ÄÖÊÊµÀı
+                    // åˆ›å»ºæè¾¹æè´¨å®ä¾‹
                     outlineMaterialList.Add(new Material[normalMaterialList[j].Length]);
 
                     for (int i = 0; i < normalMaterialList[j].Length; i++)
@@ -44,13 +44,13 @@ public class Outline
                         outlineMat.SetColor("_OutlineColor", outlineColor);
                         outlineMat.SetFloat("_OutlineWidth", outlineWidth);
 
-                        // Ìí¼ÓÃè±ß²ÄÖÊµ½ Renderer µÄ²ÄÖÊÁĞ±í
+                        // ä¿å­˜ Renderer ä½¿ç”¨çš„æè¾¹æè´¨
                         outlineMaterialList[j][i] = outlineMat;
                     }
                 }
             }
 
-            // Ó¦ÓÃ²ÄÖÊ
+            // åº”ç”¨æè¾¹æè´¨
             if (renderers != null)
             {
                 for (int i = 0; i < renderers.Length; i++)
@@ -61,7 +61,7 @@ public class Outline
         }
         else
         {
-            //Ä¬ÈÏ²ÄÖÊ
+            // æ¢å¤é»˜è®¤æè´¨
             if (renderers != null)
             {
                 for (int i = 0; i < renderers.Length; i++)
@@ -73,7 +73,7 @@ public class Outline
     }
     public void SetOutline(GameObject obj, bool isOn,E_UITab tab)
     {
-        //ËüÊÇ¹ºÂòµÀ¾ß£¬ËùÒÔÕâ±ßµÃÖØĞÂÉèÖÃÒ»ÏÂ
+        // èƒŒåŒ…ä¸­çš„é¢„è§ˆå¯¹è±¡ä¸æ˜¾ç¤ºåœºæ™¯æè¾¹
         if (tab == E_UITab.BackPack)
             return;
         Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
@@ -87,7 +87,7 @@ public class Outline
             {
                 for (int j = 0; j < normalMaterialList.Count; j++)
                 {
-                    // ´´½¨Ò»¸öĞÂµÄ²ÄÖÊÊµÀı
+                    // åˆ›å»ºæè¾¹æè´¨å®ä¾‹
                     outlineMaterialList.Add(new Material[normalMaterialList[j].Length]);
 
                     for (int i = 0; i < normalMaterialList[j].Length; i++)
@@ -102,13 +102,13 @@ public class Outline
                         outlineMat.SetColor("_OutlineColor", outlineColor);
                         outlineMat.SetFloat("_OutlineWidth", outlineWidth);
 
-                        // Ìí¼ÓÃè±ß²ÄÖÊµ½ Renderer µÄ²ÄÖÊÁĞ±í
+                        // ä¿å­˜ Renderer ä½¿ç”¨çš„æè¾¹æè´¨
                         outlineMaterialList[j][i] = outlineMat;
                     }
                 }
             }
 
-            // Ó¦ÓÃ²ÄÖÊ
+            // åº”ç”¨æè¾¹æè´¨
             if (renderers != null)
             {
                 for (int i = 0; i < renderers.Length; i++)
@@ -119,7 +119,7 @@ public class Outline
         }
         else
         {
-            //Ä¬ÈÏ²ÄÖÊ
+            // æ¢å¤é»˜è®¤æè´¨
             if (renderers != null)
             {
                 for (int i = 0; i < renderers.Length; i++)
@@ -159,7 +159,7 @@ public class Outline
             {
                 for (int j = 0; j < normalMaterialList.Count; j++)
                 {
-                    // ´´½¨Ò»¸öĞÂµÄ²ÄÖÊÊµÀı
+                    // åˆ›å»ºé¡¶éƒ¨æè¾¹æè´¨å®ä¾‹
                     outlineMaterialList.Add(new Material[normalMaterialList[j].Length]);
 
                     for (int i = 0; i < normalMaterialList[j].Length; i++)
@@ -172,13 +172,13 @@ public class Outline
                         outlineMat.SetColor("_OutlineColor", topOutlineColor);
                         outlineMat.SetFloat("_OutlineWidth", topOutlineWidth);
 
-                        // Ìí¼ÓÃè±ß²ÄÖÊµ½ Renderer µÄ²ÄÖÊÁĞ±í
+                        // ä¿å­˜ Renderer ä½¿ç”¨çš„é¡¶éƒ¨æè¾¹æè´¨
                         outlineMaterialList[j][i] = outlineMat;
                     }
                 }
             }
 
-            // Ó¦ÓÃ²ÄÖÊ
+            // åº”ç”¨é¡¶éƒ¨æè¾¹æè´¨
             if (renderers != null)
             {
                 for (int y = 0; y < renderers.Count; y++)
@@ -192,7 +192,7 @@ public class Outline
         }
         else
         {
-            //Ä¬ÈÏ²ÄÖÊ
+            // æ¢å¤é»˜è®¤æè´¨
             if (renderers != null)
             {
                 for (int y = 0; y < renderers.Count; y++)

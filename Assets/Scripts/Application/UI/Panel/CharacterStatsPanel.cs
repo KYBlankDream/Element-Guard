@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -45,6 +44,8 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
     RectTransform passivitySkillPanel;//被动技能面板
 
     List<GameObject> initiactiveSkillObjList = new List<GameObject>();
+    List<GameObject> passivitySkillObjList = new List<GameObject>();
+    private int skillViewVersion;
 
     Dictionary<int,List<Button>> initiactiveSkillButtonDic = new Dictionary<int, List<Button>>();//主动技能释放按钮字典
     Dictionary<int,List<Image>> initiactiveSkillLockImageDic = new Dictionary<int, List<Image>>();//主动技能锁字典
@@ -145,8 +146,6 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
 
                 character = gamePanel.selectCharactComp;
 
-                StartCoroutine(YieldOneFpsChangeShowContent());
-
                 break;
 
             case "InitiactiveSkillButton":
@@ -196,18 +195,6 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
     /// 延迟一帧显示的内容
     /// </summary>
     /// <returns></returns>
-    IEnumerator YieldOneFpsChangeShowContent()
-    {
-        yield return 0;
-        //重新设置部分数据
-        LvShow();
-        Stats();
-        SetAtkRadius();
-        SetSkillLockHide(character.currentLv);
-    }
-
-
-
     void SkillButton(int lv,bool isHasElement)
     {
         bool isHidePanel;
@@ -289,10 +276,24 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
 
     public void SetNameText()
     {
-        nameText.text = character.CharacterName;
+        RefreshCharacterInfo(character);
     }
 
+    public void RefreshCharacterInfo(Character target)
+    {
+        if (target == null || target != character || !isControl)
+            return;
 
+        nameText.text = target.CharacterName;
+        ElementIcon();
+        LvShow();
+        Stats();
+        Skill();
+        SetAtkRadius();
+
+        initiactiveSkillBaseDic = target.initiactiveSkillBaseDic;
+        initiactiveSkillElementBaseDic = target.initiactiveSkillBaseElementDic;
+    }
     void Stats()
     {
         //清除之前创建的属性对象
@@ -346,32 +347,31 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
 
     void Skill()
     {
-        foreach (var item in initiactiveSkillObjList)
-        {
-            Destroy(item);
-        }
-        initiactiveSkillObjList.Clear();
-        initiactiveSkillCoolImageDic.Clear();
+        skillViewVersion++;
+        int viewVersion = skillViewVersion;
 
+        foreach (GameObject item in initiactiveSkillObjList)
+            Destroy(item);
+        initiactiveSkillObjList.Clear();
+
+        foreach (GameObject item in passivitySkillObjList)
+            Destroy(item);
+        passivitySkillObjList.Clear();
+
+        initiactiveSkillButtonDic.Clear();
+        initiactiveSkillLockImageDic.Clear();
+        initiactiveSkillCoolImageDic.Clear();
+        initiactiveSkillElementCoolImageDic.Clear();
 
         List<LvSkillInfo> initiactiveSkillInfoList = character.GetAllSkillInfo(true);
         List<LvSkillInfo> passivitySkillInfoList = character.GetAllSkillInfo(false);
 
         for (int i = 0; i < initiactiveSkillInfoList.Count; i++)
-        {
-            int index = i;
-            InitiactiveSkill(initiactiveSkillInfoList,index);
-        }
+            InitiactiveSkill(initiactiveSkillInfoList, i, viewVersion);
 
         for (int i = 0; i < passivitySkillInfoList.Count; i++)
-        {
-            int index = i;
-            PassivitySkill(passivitySkillInfoList, index);
-        }
-        
+            PassivitySkill(passivitySkillInfoList, i, viewVersion);
     }
-
-
     T FindComp<T>(Transform tran, string name,int current,bool isHasElement = false)
     {
         Transform skillButton = tran.FindSon(name);
@@ -383,10 +383,16 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
     }
 
 
-    void InitiactiveSkill(List<LvSkillInfo> initiactiveSkillInfoList,int index)
+    void InitiactiveSkill(List<LvSkillInfo> initiactiveSkillInfoList, int index, int viewVersion)
     {
         ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_UI_Other + "InitiactiveSkill", (initiactiveSkill) =>
         {
+            if (viewVersion != skillViewVersion)
+            {
+                Destroy(initiactiveSkill);
+                return;
+            }
+
             initiactiveSkillObjList.Add(initiactiveSkill);
             initiactiveSkill.transform.SetParent(initiactiveSkillPanel, false);
 
@@ -468,12 +474,19 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
         });
     }
 
-    void PassivitySkill(List<LvSkillInfo> passivitySkillInfoList,int index)
+    void PassivitySkill(List<LvSkillInfo> passivitySkillInfoList, int index, int viewVersion)
     {
         if (passivitySkillInfoList[index].skillInfo.needLv == 0)
             return;
         ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_UI_Other + "PassivitySkill", (passivitySkill) =>
         {
+            if (viewVersion != skillViewVersion)
+            {
+                Destroy(passivitySkill);
+                return;
+            }
+
+            passivitySkillObjList.Add(passivitySkill);
             int lv = passivitySkillInfoList[index].skillInfo.needLv;
             E_ElementStats element = passivitySkillInfoList[index].skillInfo.needElement;
             passivitySkill.transform.SetParent(passivitySkillPanel, false);

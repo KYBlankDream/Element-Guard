@@ -116,6 +116,7 @@ public abstract class SkillBase
         buff.buffInfo.isPermanent = config.isPermanent;
         buff.buffInfo.duration = config.duration;
         buff.buffInfo.intervalTime = config.intervalTime;
+        buff.buffInfo.maxTier = config.maxTier;
 
         if (buff.buffInfo.buffChangeDic == null)
             buff.buffInfo.buffChangeDic =
@@ -352,13 +353,34 @@ public abstract class SkillBase
 
 
 
-
-    public void SetThischar(Character thisChar)
-    {
-        this.thisChar =     thisChar;
-    }
     public virtual void Refresh()
     {
 
+    }
+
+    /// <summary>
+    /// 尝试保存技能可跨等级保留的运行层数。
+    /// 无需保存运行状态的技能保留默认实现即可。
+    /// </summary>
+    public virtual bool TryCaptureRuntimeState(out int currentTier, out int buffId)
+    {
+        currentTier = 0;
+        buffId = 0;
+        return false;
+    }
+
+    /// <summary>
+    /// 返回该技能运行状态关联的 Buff ID。
+    /// </summary>
+    public virtual int GetRuntimeStateBuffId()
+    {
+        return 0;
+    }
+
+    /// <summary>
+    /// 使用升级后的技能配置恢复运行层数。
+    /// </summary>
+    public virtual void RestoreRuntimeState(Character character, int currentTier, int buffId)
+    {
     }
 }

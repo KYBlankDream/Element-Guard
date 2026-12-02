@@ -103,7 +103,7 @@ public class BlueMushroom : AtkWall
             Shoot();
 
         MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + "æß×Ó");
-        UsePassivitySkill(E_SkillTriggerType.OnAtk);
+        UsePassivitySkill(E_SkillTriggerType.OnAtk, monsterList);
     }
 
     public override void Shoot(UnityAction<GameObject> action = null)

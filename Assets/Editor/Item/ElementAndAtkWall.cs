@@ -112,6 +112,8 @@ public class ElementAndAtkWall : EditorWindow
             elementIndex = newElementIndex;
             elementInfo = elementInfoList[elementIndex];
             elementLvInfoList = elementInfo.lvInfoList;
+            lvIndex = 0;
+            ChineseDisplayField.Instance().lvIndex = 0;
             ChangeSkillIndex();
         }
 
@@ -131,6 +133,23 @@ public class ElementAndAtkWall : EditorWindow
 
             if (beforeLvIndex != lvIndex)
                 ChangeSkillIndex();
+
+            string[] levelNames = new string[elementLvInfoList.Count];
+            for (int i = 0; i < elementLvInfoList.Count; i++)
+                levelNames[i] = elementLvInfoList[i].lvId + "级";
+
+            int selectedLvIndex = EditorGUILayout.Popup("等级", lvIndex, levelNames);
+            if (selectedLvIndex != lvIndex)
+            {
+                lvIndex = selectedLvIndex;
+                ChineseDisplayField.Instance().lvIndex = lvIndex;
+                ChangeSkillIndex();
+            }
+
+            EditorGUILayout.HelpBox(
+                "元素路线每级的攻击力、攻速和范围都是额外增量，会叠加在普通路线累计属性上。元素1级也填增量；填0表示不增加。",
+                MessageType.Info
+            );
 
             ChineseDisplayField.Instance().DrawFields(
                 elementLvInfoList[lvIndex]

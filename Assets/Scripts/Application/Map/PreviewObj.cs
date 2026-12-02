@@ -57,3 +57,4 @@ public class PreviewObj : Character
         outline.SetOutline(this.gameObject, true, tab);
     }
 }
+

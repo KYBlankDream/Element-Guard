@@ -1,99 +1,97 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// æŒ‰èµ„æºåç§°ç¼“å­˜å¹¶å¤ç”¨å®ä¾‹åŒ–å¯¹è±¡ã€‚
+/// </summary>
 public class PoolMgr : Single<PoolMgr>
 {
-    public Transform father;//»º´æ³Ø¶ÔÏó¸¸ÎïÌå
+    public Transform father;
     public Dictionary<string, Pool> poolDic = new Dictionary<string, Pool>();
-
-    string name;//¶ÔÏóÃû×Ö
 
     public PoolMgr()
     {
-        if(father == null)
+        if (father == null)
         {
-            GameObject obj = new GameObject("PoolMgr");
-
-            father = obj.transform;
+            GameObject poolRoot = new GameObject("PoolMgr");
+            father = poolRoot.transform;
         }
     }
+
     /// <summary>
-    /// ¼¤»î¶ÔÏó£¨Ã»ÓĞÔò´´½¨¶ÔÏó£©
+    /// ä»å¯¹è±¡æ± å–å‡ºå¯¹è±¡ï¼›å¯¹è±¡æ± æ²¡æœ‰å¯ç”¨å¯¹è±¡æ—¶ï¼Œå¼‚æ­¥åŠ è½½å¹¶åˆ›å»ºä¸€ä¸ªã€‚
     /// </summary>
-    /// <param name="resPath">×ÊÔ´Â·¾¶</param>
-    /// <param name="callBack">»Øµ÷</param>
-    public void OnEnter(string resPath,UnityAction<GameObject> callBack)
+    /// <param name="resPath">Resources æ–‡ä»¶å¤¹å†…çš„èµ„æºè·¯å¾„ï¼Œä¸åŒ…å«æ‰©å±•åã€‚</param>
+    /// <param name="callBack">å¯¹è±¡åˆ›å»ºæˆ–å–å‡ºåçš„å›è°ƒã€‚</param>
+    public void OnEnter(string resPath, UnityAction<GameObject> callBack)
     {
-        GameObject obj = null;
-
-        name = resPath.Substring(resPath.LastIndexOf("/") + 1);//¶ÔÏóÃû×Ö = Â·¾¶ÏÂµÄ×îºóÒ»¸ö/Ö®ºóµÄÃû×Ö
-
-        //Èç¹û»º´æ³ØÖĞÓĞÕâ¸öÃû×Ö
-        if (poolDic.ContainsKey(name))
+        if (string.IsNullOrWhiteSpace(resPath))
         {
-            //¶ÔÏó = ´ÓÕâ¸öÃû×ÖµÄ³Ø×ÓÖĞÈ¡
-            obj = poolDic[name].OnEnter();
-            //Èç¹û³Ø×ÓÖĞÓĞÎ´±»Ê¹ÓÃµÄ¶ÔÏó
-            if(obj != null)
+            Debug.LogError("å¯¹è±¡æ± åŠ è½½å¤±è´¥ï¼šèµ„æºè·¯å¾„ä¸ºç©ºã€‚");
+            return;
+        }
+
+        if (callBack == null)
+        {
+            Debug.LogError($"å¯¹è±¡æ± åŠ è½½å¤±è´¥ï¼šèµ„æºâ€œ{resPath}â€æ²¡æœ‰æä¾›å›è°ƒã€‚");
+            return;
+        }
+
+        string objectName = resPath.Substring(resPath.LastIndexOf('/') + 1);
+        if (poolDic.TryGetValue(objectName, out Pool pool))
+        {
+            GameObject pooledObject = pool.OnEnter();
+            if (pooledObject != null)
             {
-                //¾ÍÖ±½Ó·µ»Ø¶ÔÏóÊ¹ÓÃ
-                callBack(obj);
+                callBack.Invoke(pooledObject);
                 return;
             }
         }
-        //Èç¹û»º´æ³ØÖĞÃ»ÓĞÕâ¸öÃû×Ö£¬¾Íµ½ÕâÀï´´½¨Ò»¸ö¶ÔÏó
-        ResMgr.Instance().LoadResAsync<GameObject>(resPath, (o) =>
+
+        ResMgr.Instance().LoadResAsync<GameObject>(resPath, loadedObject =>
         {
-            name = resPath.Substring(resPath.LastIndexOf("/") + 1);//¶ÔÏóÃû×Ö = Â·¾¶ÏÂµÄ×îºóÒ»¸ö/Ö®ºóµÄÃû×Ö
-            obj = o;//¶ÔÏó = ĞÂ´´½¨³öÀ´µÄ¶ÔÏó
-            obj.name = name;//¶ÔÏóÃû×Ö = Ãû×Ö
+            if (loadedObject == null)
+            {
+                Debug.LogError($"å¯¹è±¡æ± æ— æ³•åˆ›å»ºå¯¹è±¡ï¼šResources/{resPath}ã€‚è¯·ç¡®è®¤èµ„æºå­˜åœ¨äº Assets/Resources ä¸‹ï¼Œä¸”è·¯å¾„å’Œå¤§å°å†™æ­£ç¡®ã€‚");
+                return;
+            }
 
-            //Èç¹û»º´æ³ØÖĞÃ»ÓĞÕâ¸öÃû×ÖµÄ³Ø×Ó
-            //ÄÇÃ´¾ÍÔÚ»º´æ³ØÖĞĞÂ½¨Ò»¸ö¸ÃÃû×ÖµÄ³Ø×Ó£¬°ÑÕâ¸ö¶ÔÏó·ÅÈë
-            if (!poolDic.ContainsKey(name))
-                poolDic.Add(name, new Pool(father, obj));
+            loadedObject.name = objectName;
+            if (!poolDic.ContainsKey(objectName))
+                poolDic.Add(objectName, new Pool(father, loadedObject));
 
-            callBack(obj);//·µ»Ø¶ÔÏóÊ¹ÓÃ
-
+            callBack.Invoke(loadedObject);
         });
-
     }
+
     /// <summary>
-    /// Ê§»î¶ÔÏó
+    /// å°†å¯¹è±¡æ”¾å›å¯¹è±¡æ± ã€‚
     /// </summary>
-    /// <param name="obj">Ê§»îµÄ¶ÔÏó</param>
     public void OnDisable(GameObject obj)
     {
-        if (!obj.activeSelf)
+        if (obj == null || !obj.activeSelf)
             return;
 
-        //Èç¹û»º´æ³ØÖĞÓĞÕâ¸öÃû×ÖµÄ³Ø×Ó
-        if(poolDic.ContainsKey(obj.name))
-        {
-            //ÔÚ³Ø×ÓÀï°ÑÕâ¸öÃû×ÖµÄ¶ÔÏóÊ§»î
-            poolDic[obj.name].OnDisable(obj);
-        }
+        if (poolDic.TryGetValue(obj.name, out Pool pool))
+            pool.OnDisable(obj);
     }
+
     /// <summary>
-    /// È«²¿Ê§»î
+    /// å°†æ‰€æœ‰æ± ä¸­å¯¹è±¡è®¾ä¸ºä¸å¯è§ã€‚
     /// </summary>
     public void DisableAll()
     {
-        //±éÀú³Ø×Ó£¬Ö´ĞĞ³Ø×ÓÀïµÄÈ«²¿Ê§»î
-        foreach (var item in poolDic.Values)
-        {
-            item.DisableAll();
-        }
+        foreach (Pool pool in poolDic.Values)
+            pool.DisableAll();
     }
+
     /// <summary>
-    /// È«²¿Çå³ı
+    /// æ¸…ç©ºå¯¹è±¡æ± è®°å½•ã€‚
     /// </summary>
     public void ClearAll()
     {
         poolDic.Clear();
         father = null;
     }
-
 }

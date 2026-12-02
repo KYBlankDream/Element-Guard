@@ -132,6 +132,13 @@ public class ItemListEditor : EditorWindow
 
                 if (lvInfoList.Count > 0)
                 {
+                    EditorGUILayout.HelpBox(
+                        lvIndex == 0
+                            ? "1级填写炮塔的初始属性；后续等级填写本级增加的数值。"
+                            : "当前等级的攻击力、攻速和范围填写相对上一级增加的数值；填0表示该属性不变。",
+                        MessageType.Info
+                    );
+
                     itemInfo.itemName =
                         lvInfoList[lvIndex].characterName =
                             EditorGUILayout.TextField(

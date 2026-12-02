@@ -20,39 +20,39 @@ public class Character : MonoBehaviour
     [HideInEditor]
     public int Type { get { return type; } }
     [HideInEditor]
-    public float AtkRadius { get; set; }//¹¥»÷·¶Î§
-    public E_AtkWallAttackType AtkType { get; set; }//¹¥»÷ÀàĞÍ
+    public float AtkRadius { get; set; }//æ”»å‡»èŒƒå›´
+    public E_AtkWallAttackType AtkType { get; set; }//æ”»å‡»ç±»å‹
 
     private Element element;
     public Element Element => element;
 
-    public float defPenetration;//´©¼×°Ù·Ö±È
-    public float shieldExtraDamage;//´æÔÚ»¤¶ÜÊ±µÄ¶îÍâÉËº¦
-    public float normalExtraDamage;//Õı³£Çé¿öµÄ¶îÍâÉËº¦
+    public float defPenetration;//ç©¿ç”²ç™¾åˆ†æ¯”
+    public float shieldExtraDamage;//å­˜åœ¨æŠ¤ç›¾æ—¶çš„é¢å¤–ä¼¤å®³
+    public float normalExtraDamage;//æ­£å¸¸æƒ…å†µçš„é¢å¤–ä¼¤å®³
 
-    [DisplayName("¹ºÂò»òÉı¼¶ĞèÒªµÄ½ğ±Ò")]
+    [DisplayName("è´­ä¹°æˆ–å‡çº§éœ€è¦çš„é‡‘å¸")]
     public float BuyMoney { get; set; }
-    [DisplayName("³öÊÛµÄ½ğ±Ò")]
+    [DisplayName("å‡ºå”®çš„é‡‘å¸")]
     public float SellMoney { get; set; }
-    [DisplayName("µ±Ç°ÑªÁ¿")]
+    [DisplayName("å½“å‰è¡€é‡")]
     public float CurrentHp { get;set; }
-    [DisplayName("×î´óÑªÁ¿")]
+    [DisplayName("æœ€å¤§è¡€é‡")]
     public float MaxHp { get; set; }
-    [DisplayName("µ±Ç°¹¥»÷Á¦")]
+    [DisplayName("å½“å‰æ”»å‡»åŠ›")]
     public float CurrentAtk { get; set; }
-    [DisplayName("×î´ó¹¥»÷Á¦")]
+    [DisplayName("æœ€å¤§æ”»å‡»åŠ›")]
     public float MaxAtk { get; set; }
-    [DisplayName("µ±Ç°¹¥»÷ËÙ¶È")]
+    [DisplayName("å½“å‰æ”»å‡»é€Ÿåº¦")]
     public float CurrentAtkSpeed { get; set; }
-    [DisplayName("×î´ó¹¥»÷ËÙ¶È")]
+    [DisplayName("æœ€å¤§æ”»å‡»é€Ÿåº¦")]
     public float MaxAtkSpeed { get; set; }
-    [DisplayName("µ±Ç°·ÀÓùÁ¦")]
+    [DisplayName("å½“å‰é˜²å¾¡åŠ›")]
     public float CurrentDef { get; set; }
-    [DisplayName("×î´ó·ÀÓùÁ¦")]
+    [DisplayName("æœ€å¤§é˜²å¾¡åŠ›")]
     public float MaxDef { get; set; }
-    [DisplayName("µ±Ç°ÒÆ¶¯ËÙ¶È")]
+    [DisplayName("å½“å‰ç§»åŠ¨é€Ÿåº¦")]
     public float CurrentMoveSpeed { get; set; }
-    [DisplayName("×î´óÒÆ¶¯ËÙ¶È")]
+    [DisplayName("æœ€å¤§ç§»åŠ¨é€Ÿåº¦")]
     public float MaxMoveSpeed { get; set; }
 
     [HideInEditor]
@@ -61,14 +61,14 @@ public class Character : MonoBehaviour
     public bool IsCanAtk { get; set; }
 
     /// <summary>
-    /// ¸Ä±äÑªÁ¿
+    /// æ”¹å˜è¡€é‡
     /// </summary>
-    /// <param name="hp">ÉúÃüÖµ</param>
-    /// <param name="defPenetration">´©¼×°Ù·Ö±È</param>
-    /// <param name="shieldExtra">»¤¶Ü¶îÍâÉËº¦,Ä¬ÈÏÎª1</param>
-    /// <param name="isPercentOrValue">°Ù·Ö±È»¹ÊÇ¾ßÌåÖµ</param>
-    /// <param name="isMaxOrCurrent">×î´ó»¹ÊÇµ±Ç°</param>
-    /// <param name="isTriggerAnimation">ÊÇ·ñ´¥·¢¶¯»­</param>
+    /// <param name="hp">ç”Ÿå‘½å€¼</param>
+    /// <param name="defPenetration">ç©¿ç”²ç™¾åˆ†æ¯”</param>
+    /// <param name="shieldExtra">æŠ¤ç›¾é¢å¤–ä¼¤å®³,é»˜è®¤ä¸º1</param>
+    /// <param name="isPercentOrValue">ç™¾åˆ†æ¯”è¿˜æ˜¯å…·ä½“å€¼</param>
+    /// <param name="isMaxOrCurrent">æœ€å¤§è¿˜æ˜¯å½“å‰</param>
+    /// <param name="isTriggerAnimation">æ˜¯å¦è§¦å‘åŠ¨ç”»</param>
     public virtual void ChangeHp(float hp, bool isPercentOrValue, bool isMaxOrCurrent, bool isTriggerAnimation, bool isHasSound = true, float defPenetration = 0, float shieldExtraDamage = 0)
     {
         
@@ -87,15 +87,15 @@ public class Character : MonoBehaviour
     }
 
     /// <summary>
-    /// Ôö¼Ó¹¥»÷ËÙ¶È
+    /// å¢åŠ æ”»å‡»é€Ÿåº¦
     /// </summary>
     /// <param name="atkSpeed"></param>
     /// <param name="isPercentOrValue"></param>
     /// <param name="isMaxOrCurrent"></param>
-    /// <returns>·µ»ØÔö¼ÓµÄ¹¥»÷ËÙ¶È</returns>
+    /// <returns>è¿”å›å¢åŠ çš„æ”»å‡»é€Ÿåº¦</returns>
     public virtual float ChangeAtkSpeed(float atkSpeed, bool isPercentOrValue, bool isMaxOrCurrent)
     {
-        float addAtkSpeed= atkSpeed;//Ôö¼ÓµÄ¹¥»÷ËÙ¶È
+        float addAtkSpeed= atkSpeed;//å¢åŠ çš„æ”»å‡»é€Ÿåº¦
         if (isPercentOrValue)
             addAtkSpeed = CurrentAtkSpeed * atkSpeed;
 
@@ -118,7 +118,7 @@ public class Character : MonoBehaviour
             {
                 
             }
-            //ÕâÊÇÃ»ÓĞµÄÇé¿ö
+            //è¿™æ˜¯æ²¡æœ‰çš„æƒ…å†µ
             else
             {
                 AtkType |= type;
@@ -214,8 +214,20 @@ public class Character : MonoBehaviour
 
     public ItemInfo itemInfo;
     public LvInfo lvInfo;
+    private float appliedProgressionAtk;
+    private float appliedProgressionAtkSpeed;
+    private float appliedProgressionAtkRadius;
+    private int appliedStatsLevel;
+    private bool hasPendingRuntimeState;
+    private float pendingCurrentAtk;
+    private float pendingCurrentAtkSpeed;
+    private float pendingAtkRadius;
+    private float pendingMaxAtk;
+    private float pendingMaxAtkSpeed;
+    private E_AtkWallAttackType pendingAtkType;
+    private Dictionary<string, int> pendingSkillRuntimeStateDic = new Dictionary<string, int>();
 
-    public int currentLv;//µ±Ç°µÈ¼¶
+    public int currentLv;//å½“å‰ç­‰çº§
 
     public virtual void Awake()
     {
@@ -238,7 +250,7 @@ public class Character : MonoBehaviour
 
     public virtual void Start()
     {
-        //Êı¾İ³õÊ¼
+        //æ•°æ®åˆå§‹
         CharacterName = this.name;
         itemInfo = DataMgr.Instance().GetItemInfo(CharacterName);
         if(itemInfo != null)
@@ -248,60 +260,181 @@ public class Character : MonoBehaviour
             itemInfo = DataMgr.Instance().GetItemInfo(Id);
 
         if(itemInfo != null)
+        {
             UpgradeLv(false);
+            RestorePendingRuntimeState();
+        }
     }
 
     
 
+    public void PrepareRuntimeStateTransfer(Character source)
+    {
+        if (source == null)
+            return;
+
+        source.CaptureSkillRuntimeState();
+        pendingSkillRuntimeStateDic =
+            new Dictionary<string, int>(source.skillRuntimeStateDic);
+
+        pendingCurrentAtk = source.CurrentAtk;
+        pendingCurrentAtkSpeed = source.CurrentAtkSpeed;
+        pendingAtkRadius = source.AtkRadius;
+        pendingMaxAtk = source.MaxAtk;
+        pendingMaxAtkSpeed = source.MaxAtkSpeed;
+        pendingAtkType = source.AtkType;
+        hasPendingRuntimeState = true;
+
+        if (source.buffHandler == null || buffHandler == null)
+            return;
+
+        foreach (Buff buff in source.buffHandler.buffList)
+        {
+            if (buff == null)
+                continue;
+
+            if (!buffHandler.buffList.Contains(buff))
+                buffHandler.buffList.Add(buff);
+
+            if (buff.create == source)
+                buff.create = this;
+            if (buff.target == source)
+                buff.target = this;
+        }
+
+        source.buffHandler.buffList.Clear();
+    }
+
+    private void RestorePendingRuntimeState()
+    {
+        if (!hasPendingRuntimeState)
+            return;
+
+        CurrentAtk = pendingCurrentAtk;
+        CurrentAtkSpeed = pendingCurrentAtkSpeed;
+        AtkRadius = pendingAtkRadius;
+        MaxAtk = pendingMaxAtk;
+        MaxAtkSpeed = pendingMaxAtkSpeed;
+        AtkType = pendingAtkType;
+
+        skillRuntimeStateDic.Clear();
+        foreach (KeyValuePair<string, int> skillState in pendingSkillRuntimeStateDic)
+            skillRuntimeStateDic[skillState.Key] = skillState.Value;
+
+        RestoreSkillRuntimeState();
+        hasPendingRuntimeState = false;
+        pendingSkillRuntimeStateDic.Clear();
+
+        CharacterStatsPanel panel =
+            UIMgr.Instance().GetPanel<CharacterStatsPanel>("CharacterStatsPanel");
+        panel?.InitInfo(this);
+    }
+    /// <summary>
+    /// <summary>å‡çº§æ—¶ç´¯åŠ åŸºç¡€å±æ€§ï¼Œå¹¶åº”ç”¨å½“å‰å…ƒç´ ç­‰çº§çš„é¢å¤–å±æ€§ã€‚</summary>
+    /// </summary>
     public virtual void InitInfo()
     {
-        CharacterName = lvInfo.lvShowObjResPath == null ? lvInfo.characterName : lvInfo.lvShowObjResPath;
-        MaxAtk = lvInfo.atk;
-        MaxAtkSpeed = lvInfo.maxAtkSpeed;
+        if (itemInfo == null || lvInfo == null)
+            return;
 
-        if (currentLv == 1)
+        CharacterName = lvInfo.lvShowObjResPath == null
+            ? lvInfo.characterName
+            : lvInfo.lvShowObjResPath;
+
+        float targetAtk = 0;
+        float targetAtkSpeed = 0;
+        float targetAtkRadius = 0;
+        E_AtkWallAttackType targetAtkType = 0;
+
+        for (int level = 1; level <= currentLv; level++)
         {
-            CurrentAtk = MaxAtk;
-            CurrentAtkSpeed = lvInfo.atkSpeed;
+            LvInfo baseLevelInfo = itemInfo.GetLvInfo(level);
+            AddProgressionStats(
+                baseLevelInfo,
+                ref targetAtk,
+                ref targetAtkSpeed,
+                ref targetAtkRadius,
+                ref targetAtkType
+            );
 
-            AtkRadius = lvInfo.atkDis;
-            AtkType = lvInfo.attackType;
+            LvInfo elementLevelInfo = GetElementProgressionLvInfo(level);
+            AddProgressionStats(
+                elementLevelInfo,
+                ref targetAtk,
+                ref targetAtkSpeed,
+                ref targetAtkRadius,
+                ref targetAtkType
+            );
+        }
+
+        if (appliedStatsLevel == 0)
+        {
+            CurrentAtk = targetAtk;
+            CurrentAtkSpeed = targetAtkSpeed;
+            AtkRadius = targetAtkRadius;
         }
         else
         {
-            ChangeAtk(lvInfo.atk,false,false);
-            ChangeAtkSpeed(lvInfo.atkSpeed,false,false);
-            ChangeAtkRadius(lvInfo.atkDis);
-            ChangeAtkType(lvInfo.attackType);
-            SkillMgr.Instance().RefreshSkill(this, currentLv);
+            ChangeAtk(targetAtk - appliedProgressionAtk, false, false);
+            ChangeAtkSpeed(targetAtkSpeed - appliedProgressionAtkSpeed, false, false);
+            ChangeAtkRadius(targetAtkRadius - appliedProgressionAtkRadius);
         }
+
+        appliedProgressionAtk = targetAtk;
+        appliedProgressionAtkSpeed = targetAtkSpeed;
+        appliedProgressionAtkRadius = targetAtkRadius;
+        appliedStatsLevel = currentLv;
+        MaxAtk = targetAtk;
+        MaxAtkSpeed = lvInfo.maxAtkSpeed;
+        AtkType = targetAtkType;
+
+        if (currentLv != 1)
+            SkillMgr.Instance().RefreshSkill(this, currentLv);
 
         RebuildSkillBaseList();
     }
 
-    /// <summary>
-    /// Éı¼¶
-    /// </summary>
+    private void AddProgressionStats(
+        LvInfo levelInfo,
+        ref float atk,
+        ref float atkSpeed,
+        ref float atkRadius,
+        ref E_AtkWallAttackType atkType)
+    {
+        if (levelInfo == null)
+            return;
+
+        atk += levelInfo.atk;
+        atkSpeed += levelInfo.atkSpeed;
+        atkRadius += levelInfo.atkDis;
+        atkType |= levelInfo.attackType;
+    }
+
+    private LvInfo GetElementProgressionLvInfo(int level)
+    {
+        if (element == null || element.elementStatsList == null ||
+            element.elementStatsList.Count == 0)
+            return null;
+
+        return itemInfo.GetElementLvInfo(element.elementStatsList[0], level);
+    }
     public virtual void UpgradeLv(bool isOn)
     {
+        // å‡çº§å‰ä¿å­˜å½“å‰æŠ€èƒ½å·²ç»ç”Ÿæ•ˆçš„å±‚æ•°ã€‚
+        CaptureSkillRuntimeState();
         currentLv++;
 
-        if(element != null)
+        lvInfo = itemInfo.GetLvInfo(currentLv);
+
+        if (currentLv != 1)
         {
-            lvInfo = itemInfo.GetElementLvInfo(element.elementStatsList[0], currentLv);
+            LvInfo baseLevelInfo = itemInfo.GetLvInfo(currentLv);
+            if (baseLevelInfo != null)
+                LevelMgr.Instance().ChangeMoney(-baseLevelInfo.buyMoney);
         }
-        else
-        {
-            lvInfo = itemInfo.GetLvInfo(currentLv);
-
-            if (currentLv != 1)
-            {
-                LevelMgr.Instance().ChangeMoney(-itemInfo.GetLvInfo(currentLv).buyMoney);
-            }
-        }
-
-
         InitInfo();
+        // åˆå§‹åŒ–æ–°ç­‰çº§æŠ€èƒ½åï¼Œæ¢å¤å¯¹åº”æŠ€èƒ½çš„å±‚æ•°ã€‚
+        RestoreSkillRuntimeState();
         CharacterStatsPanel panel = UIMgr.Instance().GetPanel<CharacterStatsPanel>("CharacterStatsPanel");
         panel?.SetNameText();
 
@@ -310,21 +443,73 @@ public class Character : MonoBehaviour
 
 
 
-    Outline outline;
-    public void SetOutline(bool isOn,bool isHasItemInfo = true)
+    /// <summary>
+    /// <summary>è®°å½•å½“å‰ç­‰çº§æŠ€èƒ½çš„è¿è¡Œå±‚æ•°ã€‚</summary>
+    /// </summary>
+    private void CaptureSkillRuntimeState()
     {
-        if(outline == null)
-            outline = new Outline();
-        if(isHasItemInfo)
-            outline.SetOutline(this.gameObject, isOn, itemInfo.tab);
-        else
-            outline.SetOutline(this.gameObject, isOn);
+        skillRuntimeStateDic.Clear();
+
+        foreach (SkillBase skill in GetSkill(currentLv))
+        {
+            if (skill == null || skill.skillInfo == null ||
+                !skill.TryCaptureRuntimeState(out int currentTier, out _) ||
+                currentTier <= 0)
+                continue;
+
+            skillRuntimeStateDic[GetSkillRuntimeStateKey(skill)] = currentTier;
+        }
     }
 
+    /// <summary>
+    /// <summary>å°†å·²è®°å½•çš„å±‚æ•°æ¢å¤åˆ°å½“å‰ç­‰çº§å¯¹åº”æŠ€èƒ½ã€‚</summary>
+    /// </summary>
+    private void RestoreSkillRuntimeState()
+    {
+        if (skillRuntimeStateDic.Count == 0)
+            return;
 
+        foreach (SkillBase skill in GetSkill(currentLv))
+        {
+            if (skill == null || skill.skillInfo == null)
+                continue;
 
+            int buffId = skill.GetRuntimeStateBuffId();
+            if (buffId == 0)
+                continue;
 
+            if (skillRuntimeStateDic.TryGetValue(
+                GetSkillRuntimeStateKey(skill), out int currentTier))
+            {
+                skill.RestoreRuntimeState(this, currentTier, buffId);
+            }
+        }
 
+        skillRuntimeStateDic.Clear();
+    }
+
+    /// <summary>
+    /// <summary>æ ¹æ®æŠ€èƒ½ IDã€å…ƒç´ å’ŒæŠ€èƒ½ç±»å‹ç”ŸæˆçŠ¶æ€é”®ã€‚</summary>
+    /// </summary>
+    private string GetSkillRuntimeStateKey(SkillBase skill)
+    {
+        return string.Concat(skill.skillInfo.id, "_", skill.skillInfo.needElement, "_", skill.GetType().FullName);
+    }
+    private Outline outline;
+
+    /// <summary>
+    /// æ˜¾ç¤ºæˆ–éšè—é¼ æ ‡æ‚¬åœæè¾¹ã€‚
+    /// </summary>
+    public void SetOutline(bool isOn, bool isHasItemInfo = true)
+    {
+        if (outline == null)
+            outline = new Outline();
+
+        if (isHasItemInfo && itemInfo != null)
+            outline.SetOutline(gameObject, isOn, itemInfo.tab);
+        else
+            outline.SetOutline(gameObject, isOn);
+    }
 
     public void AtkRadiusShow( UnityAction<GameObject> callBack = null)
     {
@@ -333,9 +518,9 @@ public class Character : MonoBehaviour
 
         Vector3 pos = this.transform.position;
 
-        PoolMgr.Instance().OnEnter(Consts.Res_Tip + "¹¥»÷·¶Î§", (obj) =>
+        PoolMgr.Instance().OnEnter(Consts.Res_Tip + "\u653B\u51FB\u8303\u56F4", (obj) =>
         {
-            obj.name = "¹¥»÷·¶Î§";
+            obj.name = "\u653B\u51FB\u8303\u56F4";
 
             obj.transform.position = pos + new Vector3(0, 0.1f, 0);
 
@@ -349,7 +534,7 @@ public class Character : MonoBehaviour
     }
 
 
-    #region ÔªËØ
+    #region å…ƒç´ 
     public bool IsHasElement()
     {
         if(element == null)
@@ -366,6 +551,11 @@ public class Character : MonoBehaviour
 
     public virtual void AddElement(E_ElementStats elementStats,bool isChangeModel = true)
     {
+        if (IsHasElement(elementStats))
+            return;
+
+        CaptureSkillRuntimeState();
+
         this.element = this.transform.GetComponent<Element>();
         if(element == null)
             element = this.transform.AddComponent<Element>();
@@ -380,8 +570,13 @@ public class Character : MonoBehaviour
 
         if (itemInfo != null)
         {
-            lvInfo = itemInfo.GetElementLvInfo(elementStats, currentLv);
+            lvInfo = itemInfo.GetLvInfo(currentLv);
             InitInfo();
+            RestoreSkillRuntimeState();
+            OnlyPassivityRelease();
+
+            CharacterStatsPanel panel = UIMgr.Instance().GetPanel<CharacterStatsPanel>("CharacterStatsPanel");
+            panel?.RefreshCharacterInfo(this);
         }
 
     }
@@ -421,7 +616,10 @@ public class Character : MonoBehaviour
     #endregion
 
 
-    #region ¼¼ÄÜ²¿·Ö
+    #region æŠ€èƒ½éƒ¨åˆ†
+
+    // ä¿å­˜å½“å‰æŠ€èƒ½çš„è¿è¡Œå±‚æ•°ï¼Œä¾›å‡çº§æ—¶æ¢å¤ã€‚
+    private Dictionary<string, int> skillRuntimeStateDic = new Dictionary<string, int>();
 
     Dictionary<int, List<LvSkillInfo>> initiactiveSkillDic = new Dictionary<int, List<LvSkillInfo>> ();
     Dictionary<int, List<LvSkillInfo>> passivitySkillDic = new Dictionary<int, List<LvSkillInfo>>();
@@ -478,7 +676,7 @@ public class Character : MonoBehaviour
     }
 
     /// <summary>
-    /// ½öÒ»´Î±»¶¯ÊÍ·Å
+    /// ä»…ä¸€æ¬¡è¢«åŠ¨é‡Šæ”¾
     /// </summary>
     public void OnlyPassivityRelease()
     {
@@ -488,7 +686,7 @@ public class Character : MonoBehaviour
 
     public bool UseInitiactiveSkill(int lv)
     {
-#warning ÕâÀïÊÇÓĞÎÊÌâ´æÔÚ¡£ÒòÎª²»ÄÜ¶¼±éÀú£¬¶øÊÇÑ¡ÖĞÄÄ¸ö¼¼ÄÜ²ÅÈ¥ÅĞ¶ÏÊÇ²»ÊÇÕâ¸ö°´Å¥µÄ
+#warning è¿™é‡Œæ˜¯æœ‰é—®é¢˜å­˜åœ¨ã€‚å› ä¸ºä¸èƒ½éƒ½éå†ï¼Œè€Œæ˜¯é€‰ä¸­å“ªä¸ªæŠ€èƒ½æ‰å»åˆ¤æ–­æ˜¯ä¸æ˜¯è¿™ä¸ªæŒ‰é’®çš„
         foreach (var initiactiveSkillBase in initiactiveSkillBaseDic[lv])
         {
             return initiactiveSkillBase.UseSkill(this);
@@ -497,7 +695,7 @@ public class Character : MonoBehaviour
     }
     public bool UseInitiactiveSkill(int lv,E_ElementStats element)
     {
-#warning ÕâÀïÊÇÓĞÎÊÌâ´æÔÚ¡£ÒòÎª²»ÄÜ¶¼±éÀú£¬¶øÊÇÑ¡ÖĞÄÄ¸ö¼¼ÄÜ²ÅÈ¥ÅĞ¶ÏÊÇ²»ÊÇÕâ¸ö°´Å¥µÄ
+#warning è¿™é‡Œæ˜¯æœ‰é—®é¢˜å­˜åœ¨ã€‚å› ä¸ºä¸èƒ½éƒ½éå†ï¼Œè€Œæ˜¯é€‰ä¸­å“ªä¸ªæŠ€èƒ½æ‰å»åˆ¤æ–­æ˜¯ä¸æ˜¯è¿™ä¸ªæŒ‰é’®çš„
         if (!initiactiveSkillBaseElementDic.ContainsKey((lv, element)))
         {
             return UseInitiactiveSkill(lv);
@@ -509,109 +707,81 @@ public class Character : MonoBehaviour
         return false;
     }
 
-    public void UsePassivitySkill( E_SkillTriggerType skillTriggerType = E_SkillTriggerType.Normal,List<Monster> targetList = null)
+    public void UsePassivitySkill(
+        E_SkillTriggerType skillTriggerType = E_SkillTriggerType.Normal,
+        List<Monster> targetList = null)
     {
-        int j = 0;
-        for (int i = 0; i < passivitySkillBaseDic.Count; i++)
+        foreach (var skillGroup in passivitySkillBaseDic)
         {
-            
-            if (passivitySkillBaseDic.ContainsKey(j))
-            {
-                foreach (SkillBase passivitySkillBase in passivitySkillBaseDic[j])
-                {
-                    if (currentLv == passivitySkillBase.skillInfo.needLv)
-                    {
-                        skillTriggerType = passivitySkillBase.skillInfo.skillTriggerType;
-                        switch (skillTriggerType)
-                        {
-                            case E_SkillTriggerType.OnAtk:
-                            case E_SkillTriggerType.OnAfterHit:
-                            case E_SkillTriggerType.OnBeforeHit:
-                            case E_SkillTriggerType.Normal:
-                            case E_SkillTriggerType.OnEnterAtkRange:
-                                if (passivitySkillBase.skillInfo.skillTriggerType == skillTriggerType)
-                                {
-                                    passivitySkillBase.UseSkill(this, targetList);
-                                }
+            if (skillGroup.Value == null)
+                continue;
 
-                                break;
-                            case E_SkillTriggerType.Only:
-                                if (passivitySkillBase.skillInfo.isOnlyRelease)
-                                    continue;
-                                if (passivitySkillBase.skillInfo.skillTriggerType == skillTriggerType)
-                                {
-                                    passivitySkillBase.UseSkill(this, targetList);
-                                    passivitySkillBase.skillInfo.isOnlyRelease = true;
-                                }
-                                break;
-                            case E_SkillTriggerType.Conditions:
-                                if (passivitySkillBase.skillInfo.skillTriggerType == skillTriggerType)
-                                    passivitySkillBase.UseSkill(this);
-                                break;
-                        }
-                    }
+            foreach (SkillBase skill in skillGroup.Value)
+            {
+                if (skill != null && skill.skillInfo != null &&
+                    currentLv == skill.skillInfo.needLv)
+                {
+                    TryUsePassivitySkill(skill, skillTriggerType, targetList);
                 }
             }
-            else
-                i--;
-
-            j++;
         }
 
-        if (Element == null)
-            return;
-        E_ElementStats element = Element.elementStatsList[0];
-        if (element == E_ElementStats.None)
+        if (Element == null || Element.elementStatsList == null ||
+            Element.elementStatsList.Count == 0)
             return;
 
-        int k = 0;
-        for (int i = 0; i < passivitySkillBaseElementDic.Count; i++)
+        E_ElementStats currentElement = Element.elementStatsList[0];
+        if (currentElement == E_ElementStats.None)
+            return;
+
+        foreach (var skillGroup in passivitySkillBaseElementDic)
         {
-            
-            if (passivitySkillBaseElementDic.ContainsKey((k, element)))
+            if (skillGroup.Key.Item2 != currentElement || skillGroup.Value == null)
+                continue;
+
+            foreach (SkillBase skill in skillGroup.Value)
             {
-                foreach (SkillBase item in passivitySkillBaseElementDic[(k, element)])
+                if (skill != null && skill.skillInfo != null &&
+                    currentLv >= skill.skillInfo.needLv)
                 {
-                    if (currentLv >= item.skillInfo.needLv)
-                    {
-                        skillTriggerType = item.skillInfo.skillTriggerType;
-                        switch (skillTriggerType)
-                        {
-                            case E_SkillTriggerType.OnAtk:
-                            case E_SkillTriggerType.OnAfterHit:
-                            case E_SkillTriggerType.OnBeforeHit:
-                            case E_SkillTriggerType.Normal:
-                            case E_SkillTriggerType.OnEnterAtkRange:
-                                if (item.skillInfo.skillTriggerType == skillTriggerType)
-                                    item.UseSkill(this, targetList);
-                                break;
-                            case E_SkillTriggerType.Only:
-                                if (item.skillInfo.isOnlyRelease)
-                                    continue;
-                                if (item.skillInfo.skillTriggerType == skillTriggerType)
-                                {
-                                    item.UseSkill(this, targetList);
-                                    item.skillInfo.isOnlyRelease = true;
-                                }
-                                break;
-                            case E_SkillTriggerType.Conditions:
-                                if (item.skillInfo.skillTriggerType == skillTriggerType)
-                                    item.UseSkill(this);
-                                break;
-                        }
-                    }
+                    TryUsePassivitySkill(skill, skillTriggerType, targetList);
                 }
             }
-            else
-                i--;
-
-            k++;
         }
+    }
+
+    // ä»…å½“æŠ€èƒ½è§¦å‘ç±»å‹ä¸å½“å‰äº‹ä»¶ä¸€è‡´æ—¶æ‰§è¡Œï¼Œé¿å…ä¸€æ¬¡æ”»å‡»é‡å¤è§¦å‘ã€‚
+    private void TryUsePassivitySkill(
+        SkillBase skill,
+        E_SkillTriggerType requestedTrigger,
+        List<Monster> targetList)
+    {
+        if (skill.skillInfo.skillTriggerType != requestedTrigger)
+            return;
+
+        if (requestedTrigger == E_SkillTriggerType.Conditions)
+        {
+            skill.UseSkill(this);
+            return;
+        }
+
+        if (requestedTrigger == E_SkillTriggerType.Only)
+        {
+            if (skill.skillInfo.isOnlyRelease)
+                return;
+
+            if (skill.UseSkill(this, targetList))
+                skill.skillInfo.isOnlyRelease = true;
+
+            return;
+        }
+
+        skill.UseSkill(this, targetList);
     }
     #endregion
 
     /// <summary>
-    /// µÃµ½µ±Ç°µÈ¼¶µÄ¼¼ÄÜÁĞ±í
+    /// å¾—åˆ°å½“å‰ç­‰çº§çš„æŠ€èƒ½åˆ—è¡¨
     /// </summary>
     /// <param name="level"></param>
     /// <returns></returns>
@@ -619,23 +789,33 @@ public class Character : MonoBehaviour
     {
         List<SkillBase> result = new List<SkillBase>();
 
-        foreach (var skill in skillBaseList)
+        foreach (List<SkillBase> skillList in skillBaseList)
         {
-            foreach (var item in skill)
-            {
-                if (item.skillInfo.needLv == level)
-                {
-                    result.Add(item);
-                }
-            }
+            if (skillList == null)
+                continue;
+
+            result.AddRange(skillList.Where(skill =>
+                skill != null && skill.skillInfo != null &&
+                skill.skillInfo.needLv == level));
         }
+
+        if (element == null || element.elementStatsList == null ||
+            element.elementStatsList.Count == 0)
+            return result;
+
+        E_ElementStats elementStats = element.elementStatsList[0];
+        if (initiactiveSkillBaseElementDic.TryGetValue(
+            (level, elementStats), out List<SkillBase> activeSkills))
+            result.AddRange(activeSkills);
+
+        if (passivitySkillBaseElementDic.TryGetValue(
+            (level, elementStats), out List<SkillBase> passiveSkills))
+            result.AddRange(passiveSkills);
 
         return result;
     }
 
-
-
-    //¸ù¾İÆÕÍ¨µÈ¼¶ºÍµ±Ç°ÔªËØµÈ¼¶µÄ LvSkillInfo ×Ô¶¯´´½¨¾ßÌå SkillBase¡£
+    //æ ¹æ®æ™®é€šç­‰çº§å’Œå½“å‰å…ƒç´ ç­‰çº§çš„ LvSkillInfo è‡ªåŠ¨åˆ›å»ºå…·ä½“ SkillBaseã€‚
     private void RebuildSkillBaseList()
     {
         if (itemInfo == null)
@@ -719,7 +899,7 @@ public class Character : MonoBehaviour
         }
     }
 
-    // [v3ĞŞ¸Ä] ½«±à¼­Æ÷ÅäÖÃµÄ LvSkillInfo ×ª³ÉÕæÕıÔËĞĞÊ±µÄ SkillBase¡£
+    // [v3ä¿®æ”¹] å°†ç¼–è¾‘å™¨é…ç½®çš„ LvSkillInfo è½¬æˆçœŸæ­£è¿è¡Œæ—¶çš„ SkillBaseã€‚
     private List<SkillBase> CreateSkillList(
         List<LvSkillInfo> lvSkillInfoList,
         List<SkillBase> createdSkills)
@@ -746,32 +926,32 @@ public class Character : MonoBehaviour
     }
 
 
-    #region î¿°í²¿·Ö
+    #region ç¾ç»Šéƒ¨åˆ†
 
 
     /// <summary>
-    /// Ìí¼Óî¿°íÊÂ¼ş
+    /// æ·»åŠ ç¾ç»Šäº‹ä»¶
     /// </summary>
     public void AddFetterListener()
     {
-        EventEnterMgr.Instance().AddListener("»ğî¿°í", Fire);
-        EventEnterMgr.Instance().AddListener("Ë®î¿°í", Water);
-        EventEnterMgr.Instance().AddListener("Ä¾î¿°í", Wood);
-        EventEnterMgr.Instance().AddListener("ÍÁî¿°í", Soil);
-        EventEnterMgr.Instance().AddListener("¶¾î¿°í", Poison);
-        EventEnterMgr.Instance().AddListener("¹âî¿°í", Light);
-        EventEnterMgr.Instance().AddListener("°µî¿°í", Dark);
-        EventEnterMgr.Instance().AddListener("µçî¿°í", Electricity);
+        EventEnterMgr.Instance().AddListener("ç«ç¾ç»Š", Fire);
+        EventEnterMgr.Instance().AddListener("æ°´ç¾ç»Š", Water);
+        EventEnterMgr.Instance().AddListener("æœ¨ç¾ç»Š", Wood);
+        EventEnterMgr.Instance().AddListener("åœŸç¾ç»Š", Soil);
+        EventEnterMgr.Instance().AddListener("æ¯’ç¾ç»Š", Poison);
+        EventEnterMgr.Instance().AddListener("å…‰ç¾ç»Š", Light);
+        EventEnterMgr.Instance().AddListener("æš—ç¾ç»Š", Dark);
+        EventEnterMgr.Instance().AddListener("ç”µç¾ç»Š", Electricity);
     }
 
 
 
     /// <summary>
-    /// »ğ
+    /// ç«
     /// </summary>
     public virtual void Fire()
     {
-        Debug.Log("»ğ");
+        Debug.Log("ç«");
     }
     /// <summary>
     /// Ë®
@@ -788,35 +968,35 @@ public class Character : MonoBehaviour
 
     }
     /// <summary>
-    /// ÍÁ
+    /// åœŸ
     /// </summary>
     public virtual void Soil()
     {
 
     }
     /// <summary>
-    /// ¶¾
+    /// æ¯’
     /// </summary>
     public virtual void Poison()
     {
 
     }
     /// <summary>
-    /// ¹â
+    /// å…‰
     /// </summary>
     public virtual void Light()
     {
 
     }
     /// <summary>
-    /// °µ
+    /// æš—
     /// </summary>
     public virtual void Dark()
     {
 
     }
     /// <summary>
-    /// µç
+    /// ç”µ
     /// </summary>
     public virtual void Electricity()
     {
@@ -830,16 +1010,17 @@ public class Character : MonoBehaviour
 
     public virtual void OnDisable()
     {
-        if (EventEnterMgr.Instance().IsHasNameEvent("»ğî¿°í", Fire))
+        if (EventEnterMgr.Instance().IsHasNameEvent("ç«ç¾ç»Š", Fire))
         {
-            EventEnterMgr.Instance().RemoveListener("»ğî¿°í", Fire);
-            EventEnterMgr.Instance().RemoveListener("Ë®î¿°í", Water);
-            EventEnterMgr.Instance().RemoveListener("Ä¾î¿°í", Wood);
-            EventEnterMgr.Instance().RemoveListener("ÍÁî¿°í", Soil);
-            EventEnterMgr.Instance().RemoveListener("¶¾î¿°í", Poison);
-            EventEnterMgr.Instance().RemoveListener("¹âî¿°í", Light);
-            EventEnterMgr.Instance().RemoveListener("°µî¿°í", Dark);
-            EventEnterMgr.Instance().RemoveListener("µçî¿°í", Electricity);
+            EventEnterMgr.Instance().RemoveListener("ç«ç¾ç»Š", Fire);
+            EventEnterMgr.Instance().RemoveListener("æ°´ç¾ç»Š", Water);
+            EventEnterMgr.Instance().RemoveListener("æœ¨ç¾ç»Š", Wood);
+            EventEnterMgr.Instance().RemoveListener("åœŸç¾ç»Š", Soil);
+            EventEnterMgr.Instance().RemoveListener("æ¯’ç¾ç»Š", Poison);
+            EventEnterMgr.Instance().RemoveListener("å…‰ç¾ç»Š", Light);
+            EventEnterMgr.Instance().RemoveListener("æš—ç¾ç»Š", Dark);
+            EventEnterMgr.Instance().RemoveListener("ç”µç¾ç»Š", Electricity);
         }
     }
 }
+

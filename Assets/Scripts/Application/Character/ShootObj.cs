@@ -60,7 +60,10 @@ public class ShootObj : MonoBehaviour
 
     List<Monster> radiusMonsterList = new List<Monster>();//范围的怪物列表获取
 
-    List<Monster> allHitMonsterList = new List<Monster>();//所有受伤怪物
+    List<Monster> allHitMonsterList = new List<Monster>();
+
+    // 记录已处理的命中数量，避免穿透子弹重复触发旧目标。
+    int processedAfterHitCount;//所有受伤怪物
 
     public UnityAction hitAction;//攻击到目标之后执行的方法
 
@@ -82,6 +85,9 @@ public class ShootObj : MonoBehaviour
     public void InitInfo(AtkWall atkWall,Vector3 spawnPos,E_AtkWallAttackMode atkWallAttackMode, ShootObjInfo shootObjInfo, E_AtkWallAttackType attackType, Monster target = null)
     {
         this.atkWall = atkWall;
+        allHitMonsterList.Clear();
+        singleMonsterList.Clear();
+        processedAfterHitCount = 0;
         this.spawnPos = spawnPos;
         this.transform.position = spawnPos;
         this.atkWallAttackMode = atkWallAttackMode;
@@ -90,7 +96,7 @@ public class ShootObj : MonoBehaviour
         this.target = target;
 
         SetAtkType();
-        atk = atkWall.CurrentAtk;
+        atk = atkWall.CurrentAtk * atkWall.GetAttackDamageMultiplier();
         radiusAtkRadius = atkWall.lvInfo.radiusAtkRadius;
         radiusAtkDamageCutDown = atkWall.lvInfo.radiusAtkDamageCutDown;
         radiusAtkDamageUp = atkWall.lvInfo.radiusAtkDamageUp;
@@ -465,7 +471,20 @@ public class ShootObj : MonoBehaviour
     /// </summary>
     void SkillDamage(E_SkillTriggerType skillTriggerType)
     {
-        atkWall.UsePassivitySkill(skillTriggerType, allHitMonsterList) ;
+        if (skillTriggerType != E_SkillTriggerType.OnAfterHit)
+        {
+            atkWall.UsePassivitySkill(skillTriggerType, allHitMonsterList);
+            return;
+        }
+
+        // 每次命中只把本轮新增目标交给技能，防止穿透时重复追加伤害。
+        int startIndex = Mathf.Clamp(processedAfterHitCount, 0, allHitMonsterList.Count);
+        List<Monster> newlyHitMonsters = allHitMonsterList.GetRange(
+            startIndex,
+            allHitMonsterList.Count - startIndex
+        );
+        processedAfterHitCount = allHitMonsterList.Count;
+        atkWall.UsePassivitySkill(skillTriggerType, newlyHitMonsters);
     }
 
 

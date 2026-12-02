@@ -9,17 +9,20 @@ public class Illumination : MonoBehaviour
     Transform sun;
     Transform moon;
 
-    float morningLight = 0.4f;//ÈÕ³ö³õÊ¼ÁÁ¶È
+    float morningLight = 0.4f;//æ—¥å‡ºåˆå§‹äº®åº¦
 
     int maxIntensity = 2;
+    readonly List<LocalEmissiveLight> localLights = new List<LocalEmissiveLight>();
 
-    public bool isStartScene;//ÊÇ·ñÊÇ¿ªÊ¼³¡¾°
+    public bool isStartScene;//æ˜¯å¦æ˜¯å¼€å§‹åœºæ™¯
 
     int nowHour;
 
     void Start()
     {
         sceneLight = GetComponentInChildren<Light>();
+        localLights.Clear();
+        localLights.AddRange(FindObjectsOfType<LocalEmissiveLight>(true));
 
         sun = this.transform.Find("Sun");
         moon = this.transform.Find("Moon");
@@ -31,16 +34,20 @@ public class Illumination : MonoBehaviour
                 SetSunMoonShowHide(true, false);
                 this.transform.rotation = Quaternion.AngleAxis(90, Vector3.forward);
                 sceneLight.intensity = maxIntensity;
+                UpdateLocalLights(maxIntensity);
 
                 break;
             case E_GameDayAndNight.DayAndNightCycle:
                 sceneLight.intensity = morningLight;
+                UpdateLocalLights(morningLight);
                 break;
             case E_GameDayAndNight.Night:
 
+                UpdateLocalLights(sceneLight.intensity);
                 SetSunMoonShowHide(false, true);
                 this.transform.rotation = Quaternion.AngleAxis(-90, Vector3.forward);
                 sceneLight.intensity = 0f;
+                UpdateLocalLights(0f);
 
                 break;
         }
@@ -62,30 +69,32 @@ public class Illumination : MonoBehaviour
     {
         nowHour = 0;
         sceneLight.intensity = 1;
+        UpdateLocalLights(1f);
         this.transform.rotation = Quaternion.AngleAxis(130, Vector3.forward);
     }
     public void SetRotationByNowHour()
     {
-        if (nowHour != DateTime.Now.Hour)
-        {
-            nowHour = DateTime.Now.Hour;
-            float angle = nowHour * 15 - 105;
+        if (nowHour == DateTime.Now.Hour)
+            return;
 
-            //Ò»Ğ¡Ê±ÊÇ15¶È
-            this.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-            if (nowHour > 18 || nowHour <= 6)
-                sceneLight.intensity = 0;
-            else if (nowHour >= 15 && nowHour <= 18)
-                sceneLight.intensity = 0.4f;
-            else
-                sceneLight.intensity = 1;
-        }
+        nowHour = DateTime.Now.Hour;
+        float angle = nowHour * 15 - 105;
+        this.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+
+        if (nowHour > 18 || nowHour <= 6)
+            sceneLight.intensity = 0;
+        else if (nowHour >= 15 && nowHour <= 18)
+            sceneLight.intensity = 0.4f;
+        else
+            sceneLight.intensity = 1;
+
+        UpdateLocalLights(sceneLight.intensity);
     }
-
     public void SetNight()
     {
         nowHour = 24;
         sceneLight.intensity = 0;
+        UpdateLocalLights(0f);
         this.transform.rotation = Quaternion.AngleAxis(255, Vector3.forward);
     }
 
@@ -108,13 +117,14 @@ public class Illumination : MonoBehaviour
             float targetAngle =0;
             if(panel == null)
                 panel = UIMgr.Instance().GetPanel<GamePanel>("GamePanel");
-            //Èç¹ûÊÇÔÚÈÕ³ö£¬ÔçÉÏ½×¶Î
+            //å¦‚æœæ˜¯åœ¨æ—¥å‡ºï¼Œæ—©ä¸Šé˜¶æ®µ
             if (nowGameTime >= 22200 || nowGameTime < 6000)
             {
                 dayProgress = (nowGameTime >= 22200 ? nowGameTime - 22200 : nowGameTime + 24000 - 22200) / (6000 + 24000 - 22200);
                 targetAngle = Mathf.Lerp(0, 90, dayProgress);
                 
                 sceneLight.intensity = Mathf.Lerp(morningLight, maxIntensity, dayProgress);
+                UpdateLocalLights(sceneLight.intensity);
 
                 SetSunMoonShowHide(true, false);
                 
@@ -129,13 +139,14 @@ public class Illumination : MonoBehaviour
                 }
 
             }
-            //ÏÂÎç£¬ÈÕÂä½×¶Î
+            //ä¸‹åˆï¼Œæ—¥è½é˜¶æ®µ
             else if (nowGameTime >= 6000 && nowGameTime < 13800)
             {
                 dayProgress = (nowGameTime - 6000) / (13800 - 6000);
                 targetAngle = Mathf.Lerp(90, 180, dayProgress);
 
                 sceneLight.intensity = Mathf.Lerp(maxIntensity, morningLight, dayProgress);
+                UpdateLocalLights(sceneLight.intensity);
                 SetSunMoonShowHide(true, true);
 
 
@@ -144,7 +155,7 @@ public class Illumination : MonoBehaviour
                 else if (nowGameTime >= 12000 && nowGameTime % 225 == 0)
                     panel.SetClockSprite();
             }
-            //Ò¹Íí½×¶Î
+            //å¤œæ™šé˜¶æ®µ
             else if (nowGameTime >= 13800 && nowGameTime < 22200)
             {
                 dayProgress = (nowGameTime - 13800) / (22200 - 13800);
@@ -159,6 +170,7 @@ public class Illumination : MonoBehaviour
                     sceneLight.intensity = Mathf.Lerp(0, 0.4f, ((nowGameTime - 18000) / (22200 - 18000)) /2);
                 }
 
+                UpdateLocalLights(sceneLight.intensity);
                 SetSunMoonShowHide(false, true);
 
 
@@ -170,6 +182,19 @@ public class Illumination : MonoBehaviour
         }
     }
 
+    void UpdateLocalLights(float ambientIntensity)
+    {
+        for (int i = localLights.Count - 1; i >= 0; i--)
+        {
+            if (localLights[i] == null)
+            {
+                localLights.RemoveAt(i);
+                continue;
+            }
+
+            localLights[i].SetAmbientIntensity(ambientIntensity);
+        }
+    }
     void SetSunMoonShowHide(bool sunIsActive,bool moonIsActive)
     {
         if(sunIsActive != sun.gameObject.activeSelf)
@@ -179,3 +204,5 @@ public class Illumination : MonoBehaviour
     }
 
 }
+
+

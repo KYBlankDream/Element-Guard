@@ -50,6 +50,7 @@ public class SpawnMgr : Single<SpawnMgr>
         UIMgr.Instance().GetPanel<GamePanel>("GamePanel").selectCharactComp = a;
         if (atkWall.IsHasElement())
             a.AddElement(atkWall.GetElementStats()[0],false);
+        a.PrepareRuntimeStateTransfer(atkWall);
         return wallObj;
     }
     /// <summary>

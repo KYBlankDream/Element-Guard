@@ -76,6 +76,8 @@ public class SkillConfigEditor : EditorWindow
                 scrollPosition
             );
 
+        DrawSkillValues();
+
         DrawBuffConfigs();
 
         EditorGUILayout.EndScrollView();
@@ -123,6 +125,79 @@ public class SkillConfigEditor : EditorWindow
         );
     }
 
+    private void DrawSkillValues()
+    {
+        SkillInfo skillInfo = lvSkillInfo.skillInfo;
+        if (skillInfo == null)
+            return;
+
+        EditorGUILayout.LabelField("技能参数", EditorStyles.boldLabel);
+        EditorGUILayout.BeginVertical("box");
+
+        bool usesBuffValue =
+            skillInfo.runtimeSkillClassNameList != null &&
+            (skillInfo.runtimeSkillClassNameList.Contains("MoveSpeedDownSkill") ||
+             skillInfo.runtimeSkillClassNameList.Contains("BreakDefSkill"));
+
+        if (usesBuffValue)
+        {
+            EditorGUILayout.HelpBox(
+                "减速或破甲比例在下方对应 Buff 属性中按等级配置。",
+                MessageType.Info
+            );
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.Space(8);
+            return;
+        }
+
+        bool isFlameCritical =
+            skillInfo.runtimeSkillClassNameList != null &&
+            skillInfo.runtimeSkillClassNameList.Contains("FlameCriticalSkill");
+
+        if (skillInfo.valueList == null || skillInfo.valueList.Length == 0)
+            skillInfo.valueList = new float[1];
+
+        if (isFlameCritical)
+        {
+            float oldMultiplier = skillInfo.valueList[0];
+            float defaultMultiplier = oldMultiplier > 0 ? oldMultiplier : 3f;
+            float newMultiplier = EditorGUILayout.FloatField(
+                "攻击伤害倍率",
+                defaultMultiplier
+            );
+
+            if (!Mathf.Approximately(oldMultiplier, newMultiplier))
+            {
+                skillInfo.valueList[0] = newMultiplier;
+                isDirty = true;
+            }
+
+            EditorGUILayout.HelpBox(
+                "填写总伤害倍率。3表示本次攻击总伤害为攻击力的3倍。",
+                MessageType.Info
+            );
+        }
+        else
+        {
+            for (int i = 0; i < skillInfo.valueList.Length; i++)
+            {
+                float oldValue = skillInfo.valueList[i];
+                float newValue = EditorGUILayout.FloatField(
+                    "技能参数 " + (i + 1),
+                    oldValue
+                );
+
+                if (!Mathf.Approximately(oldValue, newValue))
+                {
+                    skillInfo.valueList[i] = newValue;
+                    isDirty = true;
+                }
+            }
+        }
+
+        EditorGUILayout.EndVertical();
+        EditorGUILayout.Space(8);
+    }
     private void DrawBuffConfigs()
     {
         if (lvSkillInfo.buffConfigList == null ||

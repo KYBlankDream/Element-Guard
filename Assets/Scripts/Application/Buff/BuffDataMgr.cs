@@ -9,11 +9,36 @@ public class BuffDataMgr : Single<BuffDataMgr>
     {
         buffData = JsonMgr.Instance.LoadJson<BuffData>("BuffData");
 
-        if(buffData == null)
+        if (buffData == null)
             buffData = new BuffData();
+
+        if (buffData.buffInfoList == null)
+            buffData.buffInfoList = new List<BuffInfo>();
+
+        EnsureRuntimeBuff(5, "减速", "CurrentMoveSpeed", 0.2f, false);
+        EnsureRuntimeBuff(20002, "护甲降低", "CurrentDef", 0.2f, true);
     }
 
 
+    // 确保减速和破甲技能的运行时 Buff 存在；已存在的数据不会被覆盖。
+    private void EnsureRuntimeBuff(int id, string name, string statKey, float defaultValue, bool isMaxOrCurrent)
+    {
+        BuffInfo info = GetBuffInfo(id);
+        if (info == null)
+        {
+            info = new BuffInfo(
+                id, name, (E_BuffType)0, "", "", 1, 0, 0,
+                false, 3, 0, (E_BuffAddUpdate)1, (E_BuffRemoveUpdate)0
+            );
+            buffData.buffInfoList.Add(info);
+        }
+
+        if (info.buffChangeDic == null)
+            info.buffChangeDic = new Dictionary<string, PercentAndValue>();
+
+        if (!info.buffChangeDic.ContainsKey(statKey))
+            info.buffChangeDic[statKey] = new PercentAndValue(defaultValue, true, isMaxOrCurrent);
+    }
     public string AddBuffInfo(int buffId, string buffName, E_BuffType type, string effect, string iconResPath, int maxTier, int priority, int tagList, bool isPermanent, float duration, float intervalTime, E_BuffAddUpdate buffAddUpdate, E_BuffRemoveUpdate buffRemoveUpdate)
     {
         if (IsHasThisId(buffId))

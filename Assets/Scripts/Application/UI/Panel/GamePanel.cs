@@ -10,71 +10,71 @@ using UnityEngine.UI;
 
 public class GamePanel : UIBasePanel
 {
-    Transform bookMenuTran;//Êé²Ëµ¥
+    Transform bookMenuTran;//ä¹¦èœå•
 
-    Image paperImageComp;//Ö½Í¼Æ¬½Å±¾
+    Image paperImageComp;//çº¸å›¾ç‰‡è„šæœ¬
 
-    List<Button> nineButtonList = new List<Button>();//9¸ö¸ñ×ÓÎïÆ·À¸
+    List<Button> nineButtonList = new List<Button>();//9ä¸ªæ ¼å­ç‰©å“æ 
 
-    //¹ÖÎïÊıÁ¿²¿·Ö
+    //æ€ªç‰©æ•°é‡éƒ¨åˆ†
     TextMeshProUGUI monsterNumText;
 
-    //ÓÎÏ·±¶ËÙ
+    //æ¸¸æˆå€é€Ÿ
     public Sprite playIcon;
     public Sprite pauseIcon;
     TextMeshProUGUI oneTwoThreeSpeedText;
 
-    //ÉèÖÃ°´Å¥
+    //è®¾ç½®æŒ‰é’®
     public Button settingButton;
 
-    //Ê±ÖÓ²¿·Ö
-    Image clockImage;//Ê±ÖÓÍ¼Æ¬
-    int clockTime ;//Ê±ÖÓÍ¼Æ¬¼ÆÊ±
-    int gameTime;//ÓÎÏ·Ê±¼ä
+    //æ—¶é’Ÿéƒ¨åˆ†
+    Image clockImage;//æ—¶é’Ÿå›¾ç‰‡
+    int clockTime ;//æ—¶é’Ÿå›¾ç‰‡è®¡æ—¶
+    int gameTime;//æ¸¸æˆæ—¶é—´
 
-    Transform layoutGroupTran;//´æ·Å×é¼şUIµÄ¸¸ÎïÌå
-    string combinationName;//µã»÷µÄ×é¼şÃû×Ö
-    Vector2 combinationSize = new Vector2(160,160);//×é¼ş´óĞ¡
+    Transform layoutGroupTran;//å­˜æ”¾ç»„ä»¶UIçš„çˆ¶ç‰©ä½“
+    string combinationName;//ç‚¹å‡»çš„ç»„ä»¶åå­—
+    Vector2 combinationSize = new Vector2(160,160);//ç»„ä»¶å¤§å°
 
     string levelName;
 
-    public bool isItemGiveUpdate;//ÊÇ·ñµÀ¾ßÕıÔÚ¸øÓè
-    bool isUpdatePreview;//ÊÇ·ñÕıÔÚÔ¤ÀÀ×´Ì¬
-    public bool isPaper;//ÊÇ·ñÊÇÖ½ÕÅµã»÷
+    public bool isItemGiveUpdate;//æ˜¯å¦é“å…·æ­£åœ¨ç»™äºˆ
+    bool isUpdatePreview;//æ˜¯å¦æ­£åœ¨é¢„è§ˆçŠ¶æ€
+    public bool isPaper;//æ˜¯å¦æ˜¯çº¸å¼ ç‚¹å‡»
 
     Dictionary<E_WallCombinationType,int> combinationTypeDict = new Dictionary<E_WallCombinationType, int>();
 
-    GameObject mouseInputUiTip;//Êó±êUI·ÅÖÃÌáÊ¾
+    GameObject mouseInputUiTip;//é¼ æ ‡UIæ”¾ç½®æç¤º
 
 
-    //´óÌáÊ¾¿ò²¿·Ö
-    RaycastHit outlineFrameHit;
+    //å¤§æç¤ºæ¡†éƒ¨åˆ†
     Ray outlineFrameRay;
-    public Character charactComp;//ÉäÏßÕÒµ½µÄÊµÌå½Å±¾
-    public Character selectCharactComp;//µ±Ç°Ñ¡ÖĞµÄ¹¥»÷Ç½ÊµÌå½Å±¾
-    public bool isOutlineArea;//ÊÇ·ñÔÚ·¶Î§ÄÚ
+    RaycastHit outlineFrameHit;
+    public Character charactComp;//å°„çº¿æ‰¾åˆ°çš„å®ä½“è„šæœ¬
+    public Character selectCharactComp;//å½“å‰é€‰ä¸­çš„æ”»å‡»å¢™å®ä½“è„šæœ¬
+    public bool isOutlineArea;//æ˜¯å¦åœ¨èŒƒå›´å†…
 
-    public bool isUpdateCharacterStatsPanel;//ÊÇ·ñÕıÔÚ½ÇÉ«ÊôĞÔÃæ°å
+    public bool isUpdateCharacterStatsPanel;//æ˜¯å¦æ­£åœ¨è§’è‰²å±æ€§é¢æ¿
 
-    //î¿°í
-    Transform fetterGroupTran;//´æ·ÅÔªËØî¿°íµÄ¸¸ÎïÌå
-    Dictionary<E_ElementStats,GameObject> elementGroupObjDic = new Dictionary<E_ElementStats, GameObject>();//ÔªËØî¿°íUI×Öµä
+    //ç¾ç»Š
+    Transform fetterGroupTran;//å­˜æ”¾å…ƒç´ ç¾ç»Šçš„çˆ¶ç‰©ä½“
+    Dictionary<E_ElementStats,GameObject> elementGroupObjDic = new Dictionary<E_ElementStats, GameObject>();//å…ƒç´ ç¾ç»ŠUIå­—å…¸
 
 
-    //ÑªÁ¿
+    //è¡€é‡
     float hp;
     RectTransform hpScrollTran;
     List<GameObject> hpObjList = new List<GameObject>();
 
-    //½ğÇ®
+    //é‡‘é’±
     TextMeshProUGUI moneyTextComp;
 
-    //À¶Á¿
+    //è“é‡
     float mp;
     RectTransform mpScrollTran;
     List<GameObject> mpObjList = new List<GameObject>();
 
-    //¹ÖÎïÊôĞÔÌáÊ¾
+    //æ€ªç‰©å±æ€§æç¤º
     GameObject monsterStatsTip;
     Image iconImage;
     Slider hpSlider;
@@ -83,33 +83,33 @@ public class GamePanel : UIBasePanel
     RectTransform armorTran;
     List<Image> armorImageList = new List<Image>();
 
-    //¹ÖÎï¼ì²â
+    //æ€ªç‰©æ£€æµ‹
     RaycastHit monsterCheckHit;
     Ray monsterCheckRay;
-    public Monster monsterComp;//ÉäÏßÕÒµ½µÄ¹ÖÎï½Å±¾
-    public bool isMonsterArea;//ÊÇ·ñÔÚ¹ÖÎï·¶Î§
+    public Monster monsterComp;//å°„çº¿æ‰¾åˆ°çš„æ€ªç‰©è„šæœ¬
+    public bool isMonsterArea;//æ˜¯å¦åœ¨æ€ªç‰©èŒƒå›´
 
     //
 
 
 
-    //ÎïÆ·À¸°´Å¥
+    //ç‰©å“æ æŒ‰é’®
     public Button containerButton;
 
     public override void Awake()
     {
-#warning ¿ÉÄÜÔÚÕâÀïĞ´²¢²»¶Ô£¬ÓĞ¿ÉÄÜĞèÒªÔÚOnEnableÀï
+#warning å¯èƒ½åœ¨è¿™é‡Œå†™å¹¶ä¸å¯¹ï¼Œæœ‰å¯èƒ½éœ€è¦åœ¨OnEnableé‡Œ
         base.Awake();
 
-        EventEnterMgr.Instance().AddListener<E_InputName>("¼üÅÌÄ³¼ü°´ÏÂ", InputDown);
+        EventEnterMgr.Instance().AddListener<E_InputName>("é”®ç›˜æŸé”®æŒ‰ä¸‹", InputDown);
 
-        levelName = Consts.Res_CombinationÍÁµØ;
+        levelName = Consts.Res_CombinationåœŸåœ°;
 
     }
 
     private void Start()
     {
-        //Ê±¼ä³õÊ¼ÉèÖÃ
+        //æ—¶é—´åˆå§‹è®¾ç½®
         gameTime = LevelMgr.Instance().GameTime;
         clockTime = gameTime/375;
         clockImage.sprite = ResMgr.Instance().LoadRes<Sprite>(Consts.Res_UI_Clock + clockTime.ToString());
@@ -121,14 +121,25 @@ public class GamePanel : UIBasePanel
         base.Update();
         OutlineFrame();
 
-        //¹ÖÎïÊôĞÔÌáÊ¾Èç¹ûÏÔÊ¾
-        if (monsterStatsTip!= null && monsterStatsTip.activeSelf)
+        if (monsterStatsTip == null || !monsterStatsTip.activeSelf)
+            return;
+
+        //æ€ªç‰©å±æ€§æç¤ºå¦‚æœæ˜¾ç¤º
+        if (monsterComp == null ||
+            !monsterComp.gameObject.activeInHierarchy ||
+            monsterComp.CurrentHp <= 0)
         {
-            if (monsterComp == null)
-                return;
-            //Ò»Ö±¸üĞÂÑªÁ¿Ìõ
-            hpSlider.value = monsterComp.CurrentHp / monsterComp.MaxHp;
+            SetMonsterStatsTip(false);
+            monsterComp = null;
+            isMonsterArea = false;
+            return;
         }
+
+        if (hpSlider != null && monsterComp.MaxHp > 0)
+            hpSlider.value = Mathf.Clamp01(monsterComp.CurrentHp / monsterComp.MaxHp);
+
+        if (hpNumText != null)
+            hpNumText.text = Mathf.Clamp(monsterComp.CurrentHp, 0, monsterComp.MaxHp).ToString() + "/" + monsterComp.MaxHp;
     }
 
 
@@ -158,7 +169,7 @@ public class GamePanel : UIBasePanel
 
         containerButton = GetControl<Button>("Container");
 
-        //¹ÖÎïÊôĞÔÌáÊ¾
+        //æ€ªç‰©å±æ€§æç¤º
         monsterStatsTip = this.transform.FindSon("MonsterStatsTip").gameObject;
         iconImage = GetControl<Image>("Icon");
         hpSlider = GetControl<Slider>("HPSlider");
@@ -173,13 +184,13 @@ public class GamePanel : UIBasePanel
 
         SetMonsterStatsTip(false);
 
-        //ÑªÁ¿
+        //è¡€é‡
         hpScrollTran = this.transform.FindSon("HpScroll").GetComponent<RectTransform>();
 
-        //½ğÇ®
+        //é‡‘é’±
         moneyTextComp = GetControl<TextMeshProUGUI>("MoneyNum");
 
-        //À¶Á¿
+        //è“é‡
         mpScrollTran = this.transform.FindSon("MpScroll").GetComponent<RectTransform>();
 
     }
@@ -197,25 +208,25 @@ public class GamePanel : UIBasePanel
                 Buy();
                 return;
 
-            //ÎïÆ·À¸
+            //ç‰©å“æ 
             case "Container":
-                //´ò¿ªÑ¡ÔñÃæ°å
+                //æ‰“å¼€é€‰æ‹©é¢æ¿
                 OpenItemPanel();
                 return;
 
-           //±¶ËÙ¿ØÖÆ
+           //å€é€Ÿæ§åˆ¶
             case "0.5":
                 ChangeGameSpeed(0.5f);
                 return;
             case "123":
-                //Èç¹ûÊÇ0.5±¶ËÙ£¬¾Í´«Èë1£¬Èç¹û²»ÊÇ£¬¾Í+1±¶ËÙ
+                //å¦‚æœæ˜¯0.5å€é€Ÿï¼Œå°±ä¼ å…¥1ï¼Œå¦‚æœä¸æ˜¯ï¼Œå°±+1å€é€Ÿ
                 ChangeGameSpeed(Time.timeScale = Time.timeScale == 0.5f ? 1 : Time.timeScale + 1);
                 return;
             case "Pause":
                 Pause();
                 return;
             case "Setting":
-                //ÉèÖÃ
+                //è®¾ç½®
                 OpenSetting();
                 return;
         }
@@ -235,7 +246,7 @@ public class GamePanel : UIBasePanel
                 break;
         }
 
-        //Ö½ÕÅ
+        //çº¸å¼ 
         combinationName = combinationName.Substring(0,combinationName.LastIndexOf("_"));
         switch (combinationName)
         {
@@ -251,8 +262,8 @@ public class GamePanel : UIBasePanel
             case "Z":
                 CreatePreview(E_WallCombinationType.Z);
                 break;
-            case "¶ÌJ":
-                CreatePreview(E_WallCombinationType.¶ÌJ);
+            case "çŸ­J":
+                CreatePreview(E_WallCombinationType.çŸ­J);
                 break;
             case "J":
                 CreatePreview(E_WallCombinationType.J);
@@ -266,8 +277,8 @@ public class GamePanel : UIBasePanel
             case "N":
                 CreatePreview(E_WallCombinationType.N);
                 break;
-            case "Ê®×Ö¼Ü":
-                CreatePreview(E_WallCombinationType.Ê®×Ö¼Ü);
+            case "åå­—æ¶":
+                CreatePreview(E_WallCombinationType.åå­—æ¶);
                 break;
         }
     }
@@ -290,7 +301,7 @@ public class GamePanel : UIBasePanel
         {
             case E_InputName.MouseLeft:
                 MouseLeftClick();
-                //¹ÖÎïÊôĞÔÌáÊ¾
+                //æ€ªç‰©å±æ€§æç¤º
                 MonsterStatsRayCheck();
                 break;
             case E_InputName.MouseMiddle:
@@ -301,7 +312,7 @@ public class GamePanel : UIBasePanel
                 break;
 
             case E_InputName.E:
-                //´ò¿ªÑ¡ÔñÃæ°å
+                //æ‰“å¼€é€‰æ‹©é¢æ¿
                 OpenItemPanel();
                 break;
         }
@@ -311,20 +322,20 @@ public class GamePanel : UIBasePanel
     {
         if(isUpdatePreview)
         {
-            //È·¶¨·ÅÖÃ£¬°Ñ¿Ø¼ş¶ÔÏóÉ¾³ı
+            //ç¡®å®šæ”¾ç½®ï¼ŒæŠŠæ§ä»¶å¯¹è±¡åˆ é™¤
             bool isPut = WallCombinationMgr.Instance().SurePut();
             if (isPut)
             {
                 isUpdatePreview = false;
 
-                //Ö½ÊéÕâ±ß²»ĞèÒª¿ÛÇ®,ÒòÎª¿ÛÇ®ÊÇÔÚ¹ºÂòÖ½ÕÅµÄÊ±ºò¿Û³ı
+                //çº¸ä¹¦è¿™è¾¹ä¸éœ€è¦æ‰£é’±,å› ä¸ºæ‰£é’±æ˜¯åœ¨è´­ä¹°çº¸å¼ çš„æ—¶å€™æ‰£é™¤
                 if (isPaper)
                 {
                     Destroy(GetControl<Button>(combinationName).gameObject);
                 }
 
 
-                //Êó±êÌáÊ¾ÒÆ³ı
+                //é¼ æ ‡æç¤ºç§»é™¤
                 Destroy(mouseInputUiTip);
             }
 
@@ -344,12 +355,12 @@ public class GamePanel : UIBasePanel
 
 
 
-        //Èç¹ûÎïÆ·À¸ÓĞµ±Ç°ÎïÆ·
+        //å¦‚æœç‰©å“æ æœ‰å½“å‰ç‰©å“
 
-        //Èç¹ûÎïÆ·À¸Ã»ÓĞµ±Ç°ÎïÆ·
+        //å¦‚æœç‰©å“æ æ²¡æœ‰å½“å‰ç‰©å“
     }
     /// <summary>
-    /// Êó±êÖĞ¼ü°´ÏÂ
+    /// é¼ æ ‡ä¸­é”®æŒ‰ä¸‹
     /// </summary>
     public void MouseMiddleClick()
     {
@@ -357,31 +368,31 @@ public class GamePanel : UIBasePanel
         {
             isUpdatePreview = false;
 
-            //È¡Ïû¶ÔÕâ¸ö×éºÏµÄ²Ù×÷
+            //å–æ¶ˆå¯¹è¿™ä¸ªç»„åˆçš„æ“ä½œ
             WallCombinationMgr.Instance().Cancel();
             if (isPaper)
             {
                 bookMenuTran.gameObject.SetActive(true);
             }
 
-            //Êó±êÌáÊ¾ÒÆ³ı
+            //é¼ æ ‡æç¤ºç§»é™¤
             Destroy(mouseInputUiTip);
         }
     }
     /// <summary>
-    /// Êó±êÓÒ¼ü°´ÏÂ
+    /// é¼ æ ‡å³é”®æŒ‰ä¸‹
     /// </summary>
     public void MouseRightClick()
     {
         if (isUpdatePreview)
         {
-            //½øĞĞĞı×ª
+            //è¿›è¡Œæ—‹è½¬
             WallCombinationMgr.Instance().Rotate();
         }
     }
 
     /// <summary>
-    /// ÉèÖÃ9ÕÅ
+    /// è®¾ç½®9å¼ 
     /// </summary>
     /// <param name="index"></param>
     /// <param name="itemPileUp"></param>
@@ -398,18 +409,18 @@ public class GamePanel : UIBasePanel
     }
 
     /// <summary>
-    /// ÉèÖÃÕı´¦ÓÚÔ¤ÀÀ×´Ì¬²¢ÇÒÊÇÖ½ÕÅ
+    /// è®¾ç½®æ­£å¤„äºé¢„è§ˆçŠ¶æ€å¹¶ä¸”æ˜¯çº¸å¼ 
     /// </summary>
     /// <param name="isPaper"></param>
     public void SetUpdatePreviewAndIsPaper(bool isUpdatePreview,bool isPaper)
     {
-        //²¢ÇÒ´¦ÓÚÔ¤ÀÀ×´Ì¬
+        //å¹¶ä¸”å¤„äºé¢„è§ˆçŠ¶æ€
         this.isUpdatePreview = isUpdatePreview;
         this.isPaper = isPaper;
     }
 
     /// <summary>
-    /// ´ò¿ªÎïÆ·À¸
+    /// æ‰“å¼€ç‰©å“æ 
     /// </summary>
     void OpenItemPanel()
     {
@@ -423,7 +434,7 @@ public class GamePanel : UIBasePanel
     }
 
     /// <summary>
-    /// ÇĞ»»ÎïÆ·À¸
+    /// åˆ‡æ¢ç‰©å“æ 
     /// </summary>
     public void ChangeItem()
     {
@@ -431,15 +442,15 @@ public class GamePanel : UIBasePanel
     }
 
 
-    #region ÊéÖ½
+    #region ä¹¦çº¸
     public void Buy()
     {
-#warning ÕâÀïÒª×ã¹»Ç®²Å¿É½øĞĞ¹ºÂò,²¢ÇÒcombinationTypeDictÖĞ²¢Ã»ÓĞ³¬¹ıÒ»¶¨ÊıÁ¿
+#warning è¿™é‡Œè¦è¶³å¤Ÿé’±æ‰å¯è¿›è¡Œè´­ä¹°,å¹¶ä¸”combinationTypeDictä¸­å¹¶æ²¡æœ‰è¶…è¿‡ä¸€å®šæ•°é‡
 
-        //¿ÉÒÔ²¥·ÅÒ»¸ö³éÖ½µÄ¶¯»­
+        //å¯ä»¥æ’­æ”¾ä¸€ä¸ªæŠ½çº¸çš„åŠ¨ç”»
 
 
-        //Ëæ»úÈ¡Ò»¸öÀàĞÍ
+        //éšæœºå–ä¸€ä¸ªç±»å‹
         int r = Random.Range(0, 10);
         E_WallCombinationType combinationType = (E_WallCombinationType)r;
 
@@ -448,19 +459,19 @@ public class GamePanel : UIBasePanel
         else
             combinationTypeDict.Add(combinationType, 1);
 
-        //´´½¨¶ÔÏó£¬Ìí¼Ó°´Å¥ºÍÍ¼Æ¬¿Ø¼ş½Å±¾
+        //åˆ›å»ºå¯¹è±¡ï¼Œæ·»åŠ æŒ‰é’®å’Œå›¾ç‰‡æ§ä»¶è„šæœ¬
         GameObject obj = new GameObject(combinationType.ToString() + "_" + combinationTypeDict[combinationType]);
 
         obj.AddComponent<Button>();
         paperImageComp = obj.AddComponent<Image>();
 
-        //ÉèÖÃ¸¸¶ÔÏóLayout
+        //è®¾ç½®çˆ¶å¯¹è±¡Layout
         obj.transform.SetParent(layoutGroupTran, false);
 
-        //ÉèÖÃ´óĞ¡
+        //è®¾ç½®å¤§å°
         (obj.transform as RectTransform).sizeDelta = combinationSize;
 
-        //¸ù¾İÀàĞÍÅĞ¶ÏÊ¹ÓÃÄÄ¸öÖ½
+        //æ ¹æ®ç±»å‹åˆ¤æ–­ä½¿ç”¨å“ªä¸ªçº¸
         switch (combinationType)
         {
             case E_WallCombinationType.O:
@@ -475,8 +486,8 @@ public class GamePanel : UIBasePanel
             case E_WallCombinationType.Z:
                 SetPaperSprite("ZÖ½");
                 break;
-            case E_WallCombinationType.¶ÌJ:
-                SetPaperSprite("¶ÌJÖ½");
+            case E_WallCombinationType.çŸ­J:
+                SetPaperSprite("çŸ­Jçº¸");
                 break;
             case E_WallCombinationType.J:
                 SetPaperSprite("JÖ½");
@@ -490,15 +501,15 @@ public class GamePanel : UIBasePanel
             case E_WallCombinationType.N:
                 SetPaperSprite("NÖ½");
                 break;
-            case E_WallCombinationType.Ê®×Ö¼Ü:
-                SetPaperSprite("Ê®×Ö¼ÜÖ½");
+            case E_WallCombinationType.åå­—æ¶:
+                SetPaperSprite("åå­—æ¶çº¸");
                 break;
         }
     }
 
 
     /// <summary>
-    /// ´´½¨Ô¤ÀÀ
+    /// åˆ›å»ºé¢„è§ˆ
     /// </summary>
     /// <param name="combinationType"></param>
     void CreatePreview(E_WallCombinationType combinationType)
@@ -506,35 +517,35 @@ public class GamePanel : UIBasePanel
 
 
         WallCombinationMgr.Instance().CreatePreview(levelName, combinationType,true);
-        //Êé²Ëµ¥Òş²Ø
+        //ä¹¦èœå•éšè—
         bookMenuTran.gameObject.SetActive(false);
 
         SetUpdatePreviewAndIsPaper(true,true);
     }
 
     /// <summary>
-    /// ÉèÖÃ´´½¨µÄÖ½ÕÅÍ¼Æ¬
+    /// è®¾ç½®åˆ›å»ºçš„çº¸å¼ å›¾ç‰‡
     /// </summary>
-    /// <param name="resName">×ÊÔ´Ãû×Ö</param>
+    /// <param name="resName">èµ„æºåå­—</param>
     void SetPaperSprite(string resName)
     {
         paperImageComp.sprite = ResMgr.Instance().LoadRes<Sprite>(Consts.Res_UI_Paper + resName);
 
-        //ÓÉÓÚÓĞĞÂ¼ÓµÄ°´Å¥¶ÔÏó
-        //ÔÙ´ÎÑ°ÕÒÒ»´ÎButton×é¼ş
+        //ç”±äºæœ‰æ–°åŠ çš„æŒ‰é’®å¯¹è±¡
+        //å†æ¬¡å¯»æ‰¾ä¸€æ¬¡Buttonç»„ä»¶
         FindControlComp<Button>();
     } 
     #endregion
 
     /// <summary>
-    /// ¸Ä±ä¹ÖÎïÊıÁ¿ÏÔÊ¾
+    /// æ”¹å˜æ€ªç‰©æ•°é‡æ˜¾ç¤º
     /// </summary>
     public void ChangeMonsterNumShow(int num)
     {
         monsterNumText.text = num.ToString();
     }
 
-    #region ÓÎÏ·±¶ËÙ
+    #region æ¸¸æˆå€é€Ÿ
     public void ChangeGameSpeed(float gameSpeed)
     {
         if (gameSpeed > 3)
@@ -556,16 +567,16 @@ public class GamePanel : UIBasePanel
         }
         else
         {
-            //ÓÎÏ·±¶ËÙÉèÖÃ³É0
+            //æ¸¸æˆå€é€Ÿè®¾ç½®æˆ0
             ChangeGameSpeed(0);
             GetControl<Image>("Pause").sprite = playIcon;
-            MusicMgr.Instance().PlaySound(Consts.Res_Sound_UI + "ÔİÍ£");
+            MusicMgr.Instance().PlaySound(Consts.Res_Sound_UI + "æš‚åœ");
         }
     } 
     #endregion
 
     /// <summary>
-    /// ÉèÖÃÃæ°å
+    /// è®¾ç½®é¢æ¿
     /// </summary>
     void OpenSetting()
     {
@@ -575,7 +586,7 @@ public class GamePanel : UIBasePanel
 
 
     /// <summary>
-    /// Êó±êÌáÊ¾
+    /// é¼ æ ‡æç¤º
     /// </summary>
     /// <param name="isHasRightMouse"></param>
     /// <returns></returns>
@@ -591,9 +602,9 @@ public class GamePanel : UIBasePanel
     }
 
 
-    #region Ê±ÖÓ
+    #region æ—¶é’Ÿ
     /// <summary>
-    /// ÉèÖÃÊ±ÖÓÍ¼Æ¬
+    /// è®¾ç½®æ—¶é’Ÿå›¾ç‰‡
     /// </summary>
     public void SetClockSprite()
     {
@@ -609,32 +620,29 @@ public class GamePanel : UIBasePanel
     } 
     #endregion
 
-    #region Ãè±ß±ß¿ò
+    #region æè¾¹è¾¹æ¡†
     public void OutlineFrame()
     {
         if (!isItemGiveUpdate)
         {
             if (EventSystem.current.IsPointerOverGameObject())
-            {
                 return;
-            }
         }
 
 
         outlineFrameRay = Camera.main.ScreenPointToRay(Input.mousePosition);
-        //ÕâÀïµÄ´úÂëĞèÒªÒÆ¶¯µ½Êó±êÒÆ¶¯Ê±ÔÙÖ´ĞĞ£¬¶øÇÒĞèÒª¼ÇÔØµ±Ç°µÄÎïÌå£¬±ãÓÚºóÃæÒş²ØÑ¡Ôñ¿ò
+        // é¼ æ ‡æ£€æµ‹åˆ°åœºæ™¯ç‰©ä½“æ—¶ï¼Œåˆ‡æ¢å½“å‰å¯¹è±¡çš„æè¾¹ã€‚
         if (Physics.Raycast(outlineFrameRay, out outlineFrameHit, 100, 1 << LayerMask.NameToLayer("Wall"), QueryTriggerInteraction.Ignore))
         {
-
             if (charactComp == outlineFrameHit.transform.GetComponent<Character>())
                 return;
 
-            if(charactComp != null)
+            if (charactComp != null)
                 charactComp.SetOutline(false);
 
             charactComp = outlineFrameHit.transform.GetComponent<Character>();
 
-            //Èç¹ûÇ½µÄÌØÊâÀàĞÍ²»ÊÇ¿ÕµÄ£¬ÄÇÃ´¾Í³öÏÖ´óÑ¡Ôñ¿ò
+            // å‘½ä¸­æœ‰æ•ˆè§’è‰²æ—¶æ˜¾ç¤ºæ‚¬åœæè¾¹ã€‚
             if (charactComp != null)
             {
                 charactComp.SetOutline(true);
@@ -642,11 +650,10 @@ public class GamePanel : UIBasePanel
             }
             else
             {
-                
                 isOutlineArea = false;
             }
         }
-        else if(charactComp != null)
+        else if (charactComp != null)
         {
             charactComp.SetOutline(false);
             isOutlineArea = false;
@@ -660,12 +667,12 @@ public class GamePanel : UIBasePanel
     } 
     #endregion
 
-    #region ÔªËØî¿°í
+    #region å…ƒç´ ç¾ç»Š
     /// <summary>
-    /// Ìí¼ÓÔªËØî¿°í
+    /// æ·»åŠ å…ƒç´ ç¾ç»Š
     /// </summary>
-    /// <param name="elementTag">ÔªËØ</param>
-    /// <param name="elementSprite">ÏÔÊ¾µÄUIÍ¼Æ¬</param>
+    /// <param name="elementTag">å…ƒç´ </param>
+    /// <param name="elementSprite">æ˜¾ç¤ºçš„UIå›¾ç‰‡</param>
     public void AddElementFetter(E_ElementStats elementTag, Sprite elementSprite)
     {
         GameObject elementGridObj = ResMgr.Instance().LoadRes<GameObject>(Consts.Res_UI_Other + "ElementGrid");
@@ -674,38 +681,38 @@ public class GamePanel : UIBasePanel
 
         elementGroupObjDic.Add(elementTag, elementGridObj);
 
-        //ÉèÖÃÔªËØî¿°íµÄÍ¼Æ¬
+        //è®¾ç½®å…ƒç´ ç¾ç»Šçš„å›¾ç‰‡
         Image image = elementGridObj.transform.FindSon("ElementImage").GetComponent<Image>();
         image.sprite = elementSprite;
         SetElementNum(elementTag, 1);
     }
     /// <summary>
-    /// ÒÆ³ıÔªËØî¿°í
+    /// ç§»é™¤å…ƒç´ ç¾ç»Š
     /// </summary>
     /// <param name="elementTag"></param>
     public void RemoveElementFetter(E_ElementStats elementTag)
     {
         if (elementGroupObjDic.ContainsKey(elementTag))
         {
-            //ÒÆ³ıÎïÌå
+            //ç§»é™¤ç‰©ä½“
             Destroy(elementGroupObjDic[elementTag]);
             elementGroupObjDic.Remove(elementTag);
         }
     }
     /// <summary>
-    /// ÉèÖÃÔªËØî¿°íÊıÁ¿
+    /// è®¾ç½®å…ƒç´ ç¾ç»Šæ•°é‡
     /// </summary>
-    /// <param name="elementTag">ÔªËØ</param>
-    /// <param name="value">ÊıÁ¿</param>
+    /// <param name="elementTag">å…ƒç´ </param>
+    /// <param name="value">æ•°é‡</param>
     public void SetElementNum(E_ElementStats elementTag, int value)
     {
         if (elementGroupObjDic.ContainsKey(elementTag))
         {
-            //ÉèÖÃÔªËØî¿°íµÄÊıÁ¿
+            //è®¾ç½®å…ƒç´ ç¾ç»Šçš„æ•°é‡
             TextMeshProUGUI text = elementGroupObjDic[elementTag].transform.FindSon("ElementNum").GetComponent<TextMeshProUGUI>();
             text.text = value.ToString();
 
-            //Èç¹ûÊıÁ¿²»×ã¾ÍÒÆ³ıÕâ¸öÔªËØî¿°í
+            //å¦‚æœæ•°é‡ä¸è¶³å°±ç§»é™¤è¿™ä¸ªå…ƒç´ ç¾ç»Š
             if (value <= 0)
                 RemoveElementFetter(elementTag);
         }
@@ -762,7 +769,7 @@ public class GamePanel : UIBasePanel
 
                 if (this.hp <= 0)
                 {
-                    Debug.Log("ÓÎÏ·½áÊø");
+                    Debug.Log("æ¸¸æˆç»“æŸ");
                     return;
                 }
             }
@@ -830,17 +837,12 @@ public class GamePanel : UIBasePanel
 
 
     /// <summary>
-    /// ¹ÖÎïÊôĞÔÉäÏß¼ì²â
+    /// æ€ªç‰©å±æ€§å°„çº¿æ£€æµ‹
     /// </summary>
     void MonsterStatsRayCheck()
     {
-        if (!isItemGiveUpdate)
-        {
-            if (EventSystem.current.IsPointerOverGameObject())
-            {
-                return;
-            }
-        }
+        if (!isItemGiveUpdate && EventSystem.current.IsPointerOverGameObject())
+            return;
 
         monsterComp = null;
         monsterCheckRay = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -848,8 +850,14 @@ public class GamePanel : UIBasePanel
         if (Physics.Raycast(monsterCheckRay, out monsterCheckHit, 1000, 1 << LayerMask.NameToLayer("Monster")))
         {
             monsterComp = monsterCheckHit.transform.GetComponentInParent<Monster>();
-            isMonsterArea = true;
-            SetMonsterStatsTip(true);
+            bool canShowMonster = monsterComp != null &&
+                                  monsterComp.gameObject.activeInHierarchy &&
+                                  monsterComp.CurrentHp > 0;
+            isMonsterArea = canShowMonster;
+            SetMonsterStatsTip(canShowMonster);
+
+            if (!canShowMonster)
+                monsterComp = null;
         }
         else
         {
@@ -859,17 +867,23 @@ public class GamePanel : UIBasePanel
     }
 
     /// <summary>
-    /// ÉèÖÃ¹ÖÎïÊôĞÔUIÌáÊ¾
+    /// è®¾ç½®æ€ªç‰©å±æ€§UIæç¤º
     /// </summary>
-    /// <param name="isActive">ÊÇ·ñÏÔÊ¾</param>
-    /// <param name="monsterComp">¹ÖÎï½Å±¾</param>
+    /// <param name="isActive">æ˜¯å¦æ˜¾ç¤º</param>
+    /// <param name="monsterComp">æ€ªç‰©è„šæœ¬</param>
     public void SetMonsterStatsTip(bool isActive)
     {
+        if (monsterStatsTip == null)
+            return;
+
+        isActive = isActive && monsterComp != null &&
+                   monsterComp.gameObject.activeInHierarchy &&
+                   monsterComp.CurrentHp > 0;
         monsterStatsTip.SetActive(isActive);
 
         if (isActive)
         {
-            //¹ÖÎïIconÍ¼±ê
+            //æ€ªç‰©Iconå›¾æ ‡
             Sprite monsterIconSprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("MonsterIcon", monsterComp.CharacterName);
             if(monsterIconSprite != null)
                 iconImage.sprite = monsterIconSprite;
@@ -888,23 +902,23 @@ public class GamePanel : UIBasePanel
             {
                 case <=10:
                     foreach (var item in armorImageList)
-                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "Æ¤¸ï¿ø¼×");
+                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "çš®é©ç›”ç”²");
                     break;
                 case <= 20:
                     foreach (var item in armorImageList)
-                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "Ìú¿ø¼×");
+                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "é“ç›”ç”²");
                     break;
                 case <= 30:
                     foreach (var item in armorImageList)
-                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "½ğ¿ø¼×");
+                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "é‡‘ç›”ç”²");
                     break;
                 case <= 40:
                     foreach (var item in armorImageList)
-                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "×êÊ¯¿ø¼×");
+                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "é’»çŸ³ç›”ç”²");
                     break;
                 default:
                     foreach (var item in armorImageList)
-                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "ÏÂ½ç¿ø¼×");
+                        item.sprite = SpriteAtlasUIMgr.Instance().GetSpriteAtlas("Armor", "ä¸‹ç•Œç›”ç”²");
                     break;
             }
             
@@ -924,6 +938,12 @@ public class GamePanel : UIBasePanel
 
     private void OnDisable()
     {
-        EventEnterMgr.Instance().RemoveListener<E_InputName>("¼üÅÌÄ³¼ü°´ÏÂ", InputDown);
+        EventEnterMgr.Instance().RemoveListener<E_InputName>("é”®ç›˜æŸé”®æŒ‰ä¸‹", InputDown);
     }
 }
+
+
+
+
+
+

@@ -1,21 +1,32 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 减速Buff
+/// 限时减速 Buff，移除时恢复本次实际降低的移动速度。
 /// </summary>
 public class TimeSlowDownBuff : Buff
 {
-    float speedValue;
-    bool isAlreadySlowDown;//是否已经减速
+    private float appliedSpeedReduction;
+    private bool isApplied;
+
     public TimeSlowDownBuff(int id) : base(id)
     {
-        percentAndValue = buffInfo.buffChangeDic["CurrentMoveSpeed"];
+        if (buffInfo.buffChangeDic != null &&
+            buffInfo.buffChangeDic.TryGetValue("CurrentMoveSpeed", out PercentAndValue speedValue))
+        {
+            percentAndValue = speedValue;
+        }
+        else
+        {
+            percentAndValue = new PercentAndValue();
+            Debug.LogWarning("减速 Buff 缺少 CurrentMoveSpeed 配置，Buff ID：" + id);
+        }
     }
 
-    public void SetPercentAndValue(float value,bool isPercent,bool isMaxOrCurrent)
+    public void SetPercentAndValue(float value, bool isPercent, bool isMaxOrCurrent)
     {
+        if (percentAndValue == null)
+            percentAndValue = new PercentAndValue();
+
         percentAndValue.value = value;
         percentAndValue.isPercent = isPercent;
         percentAndValue.isMaxOrCurrent = isMaxOrCurrent;
@@ -23,16 +34,33 @@ public class TimeSlowDownBuff : Buff
 
     public override void OnAdd()
     {
-        if (isAlreadySlowDown)
+        if (isApplied || target == null || percentAndValue == null)
             return;
-        speedValue = target.CurrentMoveSpeed * percentAndValue.value;
-        isAlreadySlowDown = true;
-        target.ChangeMoveSpeed(percentAndValue.value,percentAndValue.isPercent,percentAndValue.isMaxOrCurrent);
+
+        if (percentAndValue.isPercent)
+        {
+            float ratio = Mathf.Clamp01(percentAndValue.value);
+            float referenceSpeed = target.CurrentMoveSpeed;
+
+            appliedSpeedReduction = referenceSpeed * ratio;
+            target.ChangeMoveSpeed(ratio, true, percentAndValue.isMaxOrCurrent);
+        }
+        else
+        {
+            appliedSpeedReduction = Mathf.Abs(percentAndValue.value);
+            target.ChangeMoveSpeed(-appliedSpeedReduction, false, false);
+        }
+
+        isApplied = true;
     }
 
     public override void OnRemove()
     {
-        target.ChangeMoveSpeed(speedValue, false, percentAndValue.isMaxOrCurrent);
-        isAlreadySlowDown = false;
+        if (!isApplied || target == null)
+            return;
+
+        target.ChangeMoveSpeed(appliedSpeedReduction, false, false);
+        appliedSpeedReduction = 0;
+        isApplied = false;
     }
 }

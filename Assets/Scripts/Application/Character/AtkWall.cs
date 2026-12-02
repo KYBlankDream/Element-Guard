@@ -17,6 +17,34 @@ public class AtkWall : Character
 
     public List<Monster> monsterList = new List<Monster>();
 
+    /// <summary>
+    /// 读取当前等级与元素下生效的攻击倍率技能。
+    /// </summary>
+    public float GetAttackDamageMultiplier()
+    {
+        if (Element == null || Element.elementStatsList == null || Element.elementStatsList.Count == 0)
+            return 1f;
+
+        E_ElementStats currentElement = Element.elementStatsList[0];
+        foreach (var skillGroup in passivitySkillBaseElementDic)
+        {
+            if (skillGroup.Key.Item2 != currentElement || skillGroup.Value == null)
+                continue;
+
+            foreach (SkillBase skill in skillGroup.Value)
+            {
+                if (currentLv < skill.skillInfo.needLv)
+                    continue;
+
+                FlameCriticalSkill criticalSkill = skill as FlameCriticalSkill;
+                if (criticalSkill != null)
+                    return criticalSkill.DamageMultiplier;
+            }
+        }
+
+        return 1f;
+    }
+
     List<ShootObj> shootObjList = new List<ShootObj>();//子弹列表
     public List<Transform> shootObjSpawnPosList = new List<Transform>();//发射物体的初始位置
 
@@ -78,6 +106,7 @@ public class AtkWall : Character
         RadiusCheck();
 
         UsePassivitySkill(E_SkillTriggerType.Conditions);
+        UsePassivitySkill(E_SkillTriggerType.OnEnterAtkRange);
     }
 
 
@@ -136,17 +165,11 @@ public class AtkWall : Character
         {
 
             //发射塔对应的子弹,并且把攻击对象给它
+            animator.speed = CurrentAtkSpeed;
             animator.SetTrigger("Atk");
 
             yield return null;
-
-            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-            if (stateInfo.IsName("攻击"))
-                animator.speed = CurrentAtkSpeed;
-            else
-                animator.speed = 1;
-
-            yield return new WaitForSeconds(1/CurrentAtkSpeed);
+            yield return new WaitForSeconds(1f / Mathf.Max(CurrentAtkSpeed, 0.01f));
 
         }
         animator.speed = 1;
@@ -166,7 +189,7 @@ public class AtkWall : Character
         else
             Shoot();
 
-        UsePassivitySkill(E_SkillTriggerType.OnAtk);
+        UsePassivitySkill(E_SkillTriggerType.OnAtk, monsterList);
     }
 
     public IEnumerator YieldCombo()

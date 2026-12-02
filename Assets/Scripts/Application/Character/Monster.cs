@@ -386,7 +386,7 @@ public abstract class Monster : Character
         damage *= (1 + normalExtraDamage);
 
         // 计算穿甲后的护甲值
-        float reducedDef = monsterInfo.def * (1 - defPenetration);
+        float reducedDef = CurrentDef * (1 - defPenetration);
         //伤害 - 穿甲之后的护甲值  得到的最终值
         finalDamage = Mathf.Max(1, damage -reducedDef);
 
@@ -450,7 +450,11 @@ public abstract class Monster : Character
 
     public override void ChangeDef(float def, bool isPercentOrValue, bool isMaxOrCurrent)
     {
+        float change = isPercentOrValue
+            ? (isMaxOrCurrent ? MaxDef : CurrentDef) * def
+            : def;
 
+        CurrentDef = Mathf.Clamp(CurrentDef + change, 0, MaxDef);
     }
 
     public override void ChangeMoveSpeed(float moveSpeed, bool isPercentOrValue, bool isMaxOrCurrent)
