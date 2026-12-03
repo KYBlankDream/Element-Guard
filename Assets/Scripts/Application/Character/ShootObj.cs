@@ -5,29 +5,28 @@ using System.Xml.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
-using static UnityEditor.LightingExplorerTableColumn;
 
 public class ShootObj : MonoBehaviour
 {
     ShootObjInfo shootObjInfo;
 
-    Monster target;//Ä¿±ê
+    Monster target;//ç›®æ ‡
     List<Monster> singleMonsterList = new List<Monster>();
-    Vector3 targetAtkPos;//Ä¿±êÎ»ÖÃ
+    Vector3 targetAtkPos;//ç›®æ ‡ä½ç½®
 
-    E_AtkWallAttackMode atkWallAttackMode;//ÄÄÖÖ¹¥»÷·½Ê½
+    E_AtkWallAttackMode atkWallAttackMode;//å“ªç§æ”»å‡»æ–¹å¼
 
-    // Å×ÎïÏßÏà¹Ø±äÁ¿
-    Vector3 parabolaStartPos;  // Å×ÎïÏßÆğµã
-    Vector3 parabolaEndPos;    // Å×ÎïÏßÖÕµã
-    float parabolaHeight;      // Å×ÎïÏß¸ß¶È
-    float parabolaDuration;    // ·ÉĞĞ×ÜÊ±¼ä
-    float parabolaTimer;       // µ±Ç°·ÉĞĞÊ±¼ä
+    // æŠ›ç‰©çº¿ç›¸å…³å˜é‡
+    Vector3 parabolaStartPos;  // æŠ›ç‰©çº¿èµ·ç‚¹
+    Vector3 parabolaEndPos;    // æŠ›ç‰©çº¿ç»ˆç‚¹
+    float parabolaHeight;      // æŠ›ç‰©çº¿é«˜åº¦
+    float parabolaDuration;    // é£è¡Œæ€»æ—¶é—´
+    float parabolaTimer;       // å½“å‰é£è¡Œæ—¶é—´
 
 
-    Vector3 ve;//¹¥»÷ËşµÄÎ»ÖÃºÍ×ÔÉíµÄYÒ»ÆğµÄ×ø±ê
+    Vector3 ve;//æ”»å‡»å¡”çš„ä½ç½®å’Œè‡ªèº«çš„Yä¸€èµ·çš„åæ ‡
     Vector3 spawnPos;
-    Vector3 moveDirection;//ÒÆ¶¯·½Ïò
+    Vector3 moveDirection;//ç§»åŠ¨æ–¹å‘
 
     BoxCollider coll;
 
@@ -40,32 +39,32 @@ public class ShootObj : MonoBehaviour
     RadiusAttackType radiusAttackType;
 
 
-    Vector3 atkRadius;//×Ô¶¯¹¥»÷·¶Î§
+    Vector3 atkRadius;//è‡ªåŠ¨æ”»å‡»èŒƒå›´
 
-    float atk;//¹¥»÷Á¦
+    float atk;//æ”»å‡»åŠ›
 
-    float radiusAtkRadius;//·¶Î§¹¥»÷µÄ·¶Î§
-    float radiusAtkDamageCutDown;//ÉËº¦Ë¥¼õ
-    float radiusAtkDamageUp;//·¶Î§¹¥»÷µÄÉËº¦ÌáÉı
-    float radiusDamage;//·¶Î§ÉËº¦
+    float radiusAtkRadius;//èŒƒå›´æ”»å‡»çš„èŒƒå›´
+    float radiusAtkDamageCutDown;//ä¼¤å®³è¡°å‡
+    float radiusAtkDamageUp;//èŒƒå›´æ”»å‡»çš„ä¼¤å®³æå‡
+    float radiusDamage;//èŒƒå›´ä¼¤å®³
 
-    float currentPenetrationNum;//µ±Ç°´©Í¸´ÎÊı
-    float penetrationNum;//´©Í¸´ÎÊı
+    float currentPenetrationNum;//å½“å‰ç©¿é€æ¬¡æ•°
+    float penetrationNum;//ç©¿é€æ¬¡æ•°
 
-    int currentCatapultNum;//µ±Ç°µ¯Éä´ÎÊı
-    int catapultNum;//µ¯Éä´ÎÊı
-    float catapultRadius;//µ¯Éä·¶Î§
-    bool isEnterCatapult;//ÊÇ·ñ½øÈëµ¯Éä
+    int currentCatapultNum;//å½“å‰å¼¹å°„æ¬¡æ•°
+    int catapultNum;//å¼¹å°„æ¬¡æ•°
+    float catapultRadius;//å¼¹å°„èŒƒå›´
+    bool isEnterCatapult;//æ˜¯å¦è¿›å…¥å¼¹å°„
 
 
-    List<Monster> radiusMonsterList = new List<Monster>();//·¶Î§µÄ¹ÖÎïÁĞ±í»ñÈ¡
+    List<Monster> radiusMonsterList = new List<Monster>();//èŒƒå›´çš„æ€ªç‰©åˆ—è¡¨è·å–
 
     List<Monster> allHitMonsterList = new List<Monster>();
 
-    // ¼ÇÂ¼ÒÑ´¦ÀíµÄÃüÖĞÊıÁ¿£¬±ÜÃâ´©Í¸×Óµ¯ÖØ¸´´¥·¢¾ÉÄ¿±ê¡£
-    int processedAfterHitCount;//ËùÓĞÊÜÉË¹ÖÎï
+    // è®°å½•å·²å¤„ç†çš„å‘½ä¸­æ•°é‡ï¼Œé¿å…ç©¿é€å­å¼¹é‡å¤è§¦å‘æ—§ç›®æ ‡ã€‚
+    int processedAfterHitCount;//æ‰€æœ‰å—ä¼¤æ€ªç‰©
 
-    public UnityAction hitAction;//¹¥»÷µ½Ä¿±êÖ®ºóÖ´ĞĞµÄ·½·¨
+    public UnityAction hitAction;//æ”»å‡»åˆ°ç›®æ ‡ä¹‹åæ‰§è¡Œçš„æ–¹æ³•
 
     private void Awake()
     {
@@ -87,7 +86,13 @@ public class ShootObj : MonoBehaviour
         this.atkWall = atkWall;
         allHitMonsterList.Clear();
         singleMonsterList.Clear();
+        radiusMonsterList.Clear();
+        attackTypeList.Clear();
         processedAfterHitCount = 0;
+        currentPenetrationNum = 0;
+        currentCatapultNum = 0;
+        isEnterCatapult = false;
+        hitAction = null;
         this.spawnPos = spawnPos;
         this.transform.position = spawnPos;
         this.atkWallAttackMode = atkWallAttackMode;
@@ -110,18 +115,19 @@ public class ShootObj : MonoBehaviour
         {
 
             case E_AtkWallAttackMode.Parabola:
-                //Ä¿±ê¹¥»÷Î»ÖÃ = Ä¿±êÎ»ÖÃ+Ä¿±ê×ÔÉíµÄÒ»°ë¸ß¶È
+                //ç›®æ ‡æ”»å‡»ä½ç½® = ç›®æ ‡ä½ç½®+ç›®æ ‡è‡ªèº«çš„ä¸€åŠé«˜åº¦
                 targetAtkPos = target.transform.position + Vector3.up * (GetObjHeight(target.transform) / 2);
 
                 parabolaStartPos = this.transform.position;
                 parabolaEndPos = targetAtkPos;
 
-                // ¸ù¾İ·ÉĞĞËÙ¶ÈºÍ¾àÀë¼ÆËã×ÜÊ±¼ä
+                // æ ¹æ®é£è¡Œé€Ÿåº¦å’Œè·ç¦»è®¡ç®—æ€»æ—¶é—´
                 float distance = Vector3.Distance(parabolaStartPos, parabolaEndPos);
-                parabolaDuration = distance / shootObjInfo.flySpeed;
+                float flySpeed = Mathf.Max(shootObjInfo.flySpeed, 0.1f);
+                parabolaDuration = Mathf.Max(distance / flySpeed, 0.05f);
 
-                // ÉèÖÃÅ×ÎïÏß¸ß¶È£¨¿ÉÅäÖÃ»ò¹Ì¶¨Öµ£©
-                parabolaHeight = this.transform.position.y + 1f; // ¸ù¾İĞèÇóµ÷Õû
+                // è®¾ç½®æŠ›ç‰©çº¿é«˜åº¦ï¼ˆå¯é…ç½®æˆ–å›ºå®šå€¼ï¼‰
+                parabolaHeight = this.transform.position.y + 1f; // æ ¹æ®éœ€æ±‚è°ƒæ•´
                 parabolaTimer = 0f;
                 break;
         }
@@ -136,7 +142,9 @@ public class ShootObj : MonoBehaviour
     {
         YieldDestroy();
 
-        if (target == null)
+        bool isParabola = atkWallAttackMode == E_AtkWallAttackMode.Parabola;
+
+        if (target == null && !isParabola)
         {
             if ((attackType & E_AtkWallAttackType.Penetration) != 0)
             { }
@@ -146,38 +154,36 @@ public class ShootObj : MonoBehaviour
                 return;
             }
         }
-            
-        
+
         Move();
 
-        if (target!= null && (!target.gameObject.activeSelf || target.CurrentHp <= 0))
+        if (!isParabola && target != null && (!target.gameObject.activeSelf || target.CurrentHp <= 0))
         {
             PoolMgr.Instance().OnDisable(this.gameObject);
         }
-
     }
 
     private void YieldDestroy()
     {
         switch (atkWallAttackMode)
         {
-            //Èç¹ûÊÇÒÔ×ÔÉíÎªµ¥Î»
+            //å¦‚æœæ˜¯ä»¥è‡ªèº«ä¸ºå•ä½
             case E_AtkWallAttackMode.SelfUnit:
                 radiusOutlineDestroy();
                 return;
         }
-        //»òÕßÊÇ´©Í¸
+        //æˆ–è€…æ˜¯ç©¿é€
         if ((attackType & E_AtkWallAttackType.Penetration) != 0)
         {
             radiusOutlineDestroy();
         }
     }
     /// <summary>
-    /// ·¶Î§ÍâÒÆ³ı×ÔÉí
+    /// èŒƒå›´å¤–ç§»é™¤è‡ªèº«
     /// </summary>
     void radiusOutlineDestroy()
     {
-        atkRadius = ve + (this.transform.forward) * atkWall.AtkRadius;//±ØĞëÒª·ÅÕâÀï
+        atkRadius = ve + (this.transform.forward) * atkWall.AtkRadius;//å¿…é¡»è¦æ”¾è¿™é‡Œ
         if (Vector3.Distance(this.transform.position, atkRadius) <= 0.3f)
             PoolMgr.Instance().OnDisable(this.gameObject);
     }
@@ -193,7 +199,7 @@ public class ShootObj : MonoBehaviour
                     break;
                 }
 
-                //Ä¿±ê¹¥»÷Î»ÖÃ = Ä¿±êÎ»ÖÃ+Ä¿±ê×ÔÉíµÄÒ»°ë¸ß¶È
+                //ç›®æ ‡æ”»å‡»ä½ç½® = ç›®æ ‡ä½ç½®+ç›®æ ‡è‡ªèº«çš„ä¸€åŠé«˜åº¦
                 targetAtkPos = target.transform.position + Vector3.up * GetObjHeight(target.transform);
 
                 moveDirection = (targetAtkPos - this.transform.position).normalized;
@@ -202,34 +208,25 @@ public class ShootObj : MonoBehaviour
                 moveDirection = this.transform.forward;
                 break;
             case E_AtkWallAttackMode.Parabola:
+                // æŠ›ç‰©çº¿æŠ•æ·ç‰©å³ä½¿åŸç›®æ ‡é€”ä¸­æ­»äº¡æˆ–èµ°å¼€ï¼Œä¹Ÿè½åˆ°ç»ˆç‚¹å¹¶è§¦å‘èŒƒå›´ç»“ç®—
+                parabolaTimer += Time.deltaTime;
 
+                float t = Mathf.Clamp01(parabolaTimer / parabolaDuration);
 
-                if (target != null)
+                Vector3 currentPos = CalculateParabolaPosition(
+                    parabolaStartPos,
+                    parabolaEndPos,
+                    parabolaHeight,
+                    t
+                );
+
+                transform.position = currentPos;
+
+                if (t >= 1f)
                 {
-                    // ¸üĞÂÊ±¼ä
-                    parabolaTimer += Time.deltaTime;
-
-                    // ¼ÆËã²åÖµ±ÈÀı
-                    float t = Mathf.Clamp01(parabolaTimer / parabolaDuration);
-
-                    // Å×ÎïÏßÔË¶¯¹«Ê½
-                    Vector3 currentPos = CalculateParabolaPosition(
-                        parabolaStartPos,
-                        parabolaEndPos,
-                        parabolaHeight,
-                        t
-                    );
-
-                    // ¸üĞÂÎ»ÖÃ
-                    transform.position = currentPos;
-
-                    // µ½´ïÖÕµãºóÏú»Ù
-                    if (t >= 1f)
-                    {
-                        PoolMgr.Instance().OnDisable(this.gameObject);
-                    }
+                    OnParabolaLand();
+                    PoolMgr.Instance().OnDisable(this.gameObject);
                 }
-                
                 return;
 
         }
@@ -238,13 +235,13 @@ public class ShootObj : MonoBehaviour
     }
 
 
-    // Å×ÎïÏßÎ»ÖÃ¼ÆËã¹«Ê½
+    // æŠ›ç‰©çº¿ä½ç½®è®¡ç®—å…¬å¼
     private Vector3 CalculateParabolaPosition(Vector3 start, Vector3 end, float height, float t)
     {
-        // Ë®Æ½·½ÏòÏßĞÔ²åÖµ
+        // æ°´å¹³æ–¹å‘çº¿æ€§æ’å€¼
         Vector3 horizontalPos = Vector3.Lerp(start, end, t);
 
-        // ´¹Ö±·½ÏòÅ×ÎïÏß²åÖµ
+        // å‚ç›´æ–¹å‘æŠ›ç‰©çº¿æ’å€¼
         float yOffset = Mathf.Sin(t * Mathf.PI) * height;
 
         return new Vector3(
@@ -264,33 +261,75 @@ public class ShootObj : MonoBehaviour
             attackTypeList.Add(radiusAttackType);
     }
 
-    private void OnTriggerEnter(Collider other)
+    /// <summary>
+    /// æŠ›ç‰©çº¿åˆ°è¾¾è½ç‚¹ä½†æœªç›´æ¥æ’åˆ°ç›®æ ‡æ—¶ï¼Œåœ¨è½ç‚¹è§¦å‘èŒƒå›´æº…å°„ç»“ç®—
+    /// </summary>
+    private void OnParabolaLand()
     {
-        
+        if ((attackType & E_AtkWallAttackType.Radius) == 0 || atkWall == null)
+            return;
+
         SkillDamage(E_SkillTriggerType.OnBeforeHit);
 
         Collider[] collider = Physics.OverlapSphere(this.transform.position, radiusAtkRadius, 1 << LayerMask.NameToLayer("Monster"));
         radiusMonsterList = atkWall.FindMonsterOrAtkWall<Monster>(collider);
 
-        Monster monsterComp = other.GetComponentInParent<Monster>();
+        if (radiusMonsterList.Count > 0)
+        {
+            WatermelonPitcher wp = atkWall as WatermelonPitcher;
+            bool wasPowerfulMelon = wp != null && wp.isPowerfulMelon;
+            if (wasPowerfulMelon)
+            {
+                foreach (var item in radiusMonsterList)
+                    item.normalExtraDamage += 4f;
+            }
 
+            RadiusDamage();
+
+            if (hitAction != null)
+                hitAction.Invoke();
+
+            SkillDamage(E_SkillTriggerType.OnAfterHit);
+
+            if (wasPowerfulMelon)
+            {
+                wp.isPowerfulMelon = false;
+                foreach (var item in radiusMonsterList)
+                {
+                    item.normalExtraDamage -= 4f;
+                    item.ChangeDef(-item.CurrentDef, false, false);
+                }
+            }
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Monster monsterComp = other.GetComponentInParent<Monster>();
+        if (monsterComp == null || monsterComp.CurrentHp <= 0)
+            return;
+
+        SkillDamage(E_SkillTriggerType.OnBeforeHit);
+
+        Collider[] collider = Physics.OverlapSphere(this.transform.position, radiusAtkRadius, 1 << LayerMask.NameToLayer("Monster"));
+        radiusMonsterList = atkWall.FindMonsterOrAtkWall<Monster>(collider);
 
         WatermelonMark watermelonMask = null;
         if (atkWall is WatermelonPitcher)
         {
-            WatermelonPitcherBefore(watermelonMask, monsterComp);
+            WatermelonPitcherBefore(ref watermelonMask, monsterComp);
         }
 
 
 
-        foreach (var item in attackTypeList)
+        for (int i = 0; i < attackTypeList.Count; i++)
         {
-            item.Damage(this,monsterComp);
+            attackTypeList[i].Damage(this, monsterComp);
         }
         if(hitAction != null)
             hitAction.Invoke();
 
-        //¼¼ÄÜÉËº¦ÅĞ¶Ï
+        //æŠ€èƒ½ä¼¤å®³åˆ¤æ–­
         SkillDamage(E_SkillTriggerType.OnAfterHit);
         //Debug.Log(this.name +"---"+ target.CharacterName +"---" + target.CurrentHp);
 
@@ -300,16 +339,16 @@ public class ShootObj : MonoBehaviour
         }
     }
 
-    void WatermelonPitcherBefore(WatermelonMark watermelonMask, Monster monsterComp)
+    void WatermelonPitcherBefore(ref WatermelonMark watermelonMask, Monster monsterComp)
     {
         WatermelonPitcher wp = (atkWall as WatermelonPitcher);
 
-        //ÅĞ¶ÏÎ÷¹Ï±ê¼Ç
+        //åˆ¤æ–­è¥¿ç“œæ ‡è®°
         watermelonMask = monsterComp.GetComponent<WatermelonMark>();
         if (watermelonMask != null)
             monsterComp.normalExtraDamage += 0.5f;
 
-        //ÅĞ¶ÏÊÇ·ñÄ¾ÖÊ»¯µĞÈË
+        //åˆ¤æ–­æ˜¯å¦æœ¨è´¨åŒ–æ•Œäºº
         if (wp.isLignification)
         {
             monsterComp.ChangeMoveSpeed(-0.2f, true, true);
@@ -322,34 +361,38 @@ public class ShootObj : MonoBehaviour
 
         }
 
-        //ÅĞ¶ÏÊÇ·ñÊÇÇ¿Á¦¹Ï
+        //åˆ¤æ–­æ˜¯å¦æ˜¯å¼ºåŠ›ç“œ
         if (wp.isPowerfulMelon)
         {
             foreach (var item in radiusMonsterList)
             {
-                item.normalExtraDamage += 4;
+                if (item != monsterComp)
+                    item.normalExtraDamage += 4;
             }
             monsterComp.normalExtraDamage += 4f;
         }
     }
     void WatermelonPitcherAfter(WatermelonMark watermelonMask, Monster monsterComp)
     {
-        //ÅĞ¶ÏÎ÷¹Ï±ê¼Ç
+        //åˆ¤æ–­è¥¿ç“œæ ‡è®°
         if (watermelonMask != null)
             monsterComp.normalExtraDamage -= 0.5f;
 
-        //ÅĞ¶ÏÊÇ·ñÊÇÇ¿Á¦¹Ï
+        //åˆ¤æ–­æ˜¯å¦æ˜¯å¼ºåŠ›ç“œ
         if ((atkWall as WatermelonPitcher).isPowerfulMelon)
         {
             (atkWall as WatermelonPitcher).isPowerfulMelon = false;
             foreach (var item in radiusMonsterList)
             {
-                item.normalExtraDamage -= 4;
-                //²¢ÇÒ»¤¼×Çå0
-                item.ChangeDef(-item.CurrentDef, false, false);
+                if (item != monsterComp)
+                {
+                    item.normalExtraDamage -= 4;
+                    //å¹¶ä¸”æŠ¤ç”²æ¸…0
+                    item.ChangeDef(-item.CurrentDef, false, false);
+                }
             }
             monsterComp.normalExtraDamage -= 4f;
-            //²¢ÇÒ»¤¼×Çå0
+            //å¹¶ä¸”æŠ¤ç”²æ¸…0
             monsterComp.ChangeDef(-monsterComp.CurrentDef, false, false);
         }
     }
@@ -374,7 +417,7 @@ public class ShootObj : MonoBehaviour
         {
             target.ChangeHp(-atk, false, false, true,true, atkWall.defPenetration);
             MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + shootObjInfo.soundName);
-            //Èç¹û°üº¬´©Í¸£¬¾Í²»ÒÆ³ı.²»°üº¬¾ÍÒÆ³ı
+            //å¦‚æœåŒ…å«ç©¿é€ï¼Œå°±ä¸ç§»é™¤.ä¸åŒ…å«å°±ç§»é™¤
             if (((attackType & E_AtkWallAttackType.Penetration) != 0 && currentPenetrationNum <= penetrationNum) || (attackType & E_AtkWallAttackType.Catapult) != 0)
             {
                 currentPenetrationNum++;
@@ -386,17 +429,17 @@ public class ShootObj : MonoBehaviour
         else
             return;
 
-        //°üº¬ÁËÕâ¸ö¾Í·µ»Ø
+        //åŒ…å«äº†è¿™ä¸ªå°±è¿”å›
         if (singleMonsterList.Contains(monsterComp))
         {
             return;
         }
-        //Ã»ÓĞ°üº¬¾ÍÌí¼Ó
+        //æ²¡æœ‰åŒ…å«å°±æ·»åŠ 
         if (!singleMonsterList.Contains(monsterComp))
             singleMonsterList.Add(monsterComp);
 
 
-        //Èç¹û»áµ¯Éä£¬¾Í½øÈëµ¯Éä
+        //å¦‚æœä¼šå¼¹å°„ï¼Œå°±è¿›å…¥å¼¹å°„
         if ((attackType & E_AtkWallAttackType.Catapult) != 0)
         {
             CatapultDamage();
@@ -406,39 +449,39 @@ public class ShootObj : MonoBehaviour
         }
    
 
-        //ËùÓĞÊÜÉË¹ÖÎïÁĞ±íÌí¼Ó
+        //æ‰€æœ‰å—ä¼¤æ€ªç‰©åˆ—è¡¨æ·»åŠ 
         allHitMonsterList.Add(monsterComp);
 
-        //·¶Î§ÉËº¦µÄ
+        //èŒƒå›´ä¼¤å®³çš„
         if (radiusMonsterList.Contains(monsterComp))
             radiusMonsterList.Remove(monsterComp);
     }
 
     /// <summary>
-    /// ·¶Î§ÉËº¦
+    /// èŒƒå›´ä¼¤å®³
     /// </summary>
     public void RadiusDamage()
     {
         foreach (Monster monster in radiusMonsterList)
         {
             if (singleMonsterList.Contains(monster))
-                return;
+                continue;
             radiusDamage = atk * (1- radiusAtkDamageCutDown) * (1+radiusAtkDamageUp);
-            //ÕâÀï·¶Î§ÉËº¦×îºÃÓÃÅäÖÃ
-            monster.ChangeHp(-radiusDamage, false,false,true,true, atkWall.defPenetration);//·¶Î§ÉËº¦
+            //è¿™é‡ŒèŒƒå›´ä¼¤å®³æœ€å¥½ç”¨é…ç½®
+            monster.ChangeHp(-radiusDamage, false,false,true,true, atkWall.defPenetration);//èŒƒå›´ä¼¤å®³
             MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + shootObjInfo.soundName);
-            //ËùÓĞÊÜÉË¹ÖÎïÁĞ±íÌí¼Ó
+            //æ‰€æœ‰å—ä¼¤æ€ªç‰©åˆ—è¡¨æ·»åŠ 
             allHitMonsterList.Add(monster);
         }
 
     }
     /// <summary>
-    /// µ¯Éä
+    /// å¼¹å°„
     /// </summary>
     /// <param name="monsterComp"></param>
     public void CatapultDamage()
     {
-        //µ¯Éä´ÎÊı
+        //å¼¹å°„æ¬¡æ•°
         if (isEnterCatapult)
         {
             if (currentCatapultNum+1 == catapultNum)
@@ -467,7 +510,7 @@ public class ShootObj : MonoBehaviour
 
 
     /// <summary>
-    /// ¹¥»÷Ö®ºó¸½´øµÄ¼¼ÄÜÄÚÈİ
+    /// æ”»å‡»ä¹‹åé™„å¸¦çš„æŠ€èƒ½å†…å®¹
     /// </summary>
     void SkillDamage(E_SkillTriggerType skillTriggerType)
     {
@@ -477,7 +520,7 @@ public class ShootObj : MonoBehaviour
             return;
         }
 
-        // Ã¿´ÎÃüÖĞÖ»°Ñ±¾ÂÖĞÂÔöÄ¿±ê½»¸ø¼¼ÄÜ£¬·ÀÖ¹´©Í¸Ê±ÖØ¸´×·¼ÓÉËº¦¡£
+        // æ¯æ¬¡å‘½ä¸­åªæŠŠæœ¬è½®æ–°å¢ç›®æ ‡äº¤ç»™æŠ€èƒ½ï¼Œé˜²æ­¢ç©¿é€æ—¶é‡å¤è¿½åŠ ä¼¤å®³ã€‚
         int startIndex = Mathf.Clamp(processedAfterHitCount, 0, allHitMonsterList.Count);
         List<Monster> newlyHitMonsters = allHitMonsterList.GetRange(
             startIndex,
@@ -489,7 +532,7 @@ public class ShootObj : MonoBehaviour
 
 
 
-    //µÃµ½ÎïÌå¸ß¶È
+    //å¾—åˆ°ç‰©ä½“é«˜åº¦
     float GetObjHeight(Transform obj)
     {
         Renderer renderer = obj.GetComponent<Renderer>();
@@ -499,7 +542,7 @@ public class ShootObj : MonoBehaviour
             return bounds.size.y / 2f;
         }
 
-        // Èç¹ûÓĞ×ÓÎïÌå£¬µİ¹é¼ÆËã
+        // å¦‚æœæœ‰å­ç‰©ä½“ï¼Œé€’å½’è®¡ç®—
         float halfHeight = 0f;
         foreach (Transform child in obj)
         {
@@ -515,6 +558,10 @@ public class ShootObj : MonoBehaviour
         singleMonsterList.Clear();
         allHitMonsterList.Clear();
         radiusMonsterList.Clear();
+        currentPenetrationNum = 0;
         currentCatapultNum = 0;
+        isEnterCatapult = false;
+        hitAction = null;
+        target = null;
     }
 }

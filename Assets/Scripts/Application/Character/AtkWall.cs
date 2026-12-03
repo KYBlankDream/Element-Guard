@@ -11,14 +11,14 @@ public class AtkWall : Character
 {
     private Wall wall;
 
-    E_CheckRadiusSelectMonster atkSelectMonsterType;//¹¥»÷¹ÖÎïÑ¡Ôñ·½Ê½
+    E_CheckRadiusSelectMonster atkSelectMonsterType;//æ”»å‡»æ€ªç‰©é€‰æ‹©æ–¹å¼
 
-    public Monster atkTarget;//¹¥»÷µÄ¹ÖÎïÄ¿±ê
+    public Monster atkTarget;//æ”»å‡»çš„æ€ªç‰©ç›®æ ‡
 
     public List<Monster> monsterList = new List<Monster>();
 
     /// <summary>
-    /// ¶ÁÈ¡µ±Ç°µÈ¼¶ÓëÔªËØÏÂÉúĞ§µÄ¹¥»÷±¶ÂÊ¼¼ÄÜ¡£
+    /// è¯»å–å½“å‰ç­‰çº§ä¸å…ƒç´ ä¸‹ç”Ÿæ•ˆçš„æ”»å‡»å€ç‡æŠ€èƒ½ã€‚
     /// </summary>
     public float GetAttackDamageMultiplier()
     {
@@ -45,12 +45,12 @@ public class AtkWall : Character
         return 1f;
     }
 
-    List<ShootObj> shootObjList = new List<ShootObj>();//×Óµ¯ÁĞ±í
-    public List<Transform> shootObjSpawnPosList = new List<Transform>();//·¢ÉäÎïÌåµÄ³õÊ¼Î»ÖÃ
+    List<ShootObj> shootObjList = new List<ShootObj>();//å­å¼¹åˆ—è¡¨
+    public List<Transform> shootObjSpawnPosList = new List<Transform>();//å‘å°„ç‰©ä½“çš„åˆå§‹ä½ç½®
 
-    bool isStartAtkYield;//ÊÇ·ñ¿ªÆô¹¥»÷Ğ­³Ì
+    bool isStartAtkYield;//æ˜¯å¦å¼€å¯æ”»å‡»åç¨‹
 
-    ShootObjInfo shootObjInfo;//×Óµ¯Êı¾İ
+    ShootObjInfo shootObjInfo;//å­å¼¹æ•°æ®
 
     public Wall Wall 
     { 
@@ -87,7 +87,7 @@ public class AtkWall : Character
             index++;
         }
         if (shootObjSpawnPosList.Count <= 0)
-            Debug.LogError(CharacterName + "²¢Ã»ÓĞÉèÖÃ³õÊ¼Î»ÖÃ");
+            Debug.LogError(CharacterName + "å¹¶æ²¡æœ‰è®¾ç½®åˆå§‹ä½ç½®");
     }
 
     public void GetWallComp()
@@ -114,7 +114,7 @@ public class AtkWall : Character
     {
         base.UpgradeLv(isOn);
 
-        //¸ü¸ÄÄ£ĞÍ
+        //æ›´æ”¹æ¨¡å‹
         StartCoroutine(CreateNewModel(isOn));
     }
 
@@ -127,44 +127,57 @@ public class AtkWall : Character
         monsterList =  FindMonsterOrAtkWall<Monster>(coll);
 
         if (monsterList.Count <= 0)
+        {
+            if (animator != null)
+                animator.ResetTrigger("Atk");
             return;
+        }
 
         SetAtkTarget();
 
 
         if (!isStartAtkYield)
         {
-            //¿ªÆôĞ­³Ì
+            //å¼€å¯åç¨‹
             StartCoroutine(YieldAtk());
         }
     }
 
     /// <summary>
-    /// ¼ì²â¹ÖÎïºÍ×Ô¼ºµÄ·¶Î§
+    /// æ£€æµ‹æ€ªç‰©å’Œè‡ªå·±çš„èŒƒå›´
     /// </summary>
     void CheckMonsterAndThisRadius()
     {
-        for (int i = 0; i < monsterList.Count; i++)
+        for (int i = monsterList.Count - 1; i >= 0; i--)
         {
-            if(Vector3.Distance(this.transform.position, monsterList[i].transform.position) > AtkRadius ||
-               monsterList[i].CurrentHp <= 0)
+            if (monsterList[i] == null ||
+                !monsterList[i].gameObject.activeSelf ||
+                Vector3.Distance(this.transform.position, monsterList[i].transform.position) > AtkRadius ||
+                monsterList[i].CurrentHp <= 0)
             {
-                monsterList.Remove(monsterList[i]);
-                atkTarget = null;
+                if (atkTarget == monsterList[i])
+                    atkTarget = null;
+                monsterList.RemoveAt(i);
             }
         }
     }
 
 
-    //Õâ¸ö¿ÉÄÜĞèÒªÒÆ¶¯µ½×Ó¼¯È¥·Ö±ğĞ´£¬Èç¹û×Óµ¯µÄÊı¾İ²»ÊÇĞòÁĞ»¯¶ÁÈ¡µÄ»°
+    //è¿™ä¸ªå¯èƒ½éœ€è¦ç§»åŠ¨åˆ°å­é›†å»åˆ†åˆ«å†™ï¼Œå¦‚æœå­å¼¹çš„æ•°æ®ä¸æ˜¯åºåˆ—åŒ–è¯»å–çš„è¯
     protected virtual IEnumerator YieldAtk()
     {
         isStartAtkYield = true;
 
-        while (monsterList.Count > 0)
+        while (true)
         {
+            CheckMonsterAndThisRadius();
+            if (monsterList.Count <= 0)
+                break;
 
-            //·¢ÉäËş¶ÔÓ¦µÄ×Óµ¯,²¢ÇÒ°Ñ¹¥»÷¶ÔÏó¸øËü
+            if (atkTarget == null || !atkTarget.gameObject.activeSelf || atkTarget.CurrentHp <= 0)
+                SetAtkTarget();
+
+            //å‘å°„å¡”å¯¹åº”çš„å­å¼¹,å¹¶ä¸”æŠŠæ”»å‡»å¯¹è±¡ç»™å®ƒ
             animator.speed = CurrentAtkSpeed;
             animator.SetTrigger("Atk");
 
@@ -173,11 +186,10 @@ public class AtkWall : Character
 
         }
         animator.speed = 1;
-        isStartAtkYield =false;
+        animator.ResetTrigger("Atk");
+        isStartAtkYield = false;
 
         atkTarget = null;
-        StopCoroutine(YieldAtk());
-
     }
 
     public virtual void AnimatorShoot()
@@ -205,7 +217,7 @@ public class AtkWall : Character
 
 
     /// <summary>
-    /// ·¢Éä
+    /// å‘å°„
     /// </summary>
     /// <param name="callBack"></param>
     public virtual void Shoot( UnityAction<GameObject> callBack = null)
@@ -214,15 +226,22 @@ public class AtkWall : Character
         {
             int index = i;
 
-            //·¢Éä¶ÔÏóÃû×Ö = µÈ¼¶ĞÅÏ¢ÖĞµÄ·¢Éä¶ÔÏóµÄ ×ÊÔ´Ãû×Ö
+            //å‘å°„å¯¹è±¡åå­— = ç­‰çº§ä¿¡æ¯ä¸­çš„å‘å°„å¯¹è±¡çš„ èµ„æºåå­—
             string shootObjName = lvInfo.shootObjInfo.resName;
 
-            //·¢Éä¶ÔÏóµÄÊı¾İ = ¸ù¾İµÈ¼¶ÖĞµÄ·¢Éä¶ÔÏóµÄ×ÊÔ´Ãû×Ö µÃµ½·¢Éä¶ÔÏóÊı¾İ
+            //å‘å°„å¯¹è±¡çš„æ•°æ® = æ ¹æ®ç­‰çº§ä¸­çš„å‘å°„å¯¹è±¡çš„èµ„æºåå­— å¾—åˆ°å‘å°„å¯¹è±¡æ•°æ®
             shootObjInfo = DataMgr.Instance().GetShootObjInfo(lvInfo.shootObjInfo.resName);
 
 
             PoolMgr.Instance().OnEnter(Consts.Res_ShootObj + shootObjName, (shootObj) =>
             {
+                if (atkTarget == null || !atkTarget.gameObject.activeSelf || atkTarget.CurrentHp <= 0)
+                {
+                    CheckMonsterAndThisRadius();
+                    if (monsterList.Count > 0)
+                        SetAtkTarget();
+                }
+
                 if (atkTarget == null)
                 {
                     PoolMgr.Instance().OnDisable(shootObj);
@@ -230,7 +249,7 @@ public class AtkWall : Character
                 }
 
                 if (shootObj == null)
-                    Debug.LogError(this.CharacterName + "²¢Ã»ÓĞ·¢ÉäµÄÎïÌå");
+                    Debug.LogError(this.CharacterName + "å¹¶æ²¡æœ‰å‘å°„çš„ç‰©ä½“");
                 else
                 {
                     ShootObj shootObjComp = shootObj.GetComponent<ShootObj>();
@@ -249,7 +268,7 @@ public class AtkWall : Character
     }
 
     /// <summary>
-    /// ÉèÖÃ¹¥»÷Ä¿±ê
+    /// è®¾ç½®æ”»å‡»ç›®æ ‡
     /// </summary>
     void SetAtkTarget()
     {
@@ -268,11 +287,11 @@ public class AtkWall : Character
 
         switch (itemInfo.atkWallAttackMode)
         {
-            //Èç¹ûÊÇÖ±Ïß»òÅ×ÎïÏß
+            //å¦‚æœæ˜¯ç›´çº¿æˆ–æŠ›ç‰©çº¿
             case E_AtkWallAttackMode.StraightLine:
             case E_AtkWallAttackMode.Parabola:
 
-                //ÄÇÃ´¾ÍµÃµ½¹¥»÷·½Ïò£¬È»ºóĞı×ª×ÔÉí
+                //é‚£ä¹ˆå°±å¾—åˆ°æ”»å‡»æ–¹å‘ï¼Œç„¶åæ—‹è½¬è‡ªèº«
                 Vector3 direction = atkTarget.transform.position - this.transform.position;
                 this.transform.rotation = Quaternion.LookRotation(direction + Vector3.up);
 
@@ -283,7 +302,7 @@ public class AtkWall : Character
     }
 
     /// <summary>
-    /// ×î½üµÄÄ¿±ê
+    /// æœ€è¿‘çš„ç›®æ ‡
     /// </summary>
     void AtkLatest()
     {
@@ -300,7 +319,7 @@ public class AtkWall : Character
     }
 
     /// <summary>
-    /// ÑªÁ¿×îÉÙµÄÄ¿±ê
+    /// è¡€é‡æœ€å°‘çš„ç›®æ ‡
     /// </summary>
     void AtkLeastHp()
     {
@@ -324,13 +343,13 @@ public class AtkWall : Character
 
         if(isChangeModel)
         {
-            //¸ü¸ÄÄ£ĞÍ
+            //æ›´æ”¹æ¨¡å‹
             StartCoroutine(CreateNewModel());  
         }
     }
 
     /// <summary>
-    /// ´´½¨ĞÂÄ£ĞÍ
+    /// åˆ›å»ºæ–°æ¨¡å‹
     /// </summary>
     IEnumerator CreateNewModel(bool isOn = true)
     {
