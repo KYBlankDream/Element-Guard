@@ -14,51 +14,54 @@ public abstract class Monster : Character
     public CellVector cellPos;
     Vector3 addYPos;
 
-    public int currentIndex;//µ±Ç°¸ñ×ÓµÄË÷ÒıÖµ
-    public Cell currentCell;//µ±Ç°¸ñ×Ó
-    public Cell nextCell;//ÏÂÒ»¸ö¸ñ×Ó
-    public List<Cell> newCellList;//ĞÂµÄ¸ñ×ÓÁĞ±í
+    public int currentIndex;//å½“å‰æ ¼å­çš„ç´¢å¼•å€¼
+    public Cell currentCell;//å½“å‰æ ¼å­
+    public Cell nextCell;//ä¸‹ä¸€ä¸ªæ ¼å­
+    public List<Cell> newCellList;//æ–°çš„æ ¼å­åˆ—è¡¨
 
-    public int entrance;//ÄÄ¸öÈë¿Ú
+    public int entrance;//å“ªä¸ªå…¥å£
 
-    public float Shield { get; set;}//»¤¶Ü
+    public float Shield { get; set;}//æŠ¤ç›¾
     Transform shieldObj;
 
-    protected bool isMoveing;//ÊÇ·ñÕıÔÚÒÆ¶¯
-    protected bool isAtking;//ÕıÔÚ¹¥»÷
-    protected bool isDeath;//ÊÇ·ñËÀÍö
+    protected bool isMoveing;//æ˜¯å¦æ­£åœ¨ç§»åŠ¨
+    protected bool isAtking;//æ­£åœ¨æ”»å‡»
+    protected bool isDeath;//æ˜¯å¦æ­»äº¡
 
 
     public Rigidbody rb;
-    public List<Transform> sonTranList;//ËùÓĞ×ÓÎïÌå
+    public List<Transform> sonTranList;//æ‰€æœ‰å­ç‰©ä½“
 
     protected List<Material[]> oldMaterialsList = new List<Material[]>();
 
 
-    //ÊÜÉËÒôĞ§
+    //å—ä¼¤éŸ³æ•ˆ
     protected string damageSoundName;
     protected int damageSoundNum;
-    //ËÀÍöÒôĞ§
+    //æ­»äº¡éŸ³æ•ˆ
     protected string deathSoundName;
     protected int deathSoundNum;
 
 
-    public bool isEntangle;//ÊÇ·ñ±»²øÈÆ
-    public bool isImmobilize;//ÊÇ·ñ±»¶¨Éí
-    public bool isStun;//ÊÇ·ñÑ£ÔÎ
+    public bool isEntangle;//æ˜¯å¦è¢«ç¼ ç»•
+    public bool isImmobilize;//æ˜¯å¦è¢«å®šèº«
+    public bool isStun;//æ˜¯å¦çœ©æ™•
 
-    public float hpLossStorage;//ÑªÁ¿ËğÊ§´æ´¢Öµ
+    public float hpLossStorage;//è¡€é‡æŸå¤±å­˜å‚¨å€¼
 
     protected float finalDamage;
 
 
-    List<Cell> atkCheckCellList = new List<Cell>();//¹¥»÷¼ì²â¸ñ×ÓÁĞ±í
+    List<Cell> atkCheckCellList = new List<Cell>();//æ”»å‡»æ£€æµ‹æ ¼å­åˆ—è¡¨
 
-    Character monsterTarget;//¹ÖÎïÄ¿±ê
-    Wall blockedTarget;//ÕÏ°­Ä¿±ê
+    Character monsterTarget;//æ€ªç‰©ç›®æ ‡
+    Wall blockedTarget;//éšœç¢ç›®æ ‡
 
 
-    public bool isCharm;//ÊÇ·ñ²ß·´
+    public bool isCharm;//æ˜¯å¦ç­–å
+
+    private bool hasMoveParam;
+    private bool hasAtkParam;
 
     public override void Start()
     {
@@ -81,12 +84,23 @@ public abstract class Monster : Character
             colls[i].isTrigger = true;
         }
         if(colls.Length == 0)
-            Debug.LogError(this.name + "Ã»ÓĞ°üº¬Åö×²Ìå");
+            Debug.LogError(this.name + "æ²¡æœ‰åŒ…å«ç¢°æ’ä½“");
 
 
-        shieldObj = this.transform.FindSon("»¤¶Ü");
+        shieldObj = this.transform.FindSon("æŠ¤ç›¾");
         if(shieldObj != null)
             shieldObj.gameObject.SetActive(false);
+
+        if (animator != null)
+        {
+            foreach (var p in animator.parameters)
+            {
+                if (p.name == "Move" && p.type == AnimatorControllerParameterType.Bool)
+                    hasMoveParam = true;
+                else if (p.name == "Atk" && p.type == AnimatorControllerParameterType.Bool)
+                    hasAtkParam = true;
+            }
+        }
     }
 
     public virtual void Update()
@@ -125,7 +139,7 @@ public abstract class Monster : Character
     public virtual void Move()
     {
 
-        //ÖĞ¼ä¿ÉÄÜ»áÓĞ×èµ²£¬²»ÒÆ¶¯£¬½øĞĞ¹¥»÷
+        //ä¸­é—´å¯èƒ½ä¼šæœ‰é˜»æŒ¡ï¼Œä¸ç§»åŠ¨ï¼Œè¿›è¡Œæ”»å‡»
         if(!IsCanMove || isAtking || isEntangle || isImmobilize || isStun || CurrentHp <= 0)
         {
             isMoveing = false;
@@ -135,7 +149,7 @@ public abstract class Monster : Character
         
         this.transform.position = Vector3.MoveTowards(this.transform.position, nextCell.cellPos.GetVector3() + addYPos, CurrentMoveSpeed * Time.deltaTime);
         isMoveing = true;
-        //Èç¹ûµ½´ïÏÂÒ»¸öµã£¬¾Í½Ó×ÅµÃµ½ÏÂÒ»¸öµã
+        //å¦‚æœåˆ°è¾¾ä¸‹ä¸€ä¸ªç‚¹ï¼Œå°±æ¥ç€å¾—åˆ°ä¸‹ä¸€ä¸ªç‚¹
         if (IsInNextCell())
         {
             currentIndex++;
@@ -148,18 +162,18 @@ public abstract class Monster : Character
         this.entrance = entrance;
     }
     /// <summary>
-    /// ĞèÒª³õÊ¼»¯µÄÊı¾İ
+    /// éœ€è¦åˆå§‹åŒ–çš„æ•°æ®
     /// </summary>
     public override void InitInfo()
     {
-        //Ôö¼Ó³¡ÉÏ¹ÖÎïÊıÁ¿
+        //å¢åŠ åœºä¸Šæ€ªç‰©æ•°é‡
         LevelMgr.Instance().ChangeMonsterNum(1);
 
         IsCanMove = true;
 
         CharacterName = this.name;
         this.monsterInfo = DataMgr.Instance().GetMonsterInfo(CharacterName);
-        //ÊôĞÔ
+        //å±æ€§
         MaxHp = monsterInfo.hp;
         CurrentHp = MaxHp;
 
@@ -187,10 +201,10 @@ public abstract class Monster : Character
 
         currentIndex = 0;
 
-        //µÃµ½×î¶ÌÂ·¾¶
+        //å¾—åˆ°æœ€çŸ­è·¯å¾„
         GetPath();
 
-        //ÉèÖÃ³öÉúÎ»ÖÃ
+        //è®¾ç½®å‡ºç”Ÿä½ç½®
         switch (monsterInfo.monsterType)
         {
             case E_MonsterType.Fly:
@@ -204,57 +218,57 @@ public abstract class Monster : Character
         }
         this.transform.position = newCellList[0].cellPos.GetVector3() + addYPos;
         currentCell = newCellList[0];
-        //ÉèÖÃÏÂÒ»¸öÒÆ¶¯µã
+        //è®¾ç½®ä¸‹ä¸€ä¸ªç§»åŠ¨ç‚¹
         SetNextVector();
     }
     public void GetPath()
     {
-        //Èç¹ûµ±Ç°¸ñ×Ó²»ÊÇ¿ÕµÄ
+        //å¦‚æœå½“å‰æ ¼å­ä¸æ˜¯ç©ºçš„
         if (currentCell != null && !isCharm)
         {
-            //¾ÍĞèÒªµÃµ½Ò»¸öĞÂµÄÂ·¾¶
+            //å°±éœ€è¦å¾—åˆ°ä¸€ä¸ªæ–°çš„è·¯å¾„
             newCellList = LevelMgr.Instance().GetShortesPath(currentCell);
             if(newCellList == null)
             {
-                Debug.Log("ÏûÊ§");
+                Debug.Log("æ¶ˆå¤±");
                 Death();
                 return;
             }    
 
             currentIndex = GetNewCurrentCellIndex();
 
-            //È»ºóÉèÖÃÏÂÒ»¸ö·½Ïò
+            //ç„¶åè®¾ç½®ä¸‹ä¸€ä¸ªæ–¹å‘
             SetNextVector();
         }    
     }
     public void GetPath(CellVector endPos)
     {
-        //Èç¹ûµ±Ç°¸ñ×Ó²»ÊÇ¿ÕµÄ
+        //å¦‚æœå½“å‰æ ¼å­ä¸æ˜¯ç©ºçš„
         if (currentCell != null && !isCharm)
         {
-            //¾ÍĞèÒªµÃµ½Ò»¸öĞÂµÄÂ·¾¶
+            //å°±éœ€è¦å¾—åˆ°ä¸€ä¸ªæ–°çš„è·¯å¾„
             newCellList = LevelMgr.Instance().GetShortesPath(currentCell, endPos);
             if (newCellList == null)
             {
-                Debug.Log("ÏûÊ§");
+                Debug.Log("æ¶ˆå¤±");
                 Death();
                 return;
             }
 
             currentIndex = GetNewCurrentCellIndex();
 
-            //È»ºóÉèÖÃÏÂÒ»¸ö·½Ïò
+            //ç„¶åè®¾ç½®ä¸‹ä¸€ä¸ªæ–¹å‘
             SetNextVector();
         }
     }
 
     /// <summary>
-    /// µÃµ½ĞÂµÄµ±Ç°¸ñ×ÓË÷Òı
+    /// å¾—åˆ°æ–°çš„å½“å‰æ ¼å­ç´¢å¼•
     /// </summary>
     /// <returns></returns>
     int GetNewCurrentCellIndex()
     {
-        //´ÓĞÂ¸ñ×ÓÁĞ±íÖĞÕÒµ½ ÊôÓÚµ±Ç°¸ñ×ÓµÄË÷Òı
+        //ä»æ–°æ ¼å­åˆ—è¡¨ä¸­æ‰¾åˆ° å±äºå½“å‰æ ¼å­çš„ç´¢å¼•
         for (int i = 0; i < newCellList.Count; i++)
         {
             if (newCellList[i].cellPos == currentCell.cellPos)
@@ -264,22 +278,22 @@ public abstract class Monster : Character
     }
     public Cell GetNextCell(int index)
     {
-        //Èç¹ûÏÂÒ»¸ö¸ñ×Ó³¬¹ıÁĞ±íÁË£¬¾ÍËµÃ÷µ½½áÊøµãÁË
-        if(index +1 >= newCellList.Count - 1)
+        //å¦‚æœä¸‹ä¸€ä¸ªæ ¼å­è¶…è¿‡åˆ—è¡¨äº†ï¼Œå°±è¯´æ˜åˆ°ç»“æŸç‚¹äº†
+        if (index + 1 >= newCellList.Count)
         {
-            //µ½´ïÖÕµã
+            //åˆ°è¾¾ç»ˆç‚¹
             ReachEnd();
-            EventEnterMgr.Instance().EventTrigger("¹ÖÎïµ½´ïÖÕµã");
+            EventEnterMgr.Instance().EventTrigger("æ€ªç‰©åˆ°è¾¾ç»ˆç‚¹");
             return null;
         }
-        //·µ»Øµ±Ç°¸ñ×ÓÁĞ±íÖĞµÄÏÂÒ»¸ö¸ñ×Ó
+        //è¿”å›å½“å‰æ ¼å­åˆ—è¡¨ä¸­çš„ä¸‹ä¸€ä¸ªæ ¼å­
         return newCellList[index +1];
     }
     protected void SetNextVector()
     {
         nextCell = GetNextCell(currentIndex);
 
-        //Èç¹ûµ½ÖÕµã
+        //å¦‚æœåˆ°ç»ˆç‚¹
         if (nextCell == null)
             return;
 
@@ -300,14 +314,14 @@ public abstract class Monster : Character
         RaycastHit hit;
         if ( Physics.Raycast(this.transform.position + Vector3.up, Vector3.down,out hit, 100, 1 << LayerMask.NameToLayer("Cell")))
         {
-            //Èç¹û¼ì²âµ½µÄ¸ñ×Ó²»ÊÇµ±Ç°µÄ¸ñ×ÓÁË£¬¾ÍÒÆ³ı¸ñ×ÓµÄ¹ÖÎï
+            //å¦‚æœæ£€æµ‹åˆ°çš„æ ¼å­ä¸æ˜¯å½“å‰çš„æ ¼å­äº†ï¼Œå°±ç§»é™¤æ ¼å­çš„æ€ªç‰©
             if (currentCell!= null && hit.transform.GetComponent<Cell>() != currentCell)
                 currentCell.RemoveMonster(this);
 
-            //È»ºóÉèÖÃµ±Ç°¸ñ×ÓÎªÏÖÔÚ¼ì²âµ½µÄ¸ñ×Ó
+            //ç„¶åè®¾ç½®å½“å‰æ ¼å­ä¸ºç°åœ¨æ£€æµ‹åˆ°çš„æ ¼å­
             currentCell = hit.transform.GetComponent<Cell>();
             currentCell.AddMonster(this);
-            //¸ñ×ÓÎ»ÖÃ = Åö×²µ½ÎïÌåµÄ¸ñ×ÓÎ»ÖÃ
+            //æ ¼å­ä½ç½® = ç¢°æ’åˆ°ç‰©ä½“çš„æ ¼å­ä½ç½®
             cellPos = currentCell.cellPos;
 
             if (cellPos == nextCell.cellPos && Vector3.Distance(this.transform.position,cellPos.GetVector3()+addYPos) <= 0.05f)
@@ -320,18 +334,22 @@ public abstract class Monster : Character
 
     public virtual void SetAnimtor()
     {
-        if(animator.GetBool("Move") != isMoveing)
+        if (animator == null)
+            return;
+        if (hasMoveParam && animator.GetBool("Move") != isMoveing)
             animator.SetBool("Move", isMoveing);
-        if(animator.GetBool("Atk") != isAtking)
+        if (hasAtkParam && animator.GetBool("Atk") != isAtking)
             animator.SetBool("Atk", isAtking);
     }
 
     /// <summary>
-    /// µ½´ïÖÕµã
+    /// åˆ°è¾¾ç»ˆç‚¹
     /// </summary>
     public void ReachEnd()
     {
-        //GameMgr.Instance().ChangeHp(-1);
+        LevelMgr.Instance().ChangeHp(-1);
+        if (buffHandler != null)
+            buffHandler.ClearBuff();
         PoolMgr.Instance().OnDisable(this.gameObject);
     }
 
@@ -346,18 +364,18 @@ public abstract class Monster : Character
         }
     }
     /// <summary>
-    /// ¸Ä±äÑªÁ¿
+    /// æ”¹å˜è¡€é‡
     /// </summary>
-    /// <param name="hp">ÉúÃüÖµ</param>
-    /// <param name="defPenetration">´©¼×°Ù·Ö±È</param>
-    /// <param name="shieldExtraDamage">»¤¶Ü¶îÍâÉËº¦(±¶ÂÊ)</param>
-    /// <param name="isPercentOrValue">°Ù·Ö±È»¹ÊÇ¾ßÌåÖµ</param>
-    /// <param name="isMaxOrCurrent">×î´ó»¹ÊÇµ±Ç°</param>
-    /// <param name="isTriggerAnimation">ÊÇ·ñ´¥·¢¶¯»­</param>
+    /// <param name="hp">ç”Ÿå‘½å€¼</param>
+    /// <param name="defPenetration">ç©¿ç”²ç™¾åˆ†æ¯”</param>
+    /// <param name="shieldExtraDamage">æŠ¤ç›¾é¢å¤–ä¼¤å®³(å€ç‡)</param>
+    /// <param name="isPercentOrValue">ç™¾åˆ†æ¯”è¿˜æ˜¯å…·ä½“å€¼</param>
+    /// <param name="isMaxOrCurrent">æœ€å¤§è¿˜æ˜¯å½“å‰</param>
+    /// <param name="isTriggerAnimation">æ˜¯å¦è§¦å‘åŠ¨ç”»</param>
     public override void ChangeHp(float hp, bool isPercentOrValue, bool isMaxOrCurrent, bool isTriggerAnimation,bool isHasSound = true,float defPenetration = 0,float shieldExtraDamage = 0)
     {
-        float damage = 0;//Ô­Ê¼ÉËº¦
-        //¸Ä±äÑªÁ¿
+        float damage = 0;//åŸå§‹ä¼¤å®³
+        //æ”¹å˜è¡€é‡
         if (isPercentOrValue)
         {
             if (isMaxOrCurrent)
@@ -376,7 +394,7 @@ public abstract class Monster : Character
         }
         if (damage > 0)
         {
-            // ÕıÖµ£ºÖÎÁÆ£¨Ö±½Ó¼ÓÉúÃüÖµ£¬²»ÊÜ»¤¼×Ó°Ïì£©
+            // æ­£å€¼ï¼šæ²»ç–—ï¼ˆç›´æ¥åŠ ç”Ÿå‘½å€¼ï¼Œä¸å—æŠ¤ç”²å½±å“ï¼‰
             CurrentHp = Mathf.Min(CurrentHp + damage, MaxHp);
             return;
         }
@@ -385,26 +403,26 @@ public abstract class Monster : Character
 
         damage *= (1 + normalExtraDamage);
 
-        // ¼ÆËã´©¼×ºóµÄ»¤¼×Öµ
+        // è®¡ç®—ç©¿ç”²åçš„æŠ¤ç”²å€¼
         float reducedDef = CurrentDef * (1 - defPenetration);
-        //ÉËº¦ - ´©¼×Ö®ºóµÄ»¤¼×Öµ  µÃµ½µÄ×îÖÕÖµ
+        //ä¼¤å®³ - ç©¿ç”²ä¹‹åçš„æŠ¤ç”²å€¼  å¾—åˆ°çš„æœ€ç»ˆå€¼
         finalDamage = Mathf.Max(1, damage -reducedDef);
 
-        //Èç¹û±»¶¨Éí£¬ÑªÁ¿ËğÊ§´æ´¢¾ÍÀÛ¼Æ
+        //å¦‚æœè¢«å®šèº«ï¼Œè¡€é‡æŸå¤±å­˜å‚¨å°±ç´¯è®¡
         if (isImmobilize)
             hpLossStorage += finalDamage;
 
 
-        //ÅĞ¶ÏÊÇ·ñÓĞ»¤¶Ü
+        //åˆ¤æ–­æ˜¯å¦æœ‰æŠ¤ç›¾
         if (Shield > 0)
         {
-            //»¤¶ÜÉËº¦ = ×îºóÉËº¦ * »¤¶Ü¶îÍâÉËº¦
+            //æŠ¤ç›¾ä¼¤å®³ = æœ€åä¼¤å®³ * æŠ¤ç›¾é¢å¤–ä¼¤å®³
             float shieldDamage = finalDamage * (1 + shieldExtraDamage);
 
-            //Èç¹û»¤¶ÜÉËº¦ >= »¤¶ÜÖµ
+            //å¦‚æœæŠ¤ç›¾ä¼¤å®³ >= æŠ¤ç›¾å€¼
             if (shieldDamage >= Shield)
             {
-                // »¤¶Ü±»´òÆÆ£¬Òç³öÉËº¦×÷ÓÃµ½ÉúÃüÖµ
+                // æŠ¤ç›¾è¢«æ‰“ç ´ï¼Œæº¢å‡ºä¼¤å®³ä½œç”¨åˆ°ç”Ÿå‘½å€¼
                 float overflowDamage = shieldDamage - Shield;
                 
                 CurrentHp -= overflowDamage;
@@ -413,25 +431,25 @@ public abstract class Monster : Character
         }
         else
         {
-            //Ã»ÓĞ»¤¶Ü£¬Ö±½Ó¿Û³ıÑª
+            //æ²¡æœ‰æŠ¤ç›¾ï¼Œç›´æ¥æ‰£é™¤è¡€
             CurrentHp -= finalDamage;
         }
 
-        //ÊÜÉË¶¯»­
+        //å—ä¼¤åŠ¨ç”»
         if(isTriggerAnimation)
         {
             ChangeMaterial(new Color(1, 120f / 255f, 120f / 255f),0.1f);
         }
 
-        //Èç¹ûÊÇÊÜÉË£¬²Å²¥·ÅÊÜÉËÒôĞ§
+        //å¦‚æœæ˜¯å—ä¼¤ï¼Œæ‰æ’­æ”¾å—ä¼¤éŸ³æ•ˆ
         if (isHasSound && hp < 0 && CurrentHp > 0)
         {
-            //ÊÜÉËÒôĞ§
+            //å—ä¼¤éŸ³æ•ˆ
             //MusicMgr.Instance().PlaySound("Monster/" + damageSoundName, damageSoundNum);
         }
 
 
-        //Èç¹ûÑªÁ¿Ğ¡ÓÚµÈÓÚ 0 ÄÇÃ´Ö´ĞĞ¹ÖÎïËÀÍöÊÂ¼ş
+        //å¦‚æœè¡€é‡å°äºç­‰äº 0 é‚£ä¹ˆæ‰§è¡Œæ€ªç‰©æ­»äº¡äº‹ä»¶
         if (CurrentHp <= 0)
             Death();
     }
@@ -444,7 +462,7 @@ public abstract class Monster : Character
 
     public override float ChangeAtkSpeed(float atkSpeed, bool isPercentOrValue, bool isMaxOrCurrent)
     {
-        Debug.LogError("²»ÄÜ½øÈëÕâÀï£¬Ğé·½·¨ÄÇÀïÒªÉ¾³ı");
+        Debug.LogError("ä¸èƒ½è¿›å…¥è¿™é‡Œï¼Œè™šæ–¹æ³•é‚£é‡Œè¦åˆ é™¤");
         return 0;
     }
 
@@ -518,7 +536,7 @@ public abstract class Monster : Character
             {
                 if(item.monsterList.Count > 0)
                 {
-                    //ËµÃ÷ÓĞ¹ÖÎï,²¢ÇÒÃ»ÓĞ±»²ß·´÷È»ó£¬ÄÇÃ´¾ÍÒªÍ£ÏÂ¹¥»÷
+                    //è¯´æ˜æœ‰æ€ªç‰©,å¹¶ä¸”æ²¡æœ‰è¢«ç­–åé­…æƒ‘ï¼Œé‚£ä¹ˆå°±è¦åœä¸‹æ”»å‡»
                     foreach (var monster in item.monsterList)
                     {
                         if (!monster.isCharm)
@@ -537,12 +555,12 @@ public abstract class Monster : Character
         }
         else
         {
-            //Óöµ½ÕÏ°­ÎïºÍ¹ÖÎï¶¼ĞèÒªÍ£ÏÂ¹¥»÷
+            //é‡åˆ°éšœç¢ç‰©å’Œæ€ªç‰©éƒ½éœ€è¦åœä¸‹æ”»å‡»
             foreach (var item in atkCheckCellList)
             {
                 if (item.monsterList.Count > 0)
                 {
-                    //ËµÃ÷ÓĞ¹ÖÎï£¬²¢ÇÒĞèÒªÅĞ¶ÏÊÇ·ñ±»²ß·´÷È»ó,Èç¹û±»÷È»ó£¬ÄÇÃ´¾ÍÒªÍ£ÏÂ¹¥»÷¹ÖÎï
+                    //è¯´æ˜æœ‰æ€ªç‰©ï¼Œå¹¶ä¸”éœ€è¦åˆ¤æ–­æ˜¯å¦è¢«ç­–åé­…æƒ‘,å¦‚æœè¢«é­…æƒ‘ï¼Œé‚£ä¹ˆå°±è¦åœä¸‹æ”»å‡»æ€ªç‰©
                     foreach (var monster in item.monsterList)
                     {
                         if (monster.isCharm)
@@ -596,14 +614,16 @@ public abstract class Monster : Character
     }
 
     /// <summary>
-    /// ¸ü»»²ÄÖÊ
+    /// æ›´æ¢æè´¨
     /// </summary>
     public void ChangeMaterial(Color color,float time)
     {
-        //¸ü»»²ÄÖÊ
+        bool needSaveOriginal = oldMaterialsList.Count == 0;
+        //æ›´æ¢æè´¨
         for (int i = 0; i < renderers.Length; i++)
         {
-            oldMaterialsList.Add(renderers[i].materials);
+            if (needSaveOriginal)
+                oldMaterialsList.Add(renderers[i].materials);
             Material[] materials = new Material[renderers[i].materials.Length];
 
             for (int j = 0; j < materials.Length; j++)
@@ -613,12 +633,12 @@ public abstract class Monster : Character
             }
             renderers[i].materials = materials;
         }
-        //»Ö¸´²ÄÖÊ
+        //æ¢å¤æè´¨
         StartCoroutine(YieldResetMaterial(time));
     }
 
     /// <summary>
-    /// ÊÜÉËÑÓ³Ù»Ö¸´²ÄÖÊ
+    /// å—ä¼¤å»¶è¿Ÿæ¢å¤æè´¨
     /// </summary>
     /// <returns></returns>
     IEnumerator YieldResetMaterial(float time)
@@ -637,7 +657,7 @@ public abstract class Monster : Character
     }
 
     /// <summary>
-    /// Ğè×Ó¼¯ÖØĞ´ËÀÍö
+    /// éœ€å­é›†é‡å†™æ­»äº¡
     /// </summary>
     public virtual void Death()
     {
@@ -649,16 +669,16 @@ public abstract class Monster : Character
         animator.SetTrigger("Death");
 
         int ran = Random.Range(0, 2);
-        //²¥·ÅËÀÍö¶¯»­
+        //æ’­æ”¾æ­»äº¡åŠ¨ç”»
         animator.SetFloat("DeathRandom", ran);
 
-        //ËÀÍöÒôĞ§
+        //æ­»äº¡éŸ³æ•ˆ
         MusicMgr.Instance().PlaySound("Monster/"+deathSoundName, deathSoundNum);
 
-        //ÏµÍ³+Ç®
+        //ç³»ç»Ÿ+é’±
         LevelMgr.Instance().ChangeMoney(SellMoney);
-        //³É¾Í
-        //µÈµÈ
+        //æˆå°±
+        //ç­‰ç­‰
 
         StartCoroutine(YieldDestroy());
     }
@@ -666,29 +686,45 @@ public abstract class Monster : Character
     public override void OnDisable()
     {
         base.OnDisable();
-        //ĞèÒªÖØÖÃµÄÊôĞÔ
+        //éœ€è¦é‡ç½®çš„å±æ€§
 
-        //¹ÖÎïËùÊôµÄ¸ñ×ÓÒÆ³ı×Ô¼º
-        currentCell.RemoveMonster(this);
+        //æ€ªç‰©æ‰€å±çš„æ ¼å­ç§»é™¤è‡ªå·±
+        if (currentCell != null)
+            currentCell.RemoveMonster(this);
 
-        //»Ö¸´²ÄÖÊ
+        //æ¢å¤æè´¨
         ResetMaterial();
-        //»Ö¸´²ã¼¶
+        //æ¢å¤å±‚çº§
         SetLayer(LayerMask.NameToLayer("Monster"));
 
-        //¶¯»­ÖØÖÃ
-        animator.Rebind();
-        //¹ÖÎïÊıÁ¿-1
+        //åŠ¨ç”»é‡ç½®
+        if (animator != null)
+            animator.Rebind();
+        //æ€ªç‰©æ•°é‡-1
         LevelMgr.Instance().ChangeMonsterNum(-1);
 
-        //²¥·ÅËÀÍöÌØĞ§
+        //æ’­æ”¾æ­»äº¡ç‰¹æ•ˆ
         DeathEffect();
 
-        //Çå³ıÔªËØ
+        //æ¸…é™¤å…ƒç´ 
         ClearElement();
 
         MonsterMgr.Instance().RemoveMonster(this);
 
+        // é‡ç½®æŠ¤ç›¾ä¸æ‰€æœ‰å¼‚å¸¸çŠ¶æ€ï¼Œé˜²æ­¢å¯¹è±¡æ± å¤ç”¨æ—¶ä¸²å°
+        Shield = 0;
+        if (shieldObj != null)
+            shieldObj.gameObject.SetActive(false);
+        isCharm = false;
+        isStun = false;
+        isEntangle = false;
+        isImmobilize = false;
+        isAtking = false;
+        isMoveing = false;
+        normalExtraDamage = 0;
+        hpLossStorage = 0;
+        blockedTarget = null;
+        monsterTarget = null;
         isDeath = false;
     }
 
@@ -713,20 +749,20 @@ public abstract class Monster : Character
     {
         yield return new WaitForSeconds(2);
 
-        //ÏÈ°ÑbuffÒÆ³ı£¬·ñÔòBuffÔÚ»Ø¹é¶ÔÏó³ØÊ±»á±¨´í
+        //å…ˆæŠŠbuffç§»é™¤ï¼Œå¦åˆ™Buffåœ¨å›å½’å¯¹è±¡æ± æ—¶ä¼šæŠ¥é”™
         buffHandler.ClearBuff();
-        //Òş²Ø¸Ã¹ÖÎï
+        //éšè—è¯¥æ€ªç‰©
         PoolMgr.Instance().OnDisable(this.gameObject);
     }
 
 
     /// <summary>
-    /// ÒÆ¶¯Ê±Ç°·½ÊÇ·ñ¼ì²âµ½·½¿é
+    /// ç§»åŠ¨æ—¶å‰æ–¹æ˜¯å¦æ£€æµ‹åˆ°æ–¹å—
     /// </summary>
-    /// <param name="oneCheckDis">µÚÒ»¸ö·½¿é¼ì²âÎ»ÖÃ</param>
-    /// <param name="twoCheckDis">µÚ¶ş¸ö·½¿é¼ì²âÎ»ÖÃ£¬Õâ¸öÈç¹û¼ì²âµ½¾Í²»Ö´ĞĞ</param>
-    /// <param name="tran">¾ÍÊÇ×Ô¼ºµÄTransform</param>
-    /// <param name="callBack">ĞèÒªÎ¯ÍĞµÄÄÚÈİ</param>
+    /// <param name="oneCheckDis">ç¬¬ä¸€ä¸ªæ–¹å—æ£€æµ‹ä½ç½®</param>
+    /// <param name="twoCheckDis">ç¬¬äºŒä¸ªæ–¹å—æ£€æµ‹ä½ç½®ï¼Œè¿™ä¸ªå¦‚æœæ£€æµ‹åˆ°å°±ä¸æ‰§è¡Œ</param>
+    /// <param name="tran">å°±æ˜¯è‡ªå·±çš„Transform</param>
+    /// <param name="callBack">éœ€è¦å§”æ‰˜çš„å†…å®¹</param>
     public virtual void MoveRayCheckCube(float oneCheckDis,float twoCheckDis,Transform tran, UnityAction<Wall> callBack)
     {
         Ray ray;

@@ -87,6 +87,7 @@ public class GamePanel : UIBasePanel
     RaycastHit monsterCheckHit;
     Ray monsterCheckRay;
     public Monster monsterComp;//射线找到的怪物脚本
+    private Monster outlineMonsterComp;//当前悬停描边的怪物
     public bool isMonsterArea;//是否在怪物范围
 
     //
@@ -842,7 +843,10 @@ public class GamePanel : UIBasePanel
     void MonsterStatsRayCheck()
     {
         if (!isItemGiveUpdate && EventSystem.current.IsPointerOverGameObject())
+        {
+            ClearMonsterOutline();
             return;
+        }
 
         monsterComp = null;
         monsterCheckRay = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -863,6 +867,31 @@ public class GamePanel : UIBasePanel
         {
             isMonsterArea = false;
             SetMonsterStatsTip(false);
+        }
+
+        UpdateMonsterOutline(monsterComp);
+    }
+
+    private void UpdateMonsterOutline(Monster targetMonster)
+    {
+        if (outlineMonsterComp == targetMonster)
+            return;
+
+        if (outlineMonsterComp != null)
+            outlineMonsterComp.SetOutline(false, false);
+
+        outlineMonsterComp = targetMonster;
+
+        if (outlineMonsterComp != null)
+            outlineMonsterComp.SetOutline(true, false);
+    }
+
+    private void ClearMonsterOutline()
+    {
+        if (outlineMonsterComp != null)
+        {
+            outlineMonsterComp.SetOutline(false, false);
+            outlineMonsterComp = null;
         }
     }
 

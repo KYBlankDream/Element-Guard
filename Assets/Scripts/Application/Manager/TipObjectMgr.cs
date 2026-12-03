@@ -10,20 +10,20 @@ public class TipObjectMgr : Single<TipObjectMgr>
     List<List<Cell>> shortesPath;
 
     public bool isRed;
-    Dictionary<int, List<Rail>> railObjDic = new Dictionary<int, List<Rail>>();//Ìú¹ì¶ÔÏóÁĞ±í
+    Dictionary<int, List<Rail>> railObjDic = new Dictionary<int, List<Rail>>();//é“è½¨å¯¹è±¡åˆ—è¡¨
 
-    List<GameObject> redBarrierList = new List<GameObject>();//ÆÁÕÏ¶ÔÏóÁĞ±í
+    List<GameObject> redBarrierList = new List<GameObject>();//å±éšœå¯¹è±¡åˆ—è¡¨
 
-    List<GameObject> selectFrameList = new List<GameObject>();//Ñ¡Ôñ¿ò¶ÔÏóÁĞ±í
+    List<GameObject> selectFrameList = new List<GameObject>();//é€‰æ‹©æ¡†å¯¹è±¡åˆ—è¡¨
 
-    List<GameObject> bigSelectFrameList = new List<GameObject>();//´óÑ¡Ôñ¿ò¶ÔÏóÁĞ±í
+    List<GameObject> bigSelectFrameList = new List<GameObject>();//å¤§é€‰æ‹©æ¡†å¯¹è±¡åˆ—è¡¨
 
-    //¸ñ×Ó»î¶¯ÇøÓòµÄÃè±ß
+    //æ ¼å­æ´»åŠ¨åŒºåŸŸçš„æè¾¹
     Outline outline = new Outline();
 
-    #region Ìú¹ìÏß
+    #region é“è½¨çº¿
     /// <summary>
-    /// ĞĞ½øÂ·¾¶»­Ïß
+    /// è¡Œè¿›è·¯å¾„ç”»çº¿
     /// </summary>
     public void DrawPathLine()
     {
@@ -54,7 +54,7 @@ public class TipObjectMgr : Single<TipObjectMgr>
                 {
                     Vector3 cellPos = shortesPath[entranceIndex][j].cellPos.GetVector3();
 
-                    PoolMgr.Instance().OnEnter(Consts.Res_Tip + "Ìú¹ì", (obj) =>
+                    PoolMgr.Instance().OnEnter(Consts.Res_Tip + "é“è½¨", (obj) =>
                     {
                         obj.transform.position = cellPos + Vector3.up;
                         Rail railComp = obj.GetComponent<Rail>();
@@ -80,7 +80,7 @@ public class TipObjectMgr : Single<TipObjectMgr>
     
 
     /// <summary>
-    /// ÒÆ³ıÂ·¾¶µÄÏß
+    /// ç§»é™¤è·¯å¾„çš„çº¿
     /// </summary>
     public void RemovePathLine()
     {
@@ -108,7 +108,7 @@ public class TipObjectMgr : Single<TipObjectMgr>
     #endregion
 
     /// <summary>
-    /// ´´½¨¿ó³µ
+    /// åˆ›å»ºçŸ¿è½¦
     /// </summary>
     public void CreateMineCarAndSetPath()
     {
@@ -124,7 +124,7 @@ public class TipObjectMgr : Single<TipObjectMgr>
                 return;
 
             if (mineCarList.Count < shortesPath.Count)
-                mineCarList.Add(ResMgr.Instance().LoadRes<GameObject>(Consts.Res_Tip + "¿ó³µ"));
+                mineCarList.Add(ResMgr.Instance().LoadRes<GameObject>(Consts.Res_Tip + "çŸ¿è½¦"));
 
             Minecar comp = mineCarList[i].GetComponent<Minecar>();
             if (comp == null)
@@ -146,15 +146,15 @@ public class TipObjectMgr : Single<TipObjectMgr>
 
 
 
-    #region ÆÁÕÏ
+    #region å±éšœ
     /// <summary>
-    /// ´´½¨ÆÁÕÏ
+    /// åˆ›å»ºå±éšœ
     /// </summary>
     /// <param name="index"></param>
     public void CreateRedBarrier(GameObject previewObj, UnityAction<GameObject> callBack = null)
     {
-        //ÆÁÕÏ
-        PoolMgr.Instance().OnEnter(Consts.Res_Tip + "ÆÁÕÏ", (obj) =>
+        //å±éšœ
+        PoolMgr.Instance().OnEnter(Consts.Res_Tip + "å±éšœ", (obj) =>
         {
             obj.transform.position = previewObj.transform.position;
             previewObj.SetActive(false);
@@ -165,18 +165,18 @@ public class TipObjectMgr : Single<TipObjectMgr>
 
     }
     /// <summary>
-    /// ÒÆ³ıÆÁÕÏ
+    /// ç§»é™¤å±éšœ
     /// </summary>
     public void RemoveRedBarrier(List<GameObject> previewObjList)
     {
-        //ÆÁÕÏµÄÒş²Ø
+        //å±éšœçš„éšè—
         for (int i = 0; i < redBarrierList.Count; i++)
         {
             PoolMgr.Instance().OnDisable(redBarrierList[i]);
         }
         redBarrierList.Clear();
 
-        //Ô¤ÀÀ¶ÔÏóµÄÏÔÊ¾
+        //é¢„è§ˆå¯¹è±¡çš„æ˜¾ç¤º
         for (int i = 0; i < previewObjList.Count; i++)
         {
             if (!previewObjList[i].activeSelf)
@@ -186,32 +186,34 @@ public class TipObjectMgr : Single<TipObjectMgr>
     #endregion
 
     /// <summary>
-    /// ´´½¨¸ñ×ÓÎª»î¶¯ÇøÓòµÄÃè±ß
+    /// åˆ›å»ºæ ¼å­ä¸ºæ´»åŠ¨åŒºåŸŸçš„æè¾¹ï¼ˆæ”¹ä¸ºåªç”»æ•´ç‰‡å¯æ”¾ç½®åŒºåŸŸçš„æœ€å¤–åœˆå¤§è¾¹æ¡†ï¼‰
     /// </summary>
     public void IsShowCellActiveAreaOutline(bool isOn)
     {
-        outline.SetTopOutline(isOn);
+        ActiveAreaBorder.SetVisible(isOn);
+        // åŸé€æ ¼é¡¶éƒ¨æè¾¹ä¿ç•™å¤‡ç”¨ï¼šoutline.SetTopOutline(isOn);
     }
     /// <summary>
-    /// Çå¿ÕÃè±ß²ÄÖÊ£¬±ÜÃâÎÆÀí¶Ô²»ÉÏ£¬³öÏÖ´íÎó
+    /// æ¸…ç©ºæè¾¹æè´¨ï¼Œé¿å…çº¹ç†å¯¹ä¸ä¸Šï¼Œå‡ºç°é”™è¯¯
     /// </summary>
     public void ClearOutlineMaterial()
     {
+        ActiveAreaBorder.Clear();
         outline.ClearMaterial();
     }
 
 
 
 
-    #region Ñ¡Ôñ¿ò
+    #region é€‰æ‹©æ¡†
     /// <summary>
-    /// ´´½¨Ñ¡Ôñ¿ò
+    /// åˆ›å»ºé€‰æ‹©æ¡†
     /// </summary>
     /// <param name="callBack"></param>
     public void CreateSelectFrame(UnityAction<GameObject> callBack = null)
     {
-        //´´½¨Ñ¡Ôñ¿ò
-        PoolMgr.Instance().OnEnter(Consts.Res_Tip + "Ñ¡Ôñ¿ò", (obj) =>
+        //åˆ›å»ºé€‰æ‹©æ¡†
+        PoolMgr.Instance().OnEnter(Consts.Res_Tip + "é€‰æ‹©æ¡†", (obj) =>
         {
             selectFrameList.Add(obj);
             callBack?.Invoke(obj);
@@ -219,17 +221,17 @@ public class TipObjectMgr : Single<TipObjectMgr>
     }
 
     /// <summary>
-    /// ÒÆ³ıÑ¡Ôñ¿ò
+    /// ç§»é™¤é€‰æ‹©æ¡†
     /// </summary>
     public void RemoveSelectFrame()
     {
 
-        //Èç¹ûÑ¡Ôñ¿òÁĞ±íÖĞÓĞ£¬²Å½øĞĞÒÆ³ıÑ¡Ôñ¿ò
+        //å¦‚æœé€‰æ‹©æ¡†åˆ—è¡¨ä¸­æœ‰ï¼Œæ‰è¿›è¡Œç§»é™¤é€‰æ‹©æ¡†
         if (selectFrameList.Count > 0)
         {
             for (int i = 0; i < selectFrameList.Count; i++)
             {
-                //ÒÆ³ıÑ¡Ôñ¿ò
+                //ç§»é™¤é€‰æ‹©æ¡†
                 PoolMgr.Instance().OnDisable(selectFrameList[i]);
             }
             selectFrameList.Clear();
@@ -239,7 +241,7 @@ public class TipObjectMgr : Single<TipObjectMgr>
 
     public void CreateBigSelectFrame(Vector3 pos,UnityAction<GameObject> callBack = null)
     {
-        PoolMgr.Instance().OnEnter(Consts.Res_Tip + "´óÑ¡Ôñ¿ò", (obj) =>
+        PoolMgr.Instance().OnEnter(Consts.Res_Tip + "å¤§é€‰æ‹©æ¡†", (obj) =>
         {
             obj.transform.position = pos;
             if(!bigSelectFrameList.Contains(obj))
