@@ -140,10 +140,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -557,10 +557,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -795,10 +795,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -1240,10 +1240,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -1327,10 +1327,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -1516,10 +1516,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -1603,10 +1603,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -1790,10 +1790,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -1877,10 +1877,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -2143,10 +2143,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
@@ -2409,10 +2409,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: Local Emissive Light
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.32, b: 0.07, a: 1}
-  dayIntensity: 2
-  nightIntensity: 5.5
-  lightRange: 8
+  lightColor: {r: 1, g: 0.72, b: 0.38, a: 1}
+  dayIntensity: 0.35
+  nightIntensity: 1.1
+  lightRange: 5.5
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08

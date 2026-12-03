@@ -100,10 +100,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e6d0c75e2f48cdbb8b491b2f83a961, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lightColor: {r: 1, g: 0.45, b: 0.12, a: 1}
-  dayIntensity: 0.45
-  nightIntensity: 1.4
-  lightRange: 4
+  lightColor: {r: 0.72, g: 0.95, b: 1, a: 1}
+  dayIntensity: 0.5
+  nightIntensity: 2.2
+  lightRange: 6
   shadowStrength: 0
   flicker: 1
   flickerAmount: 0.08
