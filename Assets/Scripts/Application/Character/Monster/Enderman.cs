@@ -6,24 +6,24 @@ using UnityEngine;
 
 public class Enderman : Monster
 {
-    Vector3 cubePos;//°áÔË·½¿éÎ»ÖÃ
+    Vector3 cubePos;//æ¬è¿æ–¹å—ä½ç½®
 
     List<Transform> newSonTranList;
 
-    bool isInCarryCube;//ÊÇ·ñÕıÔÚ°áÔË·½¿é
+    bool isInCarryCube;//æ˜¯å¦æ­£åœ¨æ¬è¿æ–¹å—
 
-    List<GameObject> objList;//¶àÓàµÄ×ÓÎïÌåÁĞ±í
+    List<GameObject> objList;//å¤šä½™çš„å­ç‰©ä½“åˆ—è¡¨
 
-    float damageValue;//ÉËº¦ÖµÈç¹ûµ½Õâ¸ö³Ì¶È£¬ÄÇÃ´¾Í´¥·¢Ë²ÒÆ¼¼ÄÜ
-    float totalDamage ;//ÀÛ¼ÆÊÜÉËÖµ
-    float totalDamageTime;//ÀÛ¼ÆÉËº¦µÄÊ±¼ä
-    float totalDamageTimer;//ÀÛ¼ÆÊÜÉË¼ÆÊ±Æ÷
+    float damageValue;//ä¼¤å®³å€¼å¦‚æœåˆ°è¿™ä¸ªç¨‹åº¦ï¼Œé‚£ä¹ˆå°±è§¦å‘ç¬ç§»æŠ€èƒ½
+    float totalDamage ;//ç´¯è®¡å—ä¼¤å€¼
+    float totalDamageTime;//ç´¯è®¡ä¼¤å®³çš„æ—¶é—´
+    float totalDamageTimer;//ç´¯è®¡å—ä¼¤è®¡æ—¶å™¨
 
     public override void Awake()
     {
         base.Awake();
 
-        cubePos = this.transform.FindSon("·½¿éÎ»ÖÃ").localPosition;
+        cubePos = this.transform.FindSon("æ–¹å—ä½ç½®").localPosition;
     }
 
     public override void InitInfo()
@@ -32,6 +32,8 @@ public class Enderman : Monster
 
         damageValue = MaxHp * 0.4f;
         totalDamageTime = 5;
+        totalDamage = 0;
+        totalDamageTimer = 0;
     }
 
     public void FixedUpdate()
@@ -40,11 +42,14 @@ public class Enderman : Monster
         {
             if (newSonTranList == null || sonTranList == null)
                 return;
-            //½«ÄÃµ½µÄ²»ÊôÓÚÔ­±¾µÄÎïÌåÉ¾³ı
+            //å°†æ‹¿åˆ°çš„ä¸å±äºåŸæœ¬çš„ç‰©ä½“åˆ é™¤
             objList = CompareSonObjCount(newSonTranList, sonTranList);
 
             if (objList.Count <= 0)
+            {
+                isInCarryCube = false;
                 animator.SetBool("CarryCube", false);
+            }
         }
     }
 
@@ -77,7 +82,7 @@ public class Enderman : Monster
     }
 
     /// <summary>
-    /// °áÔË·½¿é
+    /// æ¬è¿æ–¹å—
     /// </summary>
     public void CarryCube()
     {
@@ -92,33 +97,40 @@ public class Enderman : Monster
 
             newSonTranList = this.transform.GetAllChild();
 
-            //ÖØĞÂÉèÖÃ¹ÖÎïÂ·Ïß
+            //é‡æ–°è®¾ç½®æ€ªç‰©è·¯çº¿
             MonsterGenerator.Instance().SetShortesPath();
 
         });
     }
 
     /// <summary>
-    /// ´«ËÍ
+    /// ä¼ é€
     /// </summary>
     public void TP()
     {
+        if (newCellList == null || newCellList.Count < 2)
+            return;
+
+        int targetIndex = Mathf.Min(currentIndex + 3, newCellList.Count - 2);
+        if (targetIndex <= currentIndex)
+            return;
+
         animator.SetTrigger("TP");
 
-        currentCell = GetNextCell(currentIndex + 3);
+        currentIndex = targetIndex;
+        currentCell = newCellList[currentIndex];
         if (currentCell != null)
         {
-            this.transform.position = new Vector3(currentCell.X,this.transform.position.y, currentCell.Z);
+            this.transform.position = new Vector3(currentCell.X, this.transform.position.y, currentCell.Z);
 
             GetPath();
 
-            MusicMgr.Instance().PlaySound("Monster/Ä©Ó°ÈËË²ÒÆ");
+            MusicMgr.Instance().PlaySound("Monster/æœ«å½±äººç¬ç§»");
         }
-
     }
 
     /// <summary>
-    /// ´´½¨TPÁ£×Ó
+    /// åˆ›å»ºTPç²’å­
     /// </summary>
     public void CreateTPEffect()
     {
@@ -141,20 +153,22 @@ public class Enderman : Monster
         base.OnDisable();
 
         isInCarryCube = false;
+        totalDamage = 0;
+        totalDamageTimer = 0;
 
         RemoveNoNeedSon();
 
     }
 
     /// <summary>
-    /// ÒÆ³ı²»ĞèÒªµÄ×ÓÎïÌå
+    /// ç§»é™¤ä¸éœ€è¦çš„å­ç‰©ä½“
     /// </summary>
     private void RemoveNoNeedSon()
     {
         if (newSonTranList == null || sonTranList == null)
             return;
 
-        //½«ÄÃµ½µÄ²»ÊôÓÚÔ­±¾µÄÎïÌåÉ¾³ı
+        //å°†æ‹¿åˆ°çš„ä¸å±äºåŸæœ¬çš„ç‰©ä½“åˆ é™¤
         List<GameObject> objList = CompareSonObjCount(newSonTranList, sonTranList);
 
         if (objList.Count <= 0)

@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class Pig : Monster
 {
-    bool sixtySix;//°Ù·ÖÖ®66
-    bool thirtyThree;//°Ù·ÖÖ®33
+    bool sixtySix;//ç™¾åˆ†ä¹‹66
+    bool thirtyThree;//ç™¾åˆ†ä¹‹33
 
-    bool isRecover;//ÕıÔÚ»Ö¸´
+    bool isRecover;//æ­£åœ¨æ¢å¤
 
     AudioSource source;
 
@@ -19,7 +19,7 @@ public class Pig : Monster
         {
             if (source!=null && !source.isPlaying)
             {
-                MusicMgr.Instance().ChangeSoundClip(this.source, "³Ô", 3);
+                MusicMgr.Instance().ChangeSoundClip(this.source, "åƒ", 3);
                 this.source.Play();
             }
 
@@ -33,7 +33,7 @@ public class Pig : Monster
 
     public override void ChangeHp(float hp, bool isPercentOrValue, bool isMaxOrCurrent, bool isTriggerAnimation, bool isHasSound = true, float defPenetration = 0, float shieldExtraDamage = 0)
     {
-        base.ChangeHp(hp, isPercentOrValue, isMaxOrCurrent, isTriggerAnimation, isHasSound);
+        base.ChangeHp(hp, isPercentOrValue, isMaxOrCurrent, isTriggerAnimation, isHasSound, defPenetration, shieldExtraDamage);
 
         if (!sixtySix && CurrentHp <= MaxHp * 0.66f)
         {
@@ -55,13 +55,13 @@ public class Pig : Monster
 
     public void Recover()
     {
-        //¿ªÆôĞ­³Ì
+        //å¼€å¯åç¨‹
         StartCoroutine(YieldMove());
 
         isRecover = true;
 
-        //²¥·Å³ÔµÄÒôĞ§
-        MusicMgr.Instance().PlaySound("³Ô", 3, (source) =>
+        //æ’­æ”¾åƒçš„éŸ³æ•ˆ
+        MusicMgr.Instance().PlaySound("åƒ", 3, (source) =>
         {
             this.source = source;
             MusicMgr.Instance().SetSoundNoPlayingRemove(false);
@@ -73,19 +73,19 @@ public class Pig : Monster
     IEnumerator YieldMove()
     {
         yield return new WaitForSeconds(2);
-        //¼ÓÑª
-        ChangeHp(-0.1f, true, true, false);
+        //åŠ è¡€
+        ChangeHp(0.1f, true, true, false);
 
-        //¶¯»­µÄ»Ö¸´±ä³Éfalse
+        //åŠ¨ç”»çš„æ¢å¤å˜æˆfalse
         animator.SetBool("Recover", false);
 
-        //Ã»ÓĞÕıÔÚ»Ö¸´
+        //æ²¡æœ‰æ­£åœ¨æ¢å¤
         isRecover = false;
-        //ÒÆ³ıÕâ¸ö³ÔµÄÒôĞ§
+        //ç§»é™¤è¿™ä¸ªåƒçš„éŸ³æ•ˆ
         MusicMgr.Instance().RemoveSound(source);
         MusicMgr.Instance().SetSoundNoPlayingRemove(true);
 
-        //¿ÉÒÔÒÆ¶¯
+        //å¯ä»¥ç§»åŠ¨
         if (this.CurrentHp >0)
             IsCanMove = true;
 

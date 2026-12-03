@@ -4,22 +4,25 @@ using UnityEngine;
 
 public class Cow : Monster
 {
-    float skillTime = 10;//¼¼ÄÜ´¥·¢¼ä¸ô
-    float timer;//¼ÆÊ±Æ÷
+    float skillTime = 10;//æŠ€èƒ½è§¦å‘é—´éš”
+    float timer;//è®¡æ—¶å™¨
 
-    float generatorShieldValue = 50;//Éú³É»¤¶ÜÖµ
+    float generatorShieldValue = 50;//ç”ŸæˆæŠ¤ç›¾å€¼
 
 
     public override void Update()
     {
         base.Update();
 
+        if (CurrentHp <= 0)
+            return;
+
         timer += Time.deltaTime;
 
         if(timer >= skillTime)
         {
             timer = 0;
-            //´¥·¢¼¼ÄÜ
+            //è§¦å‘æŠ€èƒ½
 
             Skill();
         }
@@ -33,5 +36,11 @@ public class Cow : Monster
     public void GeneratorShield()
     {
         ChangeShield(generatorShieldValue);
+    }
+
+    public override void OnDisable()
+    {
+        base.OnDisable();
+        timer = 0;
     }
 }

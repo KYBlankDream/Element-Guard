@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class Sheep : Monster
 {
-    protected bool isReleasedSkill;//ÊÇ·ñÊÍ·Å¹ý¼¼ÄÜ
+    protected bool isReleasedSkill;//æ˜¯å¦é‡Šæ”¾è¿‡æŠ€èƒ½
     public override void ChangeHp(float hp, bool isPercentOrValue, bool isMaxOrCurrent, bool isTriggerAnimation, bool isHasSound = true, float defPenetration = 0, float shieldExtraDamage = 0)
     {
         base.ChangeHp(hp, isPercentOrValue, isMaxOrCurrent, isTriggerAnimation, isHasSound, defPenetration, shieldExtraDamage);
@@ -24,16 +24,25 @@ public class Sheep : Monster
 
     public void Summon()
     {
-        //ÕÙ»½
-        string resPath = Consts.Res_Monster + "Ð¡Ñò";
+        //å¬å”¤
+        string resPath = Consts.Res_Monster + "å°ç¾Š";
 
         SpawnMgr.Instance().SpawnMonster(entrance, this.newCellList, resPath, (obj) =>
         {
-            if(!this.gameObject.activeSelf)
-                Destroy(obj);
+            if (!this.gameObject.activeSelf)
+            {
+                PoolMgr.Instance().OnDisable(obj);
+                return;
+            }
             SmallSheep smallSheep = obj.GetComponent<SmallSheep>();
 
             smallSheep.InitInfo(cellPos);
         });
+    }
+
+    public override void OnDisable()
+    {
+        base.OnDisable();
+        isReleasedSkill = false;
     }
 }

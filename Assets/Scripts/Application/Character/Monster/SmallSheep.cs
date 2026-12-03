@@ -6,8 +6,8 @@ public class SmallSheep : Sheep
 {
     public void InitInfo(CellVector pos)
     {
-        this.transform.position = pos.GetVector3();
-        isReleasedSkill = false;
+        this.transform.position = pos.GetVector3() + addYPos;
+        isReleasedSkill = true;
         currentCell = LevelMgr.Instance().GetCellByVector(pos);
         GetPath();
     }
