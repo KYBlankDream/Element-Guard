@@ -8,7 +8,7 @@ public class FetterMgr : Single<FetterMgr>
     public List<FetterInfo> fetterListDic = new List<FetterInfo>();
 
     /// <summary>
-    /// ÅĞ¶Ïî¿°íÊıÁ¿ÊÇ·ñÂú×ã
+    /// åˆ¤æ–­ç¾ç»Šæ•°é‡æ˜¯å¦æ»¡è¶³
     /// </summary>
     public void IsFetterNumSatisfy(E_ElementStats element)
     {
@@ -18,32 +18,44 @@ public class FetterMgr : Single<FetterMgr>
         string elementString = element.ToString();
         for (int i = 0; i < fetterListDic.Count; i++)
         {
-            //ÅĞ¶ÏÁĞ±íÖĞÕâ¸öË÷ÒıµÄ×ÖµäÊÇ·ñ°üº¬Õâ¸öÔªËØ
+            //åˆ¤æ–­åˆ—è¡¨ä¸­è¿™ä¸ªç´¢å¼•çš„å­—å…¸æ˜¯å¦åŒ…å«è¿™ä¸ªå…ƒç´ 
             if (fetterListDic[i].fetterDic.ContainsKey(elementString))
             {
                 if (fetterListDic[i].isActivate)
-                    return;
+                    continue;
 
                 string[] keys = fetterListDic[i].fetterDic.GetKeys();
+                bool isSatisfy = true;
 
                 for (int j = 0; j < keys.Length; j++)
                 {
                     E_ElementStats stats = Enum.Parse<E_ElementStats>(keys[j]);
                     int num = ElementMgr.Instance().GetElementNum(stats);
 
-                    //°üº¬²¢ÇÒËüµÄÊıÁ¿ÊÇ×ã¹»µÄ
+                    //åŒ…å«å¹¶ä¸”å®ƒçš„æ•°é‡æ˜¯è¶³å¤Ÿçš„
                     if (num < fetterListDic[i].fetterDic[keys[j]])
                     {
-                        Debug.Log("ÔªËØ²»×ã£¬î¿°íÎ´´ï³É");
-                        return;
+                        Debug.Log("å…ƒç´ ä¸è¶³ï¼Œç¾ç»Šæœªè¾¾æˆ");
+                        isSatisfy = false;
+                        break;
                     }
                 }
 
+                if (!isSatisfy)
+                    continue;
 
-                Debug.Log("ÔªËØ×ã¹»,î¿°í´ï³É");
-                EventEnterMgr.Instance().EventTrigger(fetterListDic[i].fetterName + "î¿°í");
-                fetterListDic[i].isActivate = true;//¼¤»î
+                Debug.Log("å…ƒç´ è¶³å¤Ÿ,ç¾ç»Šè¾¾æˆ");
+                EventEnterMgr.Instance().EventTrigger(fetterListDic[i].fetterName + "ç¾ç»Š");
+                fetterListDic[i].isActivate = true;//æ¿€æ´»
             }
+        }
+    }
+
+    public void ResetAllFetters()
+    {
+        for (int i = 0; i < fetterListDic.Count; i++)
+        {
+            fetterListDic[i].isActivate = false;
         }
     }
 }

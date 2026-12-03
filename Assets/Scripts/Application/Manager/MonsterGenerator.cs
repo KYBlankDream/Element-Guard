@@ -6,16 +6,16 @@ using UnityEngine;
 public class MonsterGenerator : SingleMono<MonsterGenerator>
 {
 
-    public List<CellVector> spawnPosList; //¹ÖÎïÉú³É¸ñ×Ó
+    public List<CellVector> spawnPosList; //æ€ªç‰©ç”Ÿæˆæ ¼å­
 
-    public Dictionary<string,int> alllWaveDic;//¹ÖÎïÉú³É²¨Êı
+    public Dictionary<string,int> alllWaveDic;//æ€ªç‰©ç”Ÿæˆæ³¢æ•°
 
-    //¹ÖÎïÃ¿²¨£¬Ã¿²¨ĞèÒª³öÏÖµÄ¹ÖÎï½øĞĞÏÈ½øÏÈ³ö[Èë¿Ú][²¨Êı]
+    //æ€ªç‰©æ¯æ³¢ï¼Œæ¯æ³¢éœ€è¦å‡ºç°çš„æ€ªç‰©è¿›è¡Œå…ˆè¿›å…ˆå‡º[å…¥å£][æ³¢æ•°]
     public Dictionary<int, Dictionary<int, Queue>> waveDic = new Dictionary<int, Dictionary<int, Queue>>();
 
-    public int firstWaveTime;//Ê×´Î²¨´Î³öÏÖÊ±¼ä
-    public int waveTime;//²¨´ÎÖ®¼ä¼ä¸ô
-    public int waveOneTime;//²¨´ÎÄÚ¹ÖÎï³öÏÖ¼ä¸ô
+    public int firstWaveTime;//é¦–æ¬¡æ³¢æ¬¡å‡ºç°æ—¶é—´
+    public int waveTime;//æ³¢æ¬¡ä¹‹é—´é—´éš”
+    public int waveOneTime;//æ³¢æ¬¡å†…æ€ªç‰©å‡ºç°é—´éš”
 
     public MonsterGeneratorInfo monsterGeneratorInfo;
 
@@ -29,36 +29,37 @@ public class MonsterGenerator : SingleMono<MonsterGenerator>
     public override void Awake()
     {
         base.Awake();
-        //»ñµÃ¹Ø¿¨µÄID£¬²¢ÇÒµÃµ½¹ÖÎïÉú³ÉÊı¾İ
+        //è·å¾—å…³å¡çš„IDï¼Œå¹¶ä¸”å¾—åˆ°æ€ªç‰©ç”Ÿæˆæ•°æ®
         levelId = LevelMgr.Instance().levelId;
         this.monsterGeneratorInfo = DataMgr.Instance().GetMonsterGeneratorInfo(levelId);
 
-        //Éú³ÉÎ»ÖÃµÄ¸ñ×Ó
+        //ç”Ÿæˆä½ç½®çš„æ ¼å­
         spawnPosList = LevelMgr.Instance().startPosList;
 
         SetShortesPath();
 
-        //×Ü²¨ÊıµÄ»ñÈ¡
+        //æ€»æ³¢æ•°çš„è·å–
         alllWaveDic = monsterGeneratorInfo.allWaveDic;
 
         for (int m = 1; m <= monsterGeneratorInfo.waveDic.Count; m++)
         {
-            //±éÀú±¾µØ´æ´¢µÄÊı¾İ
-            //ÕâÀï²»ÖªµÀ¶Ô·ñ
-            for (int i = 1; i <= int.Parse(monsterGeneratorInfo.waveDic[m.ToString()].Keys.Max()); i++)
+            //éå†æœ¬åœ°å­˜å‚¨çš„æ•°æ®
+            //è¿™é‡Œä¸çŸ¥é“å¯¹å¦
+            int maxWave = monsterGeneratorInfo.waveDic[m.ToString()].Keys.Max(k => int.Parse(k));
+            for (int i = 1; i <= maxWave; i++)
             {
-                //Èç¹û»¹Ã»ÓĞÕâ¸öÈë¿Ú£¬ÄÇÃ´¾ÍÌí¼ÓÕâ¸öÈë¿Ú
+                //å¦‚æœè¿˜æ²¡æœ‰è¿™ä¸ªå…¥å£ï¼Œé‚£ä¹ˆå°±æ·»åŠ è¿™ä¸ªå…¥å£
                 if (!waveDic.ContainsKey(m))
                     waveDic.Add(m, new Dictionary<int, Queue>());
-                //Èç¹ûÕâ¸öÈë¿Ú»¹Ã»ÓĞÕâ²¨£¬ÄÇÃ´¾ÍÌí¼ÓÕâ²¨
+                //å¦‚æœè¿™ä¸ªå…¥å£è¿˜æ²¡æœ‰è¿™æ³¢ï¼Œé‚£ä¹ˆå°±æ·»åŠ è¿™æ³¢
                 if (!waveDic[m].ContainsKey(i))
                     waveDic[m].Add(i, new Queue());
-                //Èç¹ûÕâ¸öÈë¿ÚÃ»ÓĞÕâ¸ö²¨Êı£¬ÄÇÃ´Ìø¹ıÕâ¸ö²¨Êı
+                //å¦‚æœè¿™ä¸ªå…¥å£æ²¡æœ‰è¿™ä¸ªæ³¢æ•°ï¼Œé‚£ä¹ˆè·³è¿‡è¿™ä¸ªæ³¢æ•°
                 if (!monsterGeneratorInfo.waveDic[m.ToString()].ContainsKey(i.ToString()))
                     continue;
                 for (int j = 0; j < monsterGeneratorInfo.waveDic[m.ToString()][i.ToString()].Count; j++)
                 {
-                    //´Ó¹ÖÎïÉú³ÉÊı¾İÖĞÈ¡³ö
+                    //ä»æ€ªç‰©ç”Ÿæˆæ•°æ®ä¸­å–å‡º
                     waveDic[m][i].Enqueue(monsterGeneratorInfo.waveDic[m.ToString()][i.ToString()][j]);
                 }
             }
@@ -66,34 +67,34 @@ public class MonsterGenerator : SingleMono<MonsterGenerator>
 
 
         
-        //¹ÖÎïÉú³ÉºÍ²¨ÊıÖ®¼äµÄ¸÷¸öÊ±¼ä»ñÈ¡
+        //æ€ªç‰©ç”Ÿæˆå’Œæ³¢æ•°ä¹‹é—´çš„å„ä¸ªæ—¶é—´è·å–
         firstWaveTime = monsterGeneratorInfo.firstWaveTime;
         waveTime = monsterGeneratorInfo.waveTime;
         waveOneTime = monsterGeneratorInfo.waveOneTime;
     }
 
     /// <summary>
-    /// ÉèÖÃ×î¶ÌÂ·¾¶
+    /// è®¾ç½®æœ€çŸ­è·¯å¾„
     /// </summary>
     public void SetShortesPath()
     {
-        //×î¶ÌÂ·¾¶
+        //æœ€çŸ­è·¯å¾„
         shortesPathList = LevelMgr.Instance().GetShortesPath();
 
         CurrentSceneMonsterResetPath();
     }
 
     /// <summary>
-    /// µ±Ç°³¡¾°ÖĞ¹ÖÎïÖØĞÂÉèÖÃÂ·¾¶
+    /// å½“å‰åœºæ™¯ä¸­æ€ªç‰©é‡æ–°è®¾ç½®è·¯å¾„
     /// </summary>
     public void CurrentSceneMonsterResetPath()
     {
-        //³¡ÉÏµÄ¹ÖÎï½øĞĞÖØĞÂÉèÖÃÂ·Ïß
-#warning ÕâÀïÈç¹û¹ÖÎïÊıÁ¿¶àµÄÇé¿öÏÂ£¬ĞèÒªÓÃµ½Ğ­³ÌÀ´»º½âÑ¹Á¦£¬ÒòÎªÕâÀïÊÇÕÒµÄËùÓĞ¹ÖÎï
-        //Èç¹û³¡¾°ÉÏÓĞ¹ÖÎïµÄÇé¿öÏÂ
+        //åœºä¸Šçš„æ€ªç‰©è¿›è¡Œé‡æ–°è®¾ç½®è·¯çº¿
+#warning è¿™é‡Œå¦‚æœæ€ªç‰©æ•°é‡å¤šçš„æƒ…å†µä¸‹ï¼Œéœ€è¦ç”¨åˆ°åç¨‹æ¥ç¼“è§£å‹åŠ›ï¼Œå› ä¸ºè¿™é‡Œæ˜¯æ‰¾çš„æ‰€æœ‰æ€ªç‰©
+        //å¦‚æœåœºæ™¯ä¸Šæœ‰æ€ªç‰©çš„æƒ…å†µä¸‹
         if (LevelMgr.Instance().CurrentMonsterNum > 0)
         {
-            //¹ÖÎïÖØĞÂÑ°ÕÒ×î¶ÌÂ·Ïß(¹ÖÎïÀàĞÍ£¬²»°üÀ¨·Ç»î¶¯¶ÔÏó£¬²»½øĞĞÅÅĞò)
+            //æ€ªç‰©é‡æ–°å¯»æ‰¾æœ€çŸ­è·¯çº¿(æ€ªç‰©ç±»å‹ï¼Œä¸åŒ…æ‹¬éæ´»åŠ¨å¯¹è±¡ï¼Œä¸è¿›è¡Œæ’åº)
             Monster[] monsterArray = FindObjectsByType<Monster>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             for (int i = 0; i < monsterArray.Length; i++)
             {
@@ -111,10 +112,10 @@ public class MonsterGenerator : SingleMono<MonsterGenerator>
         }
     }
 
-    int currentWave =1;//µ±Ç°²¨Êı
+    int currentWave =1;//å½“å‰æ³¢æ•°
 
     /// <summary>
-    /// ¿ªÊ¼Éú³É¹ÖÎï
+    /// å¼€å§‹ç”Ÿæˆæ€ªç‰©
     /// </summary>
     public void StartGenerator(int entrance,MonsterGeneratorTip tipComp,bool isPoint)
     {
@@ -125,42 +126,42 @@ public class MonsterGenerator : SingleMono<MonsterGenerator>
         {
             foreach (var tip in allTips)
             {
-                tip.ShowHide(false); // **Òş²ØËùÓĞ UI**
+                tip.ShowHide(false); // **éšè—æ‰€æœ‰ UI**
             }
         }
 
-        //ÓĞ¼¸¸öÈë¿Ú£¬¿ª¼¸¸öĞ­³Ì
+        //æœ‰å‡ ä¸ªå…¥å£ï¼Œå¼€å‡ ä¸ªåç¨‹
         StartCoroutine(SpawnWave(entrance, tipComp));
     }
 
     private IEnumerator SpawnWave(int entrance, MonsterGeneratorTip tipComp)
     {
 
-        // Èç¹ûÈë¿ÚµÄÕâ²¨ÓĞ¹ÖÎï
+        // å¦‚æœå…¥å£çš„è¿™æ³¢æœ‰æ€ªç‰©
         if (waveDic[entrance][currentWave].Count > 0)
         {
-            //µ±Õâ²¨¹ÖÎï²¨ÊıÖĞ»¹ÓĞÃ»³öÍêµÄ¹ÖÎï
+            //å½“è¿™æ³¢æ€ªç‰©æ³¢æ•°ä¸­è¿˜æœ‰æ²¡å‡ºå®Œçš„æ€ªç‰©
             while (true)
             {
-                //´Ó¸Ã²¨¹ÖÎïÖĞÄÃ³ö¹ÖÎï£¬ÏÈ½øÈ¥µÄÏÈ³öÀ´
+                //ä»è¯¥æ³¢æ€ªç‰©ä¸­æ‹¿å‡ºæ€ªç‰©ï¼Œå…ˆè¿›å»çš„å…ˆå‡ºæ¥
                 object monsterComp = waveDic[entrance][currentWave].Dequeue();
 
-                //Èç¹û¶ÓÁĞÖĞÊÇMonsterÊı¾İ£¬¾Í×ªÎªMonsterÊı¾İ²¢´´½¨
+                //å¦‚æœé˜Ÿåˆ—ä¸­æ˜¯Monsteræ•°æ®ï¼Œå°±è½¬ä¸ºMonsteræ•°æ®å¹¶åˆ›å»º
                 if (monsterComp is MonsterInfo)
                     SpawnMgr.Instance().SpawnMonster(entrance, shortesPathList[entrance - 1], Consts.Res_Monster + (monsterComp as MonsterInfo).resName);
 
                 if (waveDic[entrance][currentWave].Count <= 0)
                     break;
 
-                //ÑÓ³ÙÃ¿¸ö¹Ö³öÏÖÊ±¼ä
+                //å»¶è¿Ÿæ¯ä¸ªæ€ªå‡ºç°æ—¶é—´
                 yield return new WaitForSeconds(waveOneTime);
 
             }
 
-            //ÒÆ³ı¸ÃÈë¿ÚÒÑ¾­¼ÓÔØÍêµÄ¹ÖÎï²¨Êı
+            //ç§»é™¤è¯¥å…¥å£å·²ç»åŠ è½½å®Œçš„æ€ªç‰©æ³¢æ•°
             waveDic[entrance].Remove(currentWave);
 
-            //ÕâÀïÊÇÎªÁËÈ·±£²»Í¬Èë¿ÚµÄ ¹ÖÎïÊıÁ¿²»Í¬ µ¼ÖÂÊıÁ¿ÉÙµÄÈë¿ÚÌáÇ°½øĞĞÅĞ¶Ï
+            //è¿™é‡Œæ˜¯ä¸ºäº†ç¡®ä¿ä¸åŒå…¥å£çš„ æ€ªç‰©æ•°é‡ä¸åŒ å¯¼è‡´æ•°é‡å°‘çš„å…¥å£æå‰è¿›è¡Œåˆ¤æ–­
             for (int i = 1; i <= waveDic.Count; i++)
             {
                 while (true)

@@ -25,7 +25,7 @@ public class Item : PileUp,IPointerEnterHandler,IPointerExitHandler,IPointerUpHa
 
         rectTran = this.transform.GetComponent<RectTransform>();
 
-        this.tab = tab;//ÊôÓÚÄÄ¸öÒ³Ç©
+        this.tab = tab;//å±äºå“ªä¸ªé¡µç­¾
 
         if(parent != null)
             this.transform.SetParent(parent, false);
@@ -40,7 +40,7 @@ public class Item : PileUp,IPointerEnterHandler,IPointerExitHandler,IPointerUpHa
         box.isTrigger = true;
 
 
-        InitInfo(rect);//¸¸ÎïÌåµÄ³õÊ¼»¯
+        InitInfo(rect);//çˆ¶ç‰©ä½“çš„åˆå§‹åŒ–
 
 
     }
@@ -51,72 +51,57 @@ public class Item : PileUp,IPointerEnterHandler,IPointerExitHandler,IPointerUpHa
         panel.ChangeItemNameAndDescription(itemName, itemDescription);
         panel.ChangeItemMoney(needMoney);
         panel.blackBack.gameObject.SetActive(true);
-        EventEnterMgr.Instance().AddListener<E_InputName>("¼üÅÌÄ³¼ü°´ÏÂ", InputDown);
+        EventEnterMgr.Instance().AddListener<E_InputName>("é”®ç›˜æŸé”®æŒ‰ä¸‹", InputDown);
 
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         panel.blackBack.gameObject.SetActive(false);
-        EventEnterMgr.Instance().RemoveListener<E_InputName>("¼üÅÌÄ³¼ü°´ÏÂ", InputDown);
+        EventEnterMgr.Instance().RemoveListener<E_InputName>("é”®ç›˜æŸé”®æŒ‰ä¸‹", InputDown);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        //Èç¹ûÏµÍ³µÄÇ®²»×ãĞèÒªµÄÇ®
+        //å¦‚æœç³»ç»Ÿçš„é’±ä¸è¶³éœ€è¦çš„é’±
         if(LevelMgr.Instance().Money < needMoney)
         {
-            //ÌáÊ¾½ğÇ®²»×ã
-            Debug.LogWarning("½ğÇ®²»×ã");
+            //æç¤ºé‡‘é’±ä¸è¶³
+            Debug.LogWarning("é‡‘é’±ä¸è¶³");
             return;
         }
 
-        //Èç¹ûÊÇ¹ºÂòµÀ¾ß
-        if(tab == E_UITab.BuyItem)
+        // BuyItemï¼ˆé™·é˜±ç­‰ï¼‰æ”¹ä¸ºå±€å†…å·¦é”®ç›´æ¥è¿›å…¥æ”¾ç½®é¢„è§ˆï¼ŒçœŸæ­£æ”¾ç½®æ—¶åœ¨ WallCombination.SurePut ä¸­æ‰£é’±ï¼›èƒŒåŒ…é¡µç­¾ä¿ç•™ä¾›åç»­æ‰©å±•
+        if (itemInfo == null)
         {
-            if (itemInfo == null)
-                Debug.LogError("µ±Ç°Ã»ÓĞÕâ¸öµÀ¾ßµÄĞÅÏ¢");
-            if(BackPackMgr.Instance().GetItemInfo(id) == null)
-                itemInfo.currentNum = 0;
-            //ÄÇÃ´ÕâÀï¾ÍÊÇ¹ºÂò
-            BackPackMgr.Instance().AddItem(this);
-            LevelMgr.Instance().ChangeMoney(-needMoney);
+            WallCombinationMgr.Instance().CreatePreview(Consts.Res_PlaneAndBuild + tab.ToString() + "/" + itemName, E_WallCombinationType.ä¸€ä¸ªæ–¹å—, isBelongWall);
         }
         else
         {
-#warning ÏÖÔÚÊÇµÀ¾ßµÄÊı¾İ²¢²»ÍêÕû£¬Ğ´ÍêÕûÖ®ºóÕâ¸ö¿ÉÒÔÉ¾³ı
-            if(itemInfo == null)
+            switch (tab)
             {
-                WallCombinationMgr.Instance().CreatePreview(Consts.Res_PlaneAndBuild + tab.ToString() + "/" + itemName, E_WallCombinationType.Ò»¸ö·½¿é, isBelongWall);
+                case E_UITab.Element:
+                    GameObject obj = new GameObject(itemName);
+                    ElementItem elementComp = obj.AddComponent<ElementItem>();
+
+                    elementComp.InitInfo(this, image.sprite, (E_ElementStats)Enum.Parse(typeof(E_ElementStats), itemName));
+
+                    gamePanel.SetUpdatePreviewAndIsPaper(false, false);
+                    break;
+
+                default:
+                    WallCombinationMgr.Instance().CreatePreview(this, E_WallCombinationType.ä¸€ä¸ªæ–¹å—, isBelongWall);
+
+                    gamePanel.SetMouseUITip(true);
+
+                    //å¹¶ä¸”å¤„äºé¢„è§ˆçŠ¶æ€
+                    gamePanel.SetUpdatePreviewAndIsPaper(true, false);
+
+                    break;
             }
-            else
-            {
-                switch (tab)
-                {
-                    case E_UITab.Element:
-                        GameObject obj = new GameObject(itemName);
-                        ElementItem elementComp = obj.AddComponent<ElementItem>();
-
-                        elementComp.InitInfo(this,image.sprite, (E_ElementStats)Enum.Parse(typeof(E_ElementStats), itemName));
-
-                        gamePanel.SetUpdatePreviewAndIsPaper(false, false);
-                        break;
-
-                    default:
-                        WallCombinationMgr.Instance().CreatePreview(this, E_WallCombinationType.Ò»¸ö·½¿é, isBelongWall);
-
-                        gamePanel.SetMouseUITip(true);
-
-                        //²¢ÇÒ´¦ÓÚÔ¤ÀÀ×´Ì¬
-                        gamePanel.SetUpdatePreviewAndIsPaper(true,false);
-
-                        break;
-                }
-            }
-
-            UIMgr.Instance().HidePanel("ItemPanel");
-
         }
+
+        UIMgr.Instance().HidePanel("ItemPanel");
     }
     
 }

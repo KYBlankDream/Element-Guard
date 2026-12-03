@@ -134,8 +134,37 @@ public class ShootObj : MonoBehaviour
 
 
         this.transform.rotation = atkWall.transform.rotation;
+        moveDirection = this.transform.forward;
 
         ve = new Vector3(atkWall.transform.position.x, spawnPos.y, atkWall.transform.position.z);
+    }
+
+    /// <summary>
+    /// 当前目标死亡或失活时，尝试从发射塔射程内切换最近的存活目标
+    /// </summary>
+    private Monster FindFallbackTarget()
+    {
+        if (atkWall == null || atkWall.monsterList == null || atkWall.monsterList.Count == 0)
+            return null;
+
+        Monster best = null;
+        float bestDist = float.MaxValue;
+        for (int i = 0; i < atkWall.monsterList.Count; i++)
+        {
+            Monster m = atkWall.monsterList[i];
+            if (m == null || !m.gameObject.activeSelf || m.CurrentHp <= 0)
+                continue;
+            if (singleMonsterList.Contains(m))
+                continue;
+
+            float d = Vector3.Distance(this.transform.position, m.transform.position);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = m;
+            }
+        }
+        return best;
     }
 
     private void Update()
@@ -143,8 +172,23 @@ public class ShootObj : MonoBehaviour
         YieldDestroy();
 
         bool isParabola = atkWallAttackMode == E_AtkWallAttackMode.Parabola;
+        bool isStraightLine = atkWallAttackMode == E_AtkWallAttackMode.StraightLine;
 
-        if (target == null && !isParabola)
+        if (!isParabola && target != null && (!target.gameObject.activeSelf || target.CurrentHp <= 0))
+        {
+            if (isStraightLine)
+            {
+                // 直线子弹（如机枪射手连发）原目标死亡后不直接消失：优先切下一个存活目标，没有则沿原方向飞出射程
+                target = FindFallbackTarget();
+            }
+            else
+            {
+                PoolMgr.Instance().OnDisable(this.gameObject);
+                return;
+            }
+        }
+
+        if (target == null && !isParabola && !isStraightLine)
         {
             if ((attackType & E_AtkWallAttackType.Penetration) != 0)
             { }
@@ -157,9 +201,13 @@ public class ShootObj : MonoBehaviour
 
         Move();
 
-        if (!isParabola && target != null && (!target.gameObject.activeSelf || target.CurrentHp <= 0))
+        // 失去目标后沿原方向继续飞行的直线子弹，飞出射程外再回收
+        if (isStraightLine && target == null && atkWall != null)
         {
-            PoolMgr.Instance().OnDisable(this.gameObject);
+            if (Vector3.Distance(this.transform.position, ve) >= atkWall.AtkRadius + 1f)
+            {
+                PoolMgr.Instance().OnDisable(this.gameObject);
+            }
         }
     }
 
@@ -193,9 +241,10 @@ public class ShootObj : MonoBehaviour
         switch (atkWallAttackMode)
         {
             case E_AtkWallAttackMode.StraightLine:
-                if(target == null)
+                if (target == null)
                 {
-                    moveDirection = this.transform.forward;
+                    if (moveDirection == Vector3.zero)
+                        moveDirection = this.transform.forward;
                     break;
                 }
 
@@ -410,7 +459,8 @@ public class ShootObj : MonoBehaviour
                 break;
         }
 
-        if ((attackType & E_AtkWallAttackType.Penetration) != 0)
+        if ((attackType & E_AtkWallAttackType.Penetration) != 0 ||
+            (atkWallAttackMode == E_AtkWallAttackMode.StraightLine && target == null))
             target = monsterComp;
 
         if (target == monsterComp)

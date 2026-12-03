@@ -6,12 +6,12 @@ using UnityEngine.Events;
 
 public class Element : MonoBehaviour
 {
-    public List<E_ElementStats> elementStatsList = new List<E_ElementStats>();//元素列表
+    public List<E_ElementStats> elementStatsList = new List<E_ElementStats>();//鍏冪礌鍒楄〃
 
-    public Dictionary<E_ElementStats, ElementInfo> elementInfoDic = new Dictionary<E_ElementStats, ElementInfo>();//元素对应数据信息
+    public Dictionary<E_ElementStats, ElementInfo> elementInfoDic = new Dictionary<E_ElementStats, ElementInfo>();//鍏冪礌瀵瑰簲鏁版嵁淇℃伅
 
 
-    #region 元素
+    #region 鍏冪礌
 
 
     public bool IsHasElement()
@@ -29,7 +29,7 @@ public class Element : MonoBehaviour
     }
 
     /// <summary>
-    /// 添加元素
+    /// 娣诲姞鍏冪礌
     /// </summary>
     /// <param name="elementStats"></param>
     public void AddElement(E_ElementStats elementStats)
@@ -39,10 +39,7 @@ public class Element : MonoBehaviour
     }
     public void AddElement(E_ElementStats elementStats, ElementInfo elementInfo)
     {
-        if (elementInfoDic.ContainsKey(elementStats))
-        {
-            this.elementInfoDic[elementStats] = elementInfo;
-        }
+        this.elementInfoDic[elementStats] = elementInfo;
     }
 
     public List<E_ElementStats> GetElement()
@@ -51,20 +48,23 @@ public class Element : MonoBehaviour
     }
 
     /// <summary>
-    /// 移除元素
+    /// 绉婚櫎鍏冪礌
     /// </summary>
     /// <param name="elementStats"></param>
     public void RemoveElement(E_ElementStats elementStats)
     {
         if (elementStatsList.Contains(elementStats))
             elementStatsList.Remove(elementStats);
+        if (elementInfoDic.ContainsKey(elementStats))
+            elementInfoDic.Remove(elementStats);
     }
     /// <summary>
-    /// 清除元素
+    /// 娓呴櫎鍏冪礌
     /// </summary>
     public void ClearElement()
     {
         elementStatsList.Clear();
+        elementInfoDic.Clear();
     }
     #endregion
 

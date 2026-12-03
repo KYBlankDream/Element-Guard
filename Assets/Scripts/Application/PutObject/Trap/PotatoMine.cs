@@ -5,18 +5,18 @@ using UnityEngine;
 
 public class PotatoMine : Trap,I_Blast
 {
-    public float unearthedTime;//³öÍÁÊ±¼ä
-    bool isUnearthed;//ÊÇ·ñ³öÍÁ
-    float timer;//¼ÆÊ±Æ÷
+    public float unearthedTime;//å‡ºåœŸæ—¶é—´
+    bool isUnearthed;//æ˜¯å¦å‡ºåœŸ
+    float timer;//è®¡æ—¶å™¨
 
     public float BlastRadius { get; set; }
 
     public void Blast()
     {
-        //Éú³ÉÌØÐ§
+        //ç”Ÿæˆç‰¹æ•ˆ
         PoolMgr.Instance().OnEnter(Consts.Res_Effect_Blast, (obj) =>
         {
-            //»¹ÓÐÃ»ÓÐÅÐ¶ÏÉËº¦
+            //è¿˜æœ‰æ²¡æœ‰åˆ¤æ–­ä¼¤å®³
             Collider[] colliders = Physics.OverlapBox(this.transform.position, Vector3.one * BlastRadius, Quaternion.identity, 1 << LayerMask.NameToLayer("Monster"));
 
             List<Monster> monsterList = FindMonsterOrAtkWall<Monster>(colliders);
@@ -25,31 +25,44 @@ public class PotatoMine : Trap,I_Blast
                 monster.ChangeHp(-CurrentAtk, false, false, true);
             }
 
-            //ÌØÐ§
+            //ç‰¹æ•ˆ
             Effect effectComp = obj.transform.GetComponent<Effect>();
             if (effectComp == null)
                 effectComp = obj.transform.AddComponent<Effect>();
 
             effectComp.SetSpawnPos(this.transform.position + Vector3.up);
 
-            //²¥·ÅÒôÐ§
-            MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + "ÍÁ¶¹À×±¬Õ¨");
+            //æ’­æ”¾éŸ³æ•ˆ
+            MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + "åœŸè±†é›·çˆ†ç‚¸");
 
             Destroy(this.gameObject);
         });
     }
 
+    private bool isBlasting;
+
+    private void TryTriggerBlast(Collider other)
+    {
+        if (!isUnearthed || isBlasting)
+            return;
+
+        Monster monster = other.GetComponentInParent<Monster>();
+        if (!IsMonsterInTrapCell(monster))
+            return;
+
+        isBlasting = true;
+        BlastRadius = lvInfo.atkDis;
+        animator.SetTrigger("Blast");
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if(isUnearthed)
-        {
-            BlastRadius = lvInfo.atkDis;
-            animator.SetTrigger("Blast");
-        }
+        TryTriggerBlast(other);
     }
+
     private void OnTriggerStay(Collider other)
     {
-        
+        TryTriggerBlast(other);
     }
 
     private void Update()
@@ -61,7 +74,7 @@ public class PotatoMine : Trap,I_Blast
             {
                 animator.SetTrigger("Unearthed");
                 isUnearthed = true;
-                MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + "ÍÁ¶¹À×³öÍÁ");
+                MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + "åœŸè±†é›·å‡ºåœŸ");
             }
         }
     }

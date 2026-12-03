@@ -11,42 +11,42 @@ public class LevelMgr : Single<LevelMgr>
 
     Transform cameraTran;
 
-    public LevelInfo levelInfo;//¹Ø¿¨Êı¾İ
-    public int levelId;//¹Ø¿¨Ë÷Òı
+    public LevelInfo levelInfo;//å…³å¡æ•°æ®
+    public int levelId;//å…³å¡ç´¢å¼•
 
-    public Transform levelParent;//¹Ø¿¨¸¸ÎïÌå
-    public Transform cellParent;//¸ñ×Ó¸¸ÎïÌå
-    public Transform wallParent;//Ç½¸¸ÎïÌå
-    public Transform decorationParent;//×°ÊÎÎï¸¸ÎïÌå
-    public Transform heroParent;//Ó¢ĞÛ¸¸ÎïÌå
+    public Transform levelParent;//å…³å¡çˆ¶ç‰©ä½“
+    public Transform cellParent;//æ ¼å­çˆ¶ç‰©ä½“
+    public Transform wallParent;//å¢™çˆ¶ç‰©ä½“
+    public Transform decorationParent;//è£…é¥°ç‰©çˆ¶ç‰©ä½“
+    public Transform heroParent;//è‹±é›„çˆ¶ç‰©ä½“
 
-    public Dictionary<string, Cell> cellDict = new Dictionary<string, Cell>();//¸ñ×ÓÁĞ±í
-    public List<Wall> wallList = new List<Wall>();//Ç½ÁĞ±í
-    public List<AtkWall> heroList = new List<AtkWall>();//Ó¢ĞÛÁĞ±í
+    public Dictionary<string, Cell> cellDict = new Dictionary<string, Cell>();//æ ¼å­åˆ—è¡¨
+    public List<Wall> wallList = new List<Wall>();//å¢™åˆ—è¡¨
+    public List<AtkWall> heroList = new List<AtkWall>();//è‹±é›„åˆ—è¡¨
 
-    public List<CellVector> startPosList = new List<CellVector>();//¿ªÊ¼Î»ÖÃ
-    public CellVector endPos;//½áÎ²Î»ÖÃ
-    public CellVector playerPos;//Íæ¼ÒÎ»ÖÃ
+    public List<CellVector> startPosList = new List<CellVector>();//å¼€å§‹ä½ç½®
+    public CellVector endPos;//ç»“å°¾ä½ç½®
+    public CellVector playerPos;//ç©å®¶ä½ç½®
 
 
-    List<RectTransform> monsterGeneratorTip = new List<RectTransform>();//¹ÖÎïÉú³ÉÌáÊ¾
+    List<RectTransform> monsterGeneratorTip = new List<RectTransform>();//æ€ªç‰©ç”Ÿæˆæç¤º
 
 
     public GamePanel gamePanel;
 
-    public bool gameing;//¼ÓÔØÍê±Ï¿ªÊ¼ÖĞ
+    public bool gameing;//åŠ è½½å®Œæ¯•å¼€å§‹ä¸­
 
-    public List<Cell> monsterPath = new List<Cell>();//¹ÖÎï×î¶ÌÂ·¾¶
+    public List<Cell> monsterPath = new List<Cell>();//æ€ªç‰©æœ€çŸ­è·¯å¾„
 
-    private int currentMonsterNum;//¹ÖÎïµ±Ç°ÊıÁ¿
+    private int currentMonsterNum;//æ€ªç‰©å½“å‰æ•°é‡
 
     private float hp;
     private float money;
     private float mp;
     private float maxMp;
-    int gameTime = 1000;//ÓÎÏ·Ê±¼ä
+    int gameTime = 1000;//æ¸¸æˆæ—¶é—´
 
-    E_UITab currentTab = E_UITab.AtkWall;//µ±Ç°Ò³Ç©
+    E_UITab currentTab = E_UITab.AtkWall;//å½“å‰é¡µç­¾
 
     public int CurrentMonsterNum => currentMonsterNum;
 
@@ -59,7 +59,7 @@ public class LevelMgr : Single<LevelMgr>
 
 
 
-    //Video¹ı³¡ÊÓÆµ¶ÔÏó
+    //Videoè¿‡åœºè§†é¢‘å¯¹è±¡
     protected interlude o;
 
 
@@ -80,12 +80,14 @@ public class LevelMgr : Single<LevelMgr>
         playerPos = levelInfo.playerBeginPos;
 
         TipObjectMgr.Instance().ClearOutlineMaterial();
+        ElementMgr.Instance().Clear();
+        FetterMgr.Instance().ResetAllFetters();
     }
 
     /// <summary>
-    /// ¿ªÊ¼¹Ø¿¨
+    /// å¼€å§‹å…³å¡
     /// </summary>
-    /// <param name="levelIndex">ÄÄ¸ö¹Ø¿¨</param>
+    /// <param name="levelIndex">å“ªä¸ªå…³å¡</param>
     public void StartLevel(int id)
     {
         this.o = ResMgr.Instance().LoadRes<GameObject>(Consts.Res_UI_Other + "interlude").GetComponent<interlude>();
@@ -155,7 +157,7 @@ public class LevelMgr : Single<LevelMgr>
     public void ChangeGameTime(int time)
     {
         gameTime += time;
-        //Ò»ÌìÊ±¼ä
+        //ä¸€å¤©æ—¶é—´
         if (gameTime >= 24000)
             gameTime = 0;
     }
@@ -167,9 +169,9 @@ public class LevelMgr : Single<LevelMgr>
     }
 
     /// <summary>
-    /// ÏÔÊ¾³¡¾°ÄÚÈİ
+    /// æ˜¾ç¤ºåœºæ™¯å†…å®¹
     /// </summary>
-    /// <param name="levelInfo">³¡¾°Êı¾İ</param>
+    /// <param name="levelInfo">åœºæ™¯æ•°æ®</param>
     public void ShowSceneContent()
     {
         if (levelParent == null)
@@ -191,29 +193,29 @@ public class LevelMgr : Single<LevelMgr>
         }
 
 
-        //´Ó¹Ø¿¨ÖĞµÃµ½¸ñ×ÓÁĞ±í
+        //ä»å…³å¡ä¸­å¾—åˆ°æ ¼å­åˆ—è¡¨
         List<CellInfo> cellInfoList = DataMgr.Instance().GetAllCellInfo(levelId);
 
-        //ÅĞ¶Ï¸ñ×ÓÁĞ±íÊÇ·ñÎª¿Õ²¢ÇÒÓĞÃ»ÓĞÊı¾İ
+        //åˆ¤æ–­æ ¼å­åˆ—è¡¨æ˜¯å¦ä¸ºç©ºå¹¶ä¸”æœ‰æ²¡æœ‰æ•°æ®
         if (cellInfoList == null && cellInfoList.Count <= 0)
-            Debug.LogError("µ±Ç°³¡¾°²¢Ã»ÓĞ¸ñ×ÓµÈÊı¾İ");
+            Debug.LogError("å½“å‰åœºæ™¯å¹¶æ²¡æœ‰æ ¼å­ç­‰æ•°æ®");
 
 
 
-        //±éÀúÃ¿Ò»¸ö¸ñ×Ó£¬½øĞĞ¶ÔÏóµÄ´´½¨
+        //éå†æ¯ä¸€ä¸ªæ ¼å­ï¼Œè¿›è¡Œå¯¹è±¡çš„åˆ›å»º
         for (int i = 0; i < cellInfoList.Count; i++)
         {
 
-            int index = i;//ÓÃÀ´´¦Àí±Õ°ü
-            // ¼ÓÔØ³¡¾°¶ÔÏó
+            int index = i;//ç”¨æ¥å¤„ç†é—­åŒ…
+            // åŠ è½½åœºæ™¯å¯¹è±¡
             ResMgr.Instance().LoadResAsync<GameObject>(cellInfoList[i].resPath, (cellObj) =>
             {
-                #region ¸ñ×Ó¶ÔÏó
-                //Ìí¼Ó¸Ã¶ÔÏóCell½Å±¾
+                #region æ ¼å­å¯¹è±¡
+                //æ·»åŠ è¯¥å¯¹è±¡Cellè„šæœ¬
                 Cell cellComp = cellObj.AddComponent<Cell>();
-                //½øĞĞ³õÊ¼»¯
+                //è¿›è¡Œåˆå§‹åŒ–
                 cellComp.InitInfo(cellInfoList[index], cellParent);
-                //½«½Å±¾Ìí¼Óµ½ÁĞ±íÖĞ
+                //å°†è„šæœ¬æ·»åŠ åˆ°åˆ—è¡¨ä¸­
                 string xz = cellComp.cellPos.x.ToString() + "-" + cellComp.cellPos.z.ToString();
                 if (!cellDict.ContainsKey(xz))
                     cellDict.Add(xz, cellComp);
@@ -232,7 +234,7 @@ public class LevelMgr : Single<LevelMgr>
                         o.Hide();
 
 
-                    //µ±gameing²Å¿ªÊ¼Éú³É
+                    //å½“gameingæ‰å¼€å§‹ç”Ÿæˆ
                     List<CellVector> spawnPosList = MonsterGenerator.Instance().spawnPosList;
                     for (int i = 0; i < spawnPosList.Count; i++)
                     {
@@ -253,12 +255,12 @@ public class LevelMgr : Single<LevelMgr>
 
 
 
-        #region ¿ªÊ¼ºÍ½áÎ²¸ñ×ÓÎ»ÖÃ¶ÔÏó
+        #region å¼€å§‹å’Œç»“å°¾æ ¼å­ä½ç½®å¯¹è±¡
 
         for (int i = 0; i < startPosList.Count; i++)
         {
             int index = i;
-            ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_Plane + "Ä©µØ´«ËÍÃÅ", (startCellObj) =>
+            ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_Plane + "æœ«åœ°ä¼ é€é—¨", (startCellObj) =>
             {
                 Cell cell = GetCellByVector(startPosList[index]);
                 cell.gameObject.SetActive(false);
@@ -268,7 +270,7 @@ public class LevelMgr : Single<LevelMgr>
             });
         }
 
-        ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_Plane + "ĞÅ±ê", (endCellObj) =>
+        ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_Plane + "ä¿¡æ ‡", (endCellObj) =>
         {
             endCellObj.transform.position = new Vector3(endPos.x, 1, endPos.z);
         });
@@ -278,10 +280,10 @@ public class LevelMgr : Single<LevelMgr>
 
 
 
-        #region Íæ¼ÒÎ»ÖÃ¶ÔÏó
+        #region ç©å®¶ä½ç½®å¯¹è±¡
         //if(playerPos!= null)
         //{
-        //    ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_Hero + "Ê·µÙ·ò", (playerObj) =>
+        //    ResMgr.Instance().LoadResAsync<GameObject>(Consts.Res_Hero + "å²è’‚å¤«", (playerObj) =>
         //    {
         //        playerObj.transform.position = new Vector3(playerPos.x, 1, playerPos.z);
         //        playerObj.AddComponent<Player>();
@@ -292,7 +294,7 @@ public class LevelMgr : Single<LevelMgr>
 
 
 
-        //î¿°íµÄ
+        //ç¾ç»Šçš„
         Rain.Instance();
 
 
@@ -300,11 +302,11 @@ public class LevelMgr : Single<LevelMgr>
 
     void SpawnWall()
     {
-        #region Ç½¶ÔÏó
+        #region å¢™å¯¹è±¡
 
-        //ÄÃµ½¸ñ×Ó¶ÔÏóµÄÇ½
+        //æ‹¿åˆ°æ ¼å­å¯¹è±¡çš„å¢™
         List<WallInfo> wallInfoList = DataMgr.Instance().GetAllWallInfo(levelId);
-        //Èç¹û¸Ã¸ñ×ÓÓĞÇ½£¬¾ÍÉú³ÉÇ½£¬²¢ÇÒ½«½Å±¾Ìí¼Óµ½ÁĞ±íÖĞ
+        //å¦‚æœè¯¥æ ¼å­æœ‰å¢™ï¼Œå°±ç”Ÿæˆå¢™ï¼Œå¹¶ä¸”å°†è„šæœ¬æ·»åŠ åˆ°åˆ—è¡¨ä¸­
         if (wallInfoList != null && wallInfoList.Count > 0)
         {
             for (int j = 0; j < wallInfoList.Count; j++)
@@ -321,7 +323,7 @@ public class LevelMgr : Single<LevelMgr>
     }
 
     /// <summary>
-    /// ¸ù¾İÎ»ÖÃµÃµ½¸ñ×Ó
+    /// æ ¹æ®ä½ç½®å¾—åˆ°æ ¼å­
     /// </summary>
     /// <param name="cellPos"></param>
     /// <returns></returns>
@@ -345,7 +347,7 @@ public class LevelMgr : Single<LevelMgr>
         return null;
     }
     /// <summary>
-    /// ¸ù¾İÊó±êÎ»ÖÃµÃµ½¶ÔÓ¦¸ñ×Ó
+    /// æ ¹æ®é¼ æ ‡ä½ç½®å¾—åˆ°å¯¹åº”æ ¼å­
     /// </summary>
     /// <returns></returns>
     public Cell GetCellByMousePos()
@@ -393,7 +395,7 @@ public class LevelMgr : Single<LevelMgr>
 
 
     /// <summary>
-    /// µÃµ½×î¶ÌÂ·¾¶£¬Í¬Ê±ÅĞ¶ÏÊÇ·ñÓĞÂ·¾¶
+    /// å¾—åˆ°æœ€çŸ­è·¯å¾„ï¼ŒåŒæ—¶åˆ¤æ–­æ˜¯å¦æœ‰è·¯å¾„
     /// </summary>
     /// <returns></returns>
     public List<List<Cell>> GetShortesPath()
@@ -410,7 +412,7 @@ public class LevelMgr : Single<LevelMgr>
         return list;
     }
     /// <summary>
-    /// µÃµ½×î¶ÌÂ·¾¶£¬Í¬Ê±ÅĞ¶ÏÊÇ·ñÓĞÂ·¾¶
+    /// å¾—åˆ°æœ€çŸ­è·¯å¾„ï¼ŒåŒæ—¶åˆ¤æ–­æ˜¯å¦æœ‰è·¯å¾„
     /// </summary>
     /// <returns></returns>
     public List<Cell> GetShortesPath(Cell startPosCell)

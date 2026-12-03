@@ -420,17 +420,23 @@ public class Character : MonoBehaviour
     }
     public virtual void UpgradeLv(bool isOn)
     {
+        if (itemInfo == null)
+            return;
+
+        LvInfo nextLvInfo = itemInfo.GetLvInfo(currentLv + 1);
+        if (nextLvInfo == null)
+            return;
+
         // 升级前保存当前技能已经生效的层数。
         CaptureSkillRuntimeState();
         currentLv++;
 
-        lvInfo = itemInfo.GetLvInfo(currentLv);
+        lvInfo = nextLvInfo;
 
-        if (currentLv != 1)
+        // 仅在玩家主动升级(isOn == true)时扣费，避免换模后 Start() 触发 UpgradeLv(false) 重复扣钱
+        if (isOn && currentLv != 1)
         {
-            LvInfo baseLevelInfo = itemInfo.GetLvInfo(currentLv);
-            if (baseLevelInfo != null)
-                LevelMgr.Instance().ChangeMoney(-baseLevelInfo.buyMoney);
+            LevelMgr.Instance().ChangeMoney(-lvInfo.buyMoney);
         }
         InitInfo();
         // 初始化新等级技能后，恢复对应技能的层数。
@@ -561,8 +567,21 @@ public class Character : MonoBehaviour
             element = this.transform.AddComponent<Element>();
         element.AddElement(elementStats);
 
-        if(this.gameObject.activeSelf)
+        if (itemInfo != null)
+        {
+            // itemInfo 已就绪时立即刷新元素属性与技能，避免与换模协程竞争导致元素加成丢失
+            lvInfo = itemInfo.GetLvInfo(currentLv);
+            InitInfo();
+            RestoreSkillRuntimeState();
+            OnlyPassivityRelease();
+
+            CharacterStatsPanel panel = UIMgr.Instance().GetPanel<CharacterStatsPanel>("CharacterStatsPanel");
+            panel?.RefreshCharacterInfo(this);
+        }
+        else if (this.gameObject.activeSelf)
+        {
             StartCoroutine(Yield(elementStats));
+        }
     }
     IEnumerator Yield(E_ElementStats elementStats)
     {
@@ -583,7 +602,7 @@ public class Character : MonoBehaviour
 
     public E_ElementStats GetFirstElementStats()
     {
-        if (element == null)
+        if (element == null || element.elementStatsList == null || element.elementStatsList.Count == 0)
             return E_ElementStats.None;
 
         return element.elementStatsList[0];
@@ -680,8 +699,7 @@ public class Character : MonoBehaviour
     /// </summary>
     public void OnlyPassivityRelease()
     {
-        if (currentLv == 1)
-            UsePassivitySkill(E_SkillTriggerType.Only);
+        UsePassivitySkill(E_SkillTriggerType.Only);
     }
 
     public bool UseInitiactiveSkill(int lv)

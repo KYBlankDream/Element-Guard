@@ -17,7 +17,7 @@ public class ElementMgr : Single<ElementMgr>
     }
 
     /// <summary>
-    /// 增加元素
+    /// 澧炲姞鍏冪礌
     /// </summary>
     /// <param name="elementTag"></param>
     public void AddElement(E_ElementStats elementTag)
@@ -38,15 +38,23 @@ public class ElementMgr : Single<ElementMgr>
         FetterMgr.Instance().IsFetterNumSatisfy(elementTag);
     }
     /// <summary>
-    /// 减少元素
+    /// 鍑忓皯鍏冪礌
     /// </summary>
     /// <param name="elementTag"></param>
     public void RemoveElement(E_ElementStats elementTag)
     {
-        if (elementTagDic.ContainsKey(elementTag))
-            elementTagDic[elementTag] -= 1;
+        if (!elementTagDic.ContainsKey(elementTag))
+            return;
 
-        UIMgr.Instance().GetPanel<GamePanel>("GamePanel").SetElementNum(elementTag, elementTagDic[elementTag]);
+        elementTagDic[elementTag] = Mathf.Max(0, elementTagDic[elementTag] - 1);
+
+        GamePanel panel = UIMgr.Instance().GetPanel<GamePanel>("GamePanel");
+        panel?.SetElementNum(elementTag, elementTagDic[elementTag]);
+    }
+
+    public void Clear()
+    {
+        elementTagDic.Clear();
     }
 
 
