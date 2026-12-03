@@ -119,12 +119,25 @@ public class ShootObj : MonoBehaviour
                 targetAtkPos = target.transform.position + Vector3.up * (GetObjHeight(target.transform) / 2);
 
                 parabolaStartPos = this.transform.position;
-                parabolaEndPos = targetAtkPos;
 
                 // 根据飞行速度和距离计算总时间
-                float distance = Vector3.Distance(parabolaStartPos, parabolaEndPos);
+                float distance = Vector3.Distance(parabolaStartPos, targetAtkPos);
                 float flySpeed = Mathf.Max(shootObjInfo.flySpeed, 0.1f);
                 parabolaDuration = Mathf.Max(distance / flySpeed, 0.05f);
+
+                // 轻量提前量预判：目标移动时沿前进方向补偿落点，减少打高速怪落空
+                Vector3 leadOffset = Vector3.zero;
+                if (target.IsCanMove && target.nextCell != null)
+                {
+                    Vector3 moveDir = target.nextCell.cellPos.GetVector3() - target.transform.position;
+                    moveDir.y = 0f;
+                    if (moveDir.sqrMagnitude > 0.01f)
+                    {
+                        float leadDist = Mathf.Min(parabolaDuration * target.CurrentMoveSpeed * 0.55f, 1.2f);
+                        leadOffset = moveDir.normalized * leadDist;
+                    }
+                }
+                parabolaEndPos = targetAtkPos + leadOffset;
 
                 // 设置抛物线高度（可配置或固定值）
                 parabolaHeight = this.transform.position.y + 1f; // 根据需求调整
@@ -236,8 +249,8 @@ public class ShootObj : MonoBehaviour
             PoolMgr.Instance().OnDisable(this.gameObject);
             return;
         }
-        atkRadius = ve + (this.transform.forward) * atkWall.AtkRadius;//必须要放这里
-        if (Vector3.Distance(this.transform.position, atkRadius) <= 0.3f)
+        // 使用到发射塔的径向距离判定，避免高速或非正前方向子弹跳过 0.3f 判定点导致永不回收
+        if (Vector3.Distance(this.transform.position, ve) >= atkWall.AtkRadius + 0.5f)
             PoolMgr.Instance().OnDisable(this.gameObject);
     }
 
@@ -461,7 +474,10 @@ public class ShootObj : MonoBehaviour
     {
         if (monsterComp == null || monsterComp.CurrentHp <= 0)
             return;
-        
+
+        // 先做已命中去重，防止穿透/弹射在碰撞体内重复扣血
+        if (singleMonsterList.Contains(monsterComp))
+            return;
 
         switch (atkWallAttackMode)
         {
@@ -474,48 +490,39 @@ public class ShootObj : MonoBehaviour
             (atkWallAttackMode == E_AtkWallAttackMode.StraightLine && target == null))
             target = monsterComp;
 
-        if (target == monsterComp)
-        {
-            target.ChangeHp(-atk, false, false, true,true, atkWall.defPenetration);
-            MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + shootObjInfo.soundName);
-            //如果包含穿透，就不移除.不包含就移除
-            if (((attackType & E_AtkWallAttackType.Penetration) != 0 && currentPenetrationNum <= penetrationNum) || (attackType & E_AtkWallAttackType.Catapult) != 0)
-            {
-                currentPenetrationNum++;
-                target = null;
-            }
-            else
-                PoolMgr.Instance().OnDisable(this.gameObject);
-        }
-        else
+        if (target != monsterComp)
             return;
 
-        //包含了这个就返回
-        if (singleMonsterList.Contains(monsterComp))
-        {
-            return;
-        }
-        //没有包含就添加
-        if (!singleMonsterList.Contains(monsterComp))
-            singleMonsterList.Add(monsterComp);
+        singleMonsterList.Add(monsterComp);
+        target.ChangeHp(-atk, false, false, true, true, atkWall.defPenetration);
+        MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + shootObjInfo.soundName);
 
-
-        //如果会弹射，就进入弹射
-        if ((attackType & E_AtkWallAttackType.Catapult) != 0)
-        {
-            CatapultDamage();
-
-            if (!isEnterCatapult)
-                PoolMgr.Instance().OnDisable(this.gameObject);
-        }
-   
-
-        //所有受伤怪物列表添加
+        // 所有受伤怪物列表添加
         allHitMonsterList.Add(monsterComp);
 
-        //范围伤害的
+        // 范围伤害去重
         if (radiusMonsterList.Contains(monsterComp))
             radiusMonsterList.Remove(monsterComp);
+
+        bool hasPenetration = (attackType & E_AtkWallAttackType.Penetration) != 0;
+        bool hasCatapult = (attackType & E_AtkWallAttackType.Catapult) != 0;
+
+        if (hasCatapult)
+        {
+            target = null;
+            CatapultDamage();
+            if (!isEnterCatapult || target == null)
+                PoolMgr.Instance().OnDisable(this.gameObject);
+        }
+        else if (hasPenetration && currentPenetrationNum < penetrationNum)
+        {
+            currentPenetrationNum++;
+            target = null;
+        }
+        else
+        {
+            PoolMgr.Instance().OnDisable(this.gameObject);
+        }
     }
 
     /// <summary>
@@ -542,28 +549,42 @@ public class ShootObj : MonoBehaviour
     /// <param name="monsterComp"></param>
     public void CatapultDamage()
     {
-        //弹射次数
-        if (isEnterCatapult)
+        if (atkWall == null || catapultNum <= 0 || currentCatapultNum >= catapultNum)
         {
-            if (currentCatapultNum+1 == catapultNum)
-            {
-                isEnterCatapult = false;
-                return;
-            }
-            currentCatapultNum++;
+            isEnterCatapult = false;
+            target = null;
+            return;
         }
-        else
-            isEnterCatapult = true;
 
         Collider[] coll = Physics.OverlapSphere(this.transform.position, catapultRadius, 1 << LayerMask.NameToLayer("Monster"));
         List<Monster> catapultMonsterList = atkWall.FindMonsterOrAtkWall<Monster>(coll);
+        Monster nextTarget = null;
+        float bestDist = float.MaxValue;
+
         for (int j = 0; j < catapultMonsterList.Count; j++)
         {
-            if (!singleMonsterList.Contains(catapultMonsterList[j]))
+            Monster candidate = catapultMonsterList[j];
+            if (candidate == null || candidate.CurrentHp <= 0 || singleMonsterList.Contains(candidate))
+                continue;
+
+            float d = Vector3.Distance(this.transform.position, candidate.transform.position);
+            if (d < bestDist)
             {
-                target = catapultMonsterList[j];
-                break;
+                bestDist = d;
+                nextTarget = candidate;
             }
+        }
+
+        if (nextTarget != null)
+        {
+            isEnterCatapult = true;
+            currentCatapultNum++;
+            target = nextTarget;
+        }
+        else
+        {
+            isEnterCatapult = false;
+            target = null;
         }
     }
 

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// ”«”ÙπΩ
+/// ÂøßÈÉÅËèá
 /// </summary>
 public class BlueMushroom : AtkWall
 {
@@ -28,7 +28,7 @@ public class BlueMushroom : AtkWall
 
     //    switch (elementStats)
     //    {
-    //        case E_ElementStats.ª:
+    //        case E_ElementStats.ÁÅ´:
     //            BurnSkill burnSkill = new BurnSkill(itemInfo.GetElementSkillInfo(elementStats, 1, false));
     //            burnSkill.SetIsProbabilityTrigger(true);
     //            burnSkill.SetTriggerProbability(0.2f);
@@ -44,7 +44,7 @@ public class BlueMushroom : AtkWall
     //            skillBaseList.Add(new LavaEruptionSkill(itemInfo.GetElementSkillInfo(elementStats, 5, true)));
                 
     //            break;
-    //        case E_ElementStats.ÀÆ:
+    //        case E_ElementStats.Ê∞¥:
     //            skillBaseList.Add(new AddMpPassivitySkill(itemInfo.GetElementSkillInfo(elementStats, 1, false), 1));
 
     //            skillBaseList.Add(new AddMpInitivateSkill(itemInfo.GetElementSkillInfo(elementStats, 3, true)));
@@ -52,29 +52,29 @@ public class BlueMushroom : AtkWall
 
     //            skillBaseList.Add(new AddMpSecondSkill(itemInfo.GetElementSkillInfo(elementStats, 5, false)));
     //            break;
-    //        case E_ElementStats.ƒæ:
+    //        case E_ElementStats.Êú®:
     //            break;
-    //        case E_ElementStats.Ω:
+    //        case E_ElementStats.Èáë:
     //            StealMoneySkill stealMoneySkill = new StealMoneySkill(itemInfo.GetElementSkillInfo(elementStats, 1, false), 0.2f, 1f);
     //            skillBaseList.Add(stealMoneySkill);
     //            skillBaseList.Add(new StealMoneyProbabilitySkill(itemInfo.GetElementSkillInfo(elementStats, 2, false), stealMoneySkill, 0.2f));
     //            skillBaseList.Add(new AddMoneySkill(itemInfo.GetElementSkillInfo(elementStats, 2, false)));
     //            break;
-    //        case E_ElementStats.Õ¡:
+    //        case E_ElementStats.Âúü:
     //            skillBaseList.Add(new PiercingDefSkill(itemInfo.GetElementSkillInfo(elementStats, 1, false), 0.3f, 0.3f));
     //            skillBaseList.Add(new ShieldExtraDamageSkill(itemInfo.GetElementSkillInfo(elementStats, 2, false)));
 
 
     //            break;
-    //        case E_ElementStats.∂æ:
+    //        case E_ElementStats.ÊØí:
     //            break;
-    //        case E_ElementStats.µÁ:
+    //        case E_ElementStats.Áîµ:
     //            break;
-    //        case E_ElementStats.∑Á:
+    //        case E_ElementStats.È£é:
     //            break;
-    //        case E_ElementStats.π‚:
+    //        case E_ElementStats.ÂÖâ:
     //            break;
-    //        case E_ElementStats.∞µ:
+    //        case E_ElementStats.Êöó:
     //            break;
     //    }
 
@@ -102,20 +102,28 @@ public class BlueMushroom : AtkWall
         else
             Shoot();
 
-        MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + "Êﬂ◊”");
+        MusicMgr.Instance().PlaySound(Consts.Res_Sound_ShootObj + "Â≠¢Â≠ê");
         UsePassivitySkill(E_SkillTriggerType.OnAtk, monsterList);
     }
 
     public override void Shoot(UnityAction<GameObject> action = null)
     {
         int index = 0;
-        Quaternion rotation;
         base.Shoot((obj) =>
         {
-            rotation = this.transform.rotation * Quaternion.AngleAxis(360 / shootObjSpawnPosList.Count * index, Vector3.up);
-            obj.transform.rotation = rotation;
-            index ++;
+            Vector3 outward = obj.transform.position - this.transform.position;
+            outward.y = 0f;
+            if (outward.sqrMagnitude > 0.001f)
+            {
+                obj.transform.rotation = Quaternion.LookRotation(outward.normalized, Vector3.up);
+            }
+            else if (shootObjSpawnPosList.Count > 0)
+            {
+                Quaternion rotation = this.transform.rotation * Quaternion.AngleAxis(360f / shootObjSpawnPosList.Count * index, Vector3.up);
+                obj.transform.rotation = rotation;
+            }
+            index++;
+            action?.Invoke(obj);
         });
-
     }
 }

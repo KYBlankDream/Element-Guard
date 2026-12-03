@@ -6,55 +6,55 @@ using UnityEngine;
 
 public enum E_CellEffectType
 {
-    Null,//ÎŞĞ§¹û
-    Decelerate,//¼õËÙĞ§¹û
-    Damage,//ÉËº¦Ğ§¹û
+    Null,//æ— æ•ˆæœ
+    Decelerate,//å‡é€Ÿæ•ˆæœ
+    Damage,//ä¼¤å®³æ•ˆæœ
 }
 public enum E_BuildType
 {
-    Wall,//Ç½
-    Hero,//Ó¢ĞÛ
-    ElementElf,//ÔªËØ¾«Áé
+    Wall,//å¢™
+    Hero,//è‹±é›„
+    ElementElf,//å…ƒç´ ç²¾çµ
 
     Num = 3
 }
 
 /// <summary>
-/// Ç½µÄ¹¦ÄÜÀàĞÍ
+/// å¢™çš„åŠŸèƒ½ç±»å‹
 /// </summary>
 public enum E_WallFunctionType
 {
-    Null,//ÎŞ
-    Atk,//¹¥»÷
-    Function,//¹¦ÄÜ
-    Trap//ÏİÚå
+    Null,//æ— 
+    Atk,//æ”»å‡»
+    Function,//åŠŸèƒ½
+    Trap//é™·é˜±
 }
 public enum E_MonsterType
 {
     None,
-    [DisplayName("ÆÕÍ¨¹ÖÎï")]
+    [DisplayName("æ™®é€šæ€ªç‰©")]
     Walk,
-    [DisplayName("·ÉĞĞ¹ÖÎï")]
+    [DisplayName("é£è¡Œæ€ªç‰©")]
     Fly,
-    [DisplayName("ÓÎÓ¾¹ÖÎï")]
+    [DisplayName("æ¸¸æ³³æ€ªç‰©")]
     Sea,
-    [DisplayName("ĞĞ×ß+ÓÎÓ¾¹ÖÎï")]
+    [DisplayName("è¡Œèµ°+æ¸¸æ³³æ€ªç‰©")]
     WalkAndSea
 }
 
 
 /// <summary>
-/// ¼ì²â·¶Î§ÄÚÑ¡Ôñ¹¥»÷µÄ¹ÖÎï
+/// æ£€æµ‹èŒƒå›´å†…é€‰æ‹©æ”»å‡»çš„æ€ªç‰©
 /// </summary>
 public enum E_CheckRadiusSelectMonster
 {
-    Latest,//×î½üµÄ¾àÀë
-    LeastHp//×îÉÙµÄÑªÁ¿
+    Latest,//æœ€è¿‘çš„è·ç¦»
+    LeastHp//æœ€å°‘çš„è¡€é‡
     
 }
 
 /// <summary>
-/// Ç½×éºÏÀàĞÍ
+/// å¢™ç»„åˆç±»å‹
 /// </summary>
 public enum E_WallCombinationType 
 {
@@ -62,154 +62,154 @@ public enum E_WallCombinationType
     I,
     S,
     Z,
-    ¶ÌJ,
+    çŸ­J,
     J,
     L,
     T,
     N,
-    Ê®×Ö¼Ü,
-    Ò»¸ö·½¿é
+    åå­—æ¶,
+    ä¸€ä¸ªæ–¹å—
 }
 
 /// <summary>
-/// Ó¢ĞÛÀàĞÍ
+/// è‹±é›„ç±»å‹
 /// </summary>
 public enum E_AtkWallType 
 {
-    [DisplayName("¹¥»÷ĞÍ")]
-    Attack,//¹¥»÷
-    [DisplayName("¹¦ÄÜĞÍ")]
-    GongNeng//¹¦ÄÜ
+    [DisplayName("æ”»å‡»å‹")]
+    Attack,//æ”»å‡»
+    [DisplayName("åŠŸèƒ½å‹")]
+    GongNeng//åŠŸèƒ½
 }
 
 [Flags]
 /// <summary>
-/// ¹¥»÷Ç½¹¥»÷ÀàĞÍ
+/// æ”»å‡»å¢™æ”»å‡»ç±»å‹
 /// </summary>
 public enum E_AtkWallAttackType
 {
-    [DisplayName("µ¥Ìå")]
-    Single = 1 << 0,//µ¥Ìå
-    [DisplayName("·¶Î§")]
-    Radius = 1 << 1,//·¶Î§
-    [DisplayName("´©Í¸")]
+    [DisplayName("å•ä½“")]
+    Single = 1 << 0,//å•ä½“
+    [DisplayName("èŒƒå›´")]
+    Radius = 1 << 1,//èŒƒå›´
+    [DisplayName("ç©¿é€")]
     Penetration = 1 << 2,
-    [DisplayName("µ¯Éä")]
+    [DisplayName("å¼¹å°„")]
     Catapult = 1 << 3,
-    [DisplayName("Á¬»÷")]
+    [DisplayName("è¿å‡»")]
     Combo = 1 << 4,
-    [DisplayName("ÎŞ")]
-    None//ÎŞ
+    [DisplayName("æ— ")]
+    None = 0//æ— 
 }
 
 /// <summary>
-/// ¹¥»÷Ç½¹¥»÷Ä£Ê½
+/// æ”»å‡»å¢™æ”»å‡»æ¨¡å¼
 /// </summary>
 public enum E_AtkWallAttackMode
 {
-    [DisplayName("Ö±Ïß¹¥»÷")]
+    [DisplayName("ç›´çº¿æ”»å‡»")]
     StraightLine,
-    [DisplayName("×ÔÉíµ¥Î»")]
+    [DisplayName("è‡ªèº«å•ä½")]
     SelfUnit,
-    [DisplayName("Å×ÎïÏß")]
+    [DisplayName("æŠ›ç‰©çº¿")]
     Parabola
 }
 
 
 public enum E_UITab
 {
-    [DisplayName("¹¦ÄÜµÀ¾ß")]
+    [DisplayName("åŠŸèƒ½é“å…·")]
     FunctionItem,
 
-    [DisplayName("¹¥»÷Ëş")]
+    [DisplayName("æ”»å‡»å¡”")]
     AtkWall,
 
-    [DisplayName("¿óÊ¯")]
+    [DisplayName("çŸ¿çŸ³")]
     Ore,
 
-    [DisplayName("ÔªËØ")]
+    [DisplayName("å…ƒç´ ")]
     Element,
 
-    [DisplayName("¹ºÂòµÀ¾ß")]
+    [DisplayName("è´­ä¹°é“å…·")]
     BuyItem,
 
     [HideInEditor]
-    BackPack//±³°ü
+    BackPack//èƒŒåŒ…
 }
 
 public enum E_GameDayAndNight
 {
-    Day,//°×Ìì
-    DayAndNightCycle,//ÈÕÒ¹Ñ­»·
-    Night//Ò¹Íí
+    Day,//ç™½å¤©
+    DayAndNightCycle,//æ—¥å¤œå¾ªç¯
+    Night//å¤œæ™š
 }
 
 public enum E_ElementStats
 {
     None,
-    »ğ = 1 << 0,//»ğ
-    Ë® = 1 << 1,//Ë®
-    Ä¾ = 1 << 2,//Ä¾
-    ½ğ = 1 << 3,//½ğ
-    ÍÁ = 1 << 4,//ÍÁ
-    ¶¾ = 1 << 5,//¶¾
-    µç = 1 << 6,//µç
-    ·ç = 1 << 7,//·ç
-    ¹â = 1 << 8,//¹â
-    °µ = 1 << 9//°µ
+    ç« = 1 << 0,//ç«
+    æ°´ = 1 << 1,//æ°´
+    æœ¨ = 1 << 2,//æœ¨
+    é‡‘ = 1 << 3,//é‡‘
+    åœŸ = 1 << 4,//åœŸ
+    æ¯’ = 1 << 5,//æ¯’
+    ç”µ = 1 << 6,//ç”µ
+    é£ = 1 << 7,//é£
+    å…‰ = 1 << 8,//å…‰
+    æš— = 1 << 9//æš—
 }
 
 
 public enum E_ArrowType
 {
     None,
-    È¼ÉÕ¼ıÍ·,//È¼ÉÕ
-    ¶¾¼ıÍ·,//ÖĞ¶¾
-    ¼õËÙ¼ıÍ·,//¼õËÙ
-    »÷ÍË¼ıÍ·,//»÷ÍËÊı¸ñ
-    ĞéÈõ¼ıÍ·,//ÆÆ¼×
-    Á¦Á¿¼ıÍ·//¹¥»÷Á¦±ÈÆÕÍ¨µÄ¸ß
+    ç‡ƒçƒ§ç®­å¤´,//ç‡ƒçƒ§
+    æ¯’ç®­å¤´,//ä¸­æ¯’
+    å‡é€Ÿç®­å¤´,//å‡é€Ÿ
+    å‡»é€€ç®­å¤´,//å‡»é€€æ•°æ ¼
+    è™šå¼±ç®­å¤´,//ç ´ç”²
+    åŠ›é‡ç®­å¤´//æ”»å‡»åŠ›æ¯”æ™®é€šçš„é«˜
 }
 
 public enum E_SkillType
 {
-    [DisplayName("Ö÷¶¯¼¼ÄÜ")]
+    [DisplayName("ä¸»åŠ¨æŠ€èƒ½")]
     Initiactive,
 
-    [DisplayName("±»¶¯¼¼ÄÜ")]
+    [DisplayName("è¢«åŠ¨æŠ€èƒ½")]
     Passivity
 }
 
 /// <summary>
-/// ¼¼ÄÜÊÍ·ÅÀàĞÍ
+/// æŠ€èƒ½é‡Šæ”¾ç±»å‹
 /// </summary>
 public enum E_SkillEffectType
 {
-    [DisplayName("¶ÔÑ¡¶¨µ¥ÌåÄ¿±êÊÍ·Å")]
-    Targeted,    // Ñ¡¶¨Ä¿±êÊÍ·Å£¨Èç¾Ñ»÷Ò»ÃûµĞÈË£©
-    [DisplayName("¶ÔÄ¿±êÇøÓòÊÍ·Å")]
-    Area,        // Ñ¡¶¨ÇøÓòÊÍ·Å£¨Èç¼ıÓê¡¢Î÷¹ÏÓê£©
-    [DisplayName("¶Ô×ÔÉíÊÍ·Å")]
-    Self,        // ×Ô¼ºÊ©·Å£¨Èç¼ÓËÙ¡¢»¤¶Ü£©
-    [DisplayName("Ö¸¶¨·½ÏòÊÍ·Å")]
-    Directional // Ö¸¶¨·½ÏòÊÍ·Å£¨Èç¼¤¹â¡¢³å»÷²¨£©
+    [DisplayName("å¯¹é€‰å®šå•ä½“ç›®æ ‡é‡Šæ”¾")]
+    Targeted,    // é€‰å®šç›®æ ‡é‡Šæ”¾ï¼ˆå¦‚ç‹™å‡»ä¸€åæ•Œäººï¼‰
+    [DisplayName("å¯¹ç›®æ ‡åŒºåŸŸé‡Šæ”¾")]
+    Area,        // é€‰å®šåŒºåŸŸé‡Šæ”¾ï¼ˆå¦‚ç®­é›¨ã€è¥¿ç“œé›¨ï¼‰
+    [DisplayName("å¯¹è‡ªèº«é‡Šæ”¾")]
+    Self,        // è‡ªå·±æ–½æ”¾ï¼ˆå¦‚åŠ é€Ÿã€æŠ¤ç›¾ï¼‰
+    [DisplayName("æŒ‡å®šæ–¹å‘é‡Šæ”¾")]
+    Directional // æŒ‡å®šæ–¹å‘é‡Šæ”¾ï¼ˆå¦‚æ¿€å…‰ã€å†²å‡»æ³¢ï¼‰
 }
 
 public enum E_SkillTriggerType
 {
-    [DisplayName("ÃüÖĞºó´¥·¢")]
-    OnAfterHit,      // ÃüÖĞÊ±´¥·¢
-    [DisplayName("¹¥»÷Ê±´¥·¢")]
-    OnAtk,      // ¹¥»÷Ê±´¥·¢
-    [DisplayName("½øÈë¹¥»÷·¶Î§ÄÚÉúĞ§")]
+    [DisplayName("å‘½ä¸­åè§¦å‘")]
+    OnAfterHit,      // å‘½ä¸­æ—¶è§¦å‘
+    [DisplayName("æ”»å‡»æ—¶è§¦å‘")]
+    OnAtk,      // æ”»å‡»æ—¶è§¦å‘
+    [DisplayName("è¿›å…¥æ”»å‡»èŒƒå›´å†…ç”Ÿæ•ˆ")]
     OnEnterAtkRange,
-    [DisplayName("Ê©·¨Ê±Á¢¼´ÉúĞ§")]
-    Normal,     // Ê©·¨Ê±Á¢¼´ÉúĞ§
-    [DisplayName("½ö½öÌí¼ÓÊ±ÊÍ·ÅÒ»´Î")]
-    Only,     // ½ö½öÊÍ·ÅÒ»´Î
-    [DisplayName("Ìõ¼ş´¥·¢")]
-    Conditions,//Ìõ¼ş
-    [DisplayName("ÃüÖĞÇ°´¥·¢")]
+    [DisplayName("æ–½æ³•æ—¶ç«‹å³ç”Ÿæ•ˆ")]
+    Normal,     // æ–½æ³•æ—¶ç«‹å³ç”Ÿæ•ˆ
+    [DisplayName("ä»…ä»…æ·»åŠ æ—¶é‡Šæ”¾ä¸€æ¬¡")]
+    Only,     // ä»…ä»…é‡Šæ”¾ä¸€æ¬¡
+    [DisplayName("æ¡ä»¶è§¦å‘")]
+    Conditions,//æ¡ä»¶
+    [DisplayName("å‘½ä¸­å‰è§¦å‘")]
     OnBeforeHit
 }
 
@@ -229,10 +229,10 @@ public enum BlendMode
 
 public class Consts
 {
-    //Ãæ°åÃû
-    //¸Ä¼üÃæ°å
+    //é¢æ¿å
+    //æ”¹é”®é¢æ¿
     public const string P_CustomKeyPanel = "CustomKeyPanel";
-    //²âÊÔÃæ°å
+    //æµ‹è¯•é¢æ¿
     public const string P_TestPanel = "TestPanel";
 
     public const string P_GameSelectPanel = "GameSelectPanel";
@@ -245,7 +245,7 @@ public class Consts
 
 
     //
-    public const string Res_CombinationÍÁµØ = "PlaneAndBuild/Combination/ÍÁµØ/×©¿é";
+    public const string Res_CombinationåœŸåœ° = "PlaneAndBuild/Combination/åœŸåœ°/ç –å—";
 
     public const string Res_PlaneAndBuild = "PlaneAndBuild/";
     public const string Res_AtkWall = "PlaneAndBuild/AtkWall/";
@@ -269,18 +269,18 @@ public class Consts
     public const string Res_UI_Clock = "UI/Sprite/Clock/";
     public const string Res_UI_Paper = "UI/Sprite/Paper/";
 
-    //Á£×ÓÌØĞ§
-    public const string Res_Effect_SkillEffect = "Effect/SkillEffect/";//¼¼ÄÜÌØĞ§
+    //ç²’å­ç‰¹æ•ˆ
+    public const string Res_Effect_SkillEffect = "Effect/SkillEffect/";//æŠ€èƒ½ç‰¹æ•ˆ
 
-    public const string Res_Effect_Blast = "Effect/Blast";//±¬Õ¨Á£×Ó
-    public const string Res_Effect_Death = "Effect/Death";//¹ÖÎïËÀÍöÀı×Ó
-    public const string Res_Effect_Portal = "Effect/Portal";//Ä©Ó°Á£×Ó
-    public const string Res_Effect_Burn = "Effect/Burn";//È¼ÉÕÁ£×Ó
+    public const string Res_Effect_Blast = "Effect/Blast";//çˆ†ç‚¸ç²’å­
+    public const string Res_Effect_Death = "Effect/Death";//æ€ªç‰©æ­»äº¡ä¾‹å­
+    public const string Res_Effect_Portal = "Effect/Portal";//æœ«å½±ç²’å­
+    public const string Res_Effect_Burn = "Effect/Burn";//ç‡ƒçƒ§ç²’å­
 
 
 
-    public const string Res_Sound_UI = "UI/";//UIÒôĞ§
-    public const string Res_Sound_ShootObj = "ShootObj/";//×Óµ¯ÒôĞ§
+    public const string Res_Sound_UI = "UI/";//UIéŸ³æ•ˆ
+    public const string Res_Sound_ShootObj = "ShootObj/";//å­å¼¹éŸ³æ•ˆ
 
 
 }
