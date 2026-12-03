@@ -231,6 +231,11 @@ public class ShootObj : MonoBehaviour
     /// </summary>
     void radiusOutlineDestroy()
     {
+        if (atkWall == null)
+        {
+            PoolMgr.Instance().OnDisable(this.gameObject);
+            return;
+        }
         atkRadius = ve + (this.transform.forward) * atkWall.AtkRadius;//必须要放这里
         if (Vector3.Distance(this.transform.position, atkRadius) <= 0.3f)
             PoolMgr.Instance().OnDisable(this.gameObject);
@@ -354,6 +359,12 @@ public class ShootObj : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (atkWall == null)
+        {
+            PoolMgr.Instance().OnDisable(this.gameObject);
+            return;
+        }
+
         Monster monsterComp = other.GetComponentInParent<Monster>();
         if (monsterComp == null || monsterComp.CurrentHp <= 0)
             return;
@@ -564,6 +575,9 @@ public class ShootObj : MonoBehaviour
     /// </summary>
     void SkillDamage(E_SkillTriggerType skillTriggerType)
     {
+        if (atkWall == null)
+            return;
+
         if (skillTriggerType != E_SkillTriggerType.OnAfterHit)
         {
             atkWall.UsePassivitySkill(skillTriggerType, allHitMonsterList);

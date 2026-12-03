@@ -23,6 +23,7 @@ public abstract class Monster : Character
 
     public float Shield { get; set;}//护盾
     Transform shieldObj;
+    private ShieldVisualEffect shieldVisual;
 
     protected bool isMoveing;//是否正在移动
     protected bool isAtking;//正在攻击
@@ -88,8 +89,14 @@ public abstract class Monster : Character
 
 
         shieldObj = this.transform.FindSon("护盾");
-        if(shieldObj != null)
+        if (shieldObj != null)
+        {
+            shieldVisual = shieldObj.GetComponent<ShieldVisualEffect>();
+            if (shieldVisual == null)
+                shieldVisual = shieldObj.gameObject.AddComponent<ShieldVisualEffect>();
+            shieldVisual.Init();
             shieldObj.gameObject.SetActive(false);
+        }
 
         if (animator != null)
         {
@@ -356,11 +363,18 @@ public abstract class Monster : Character
 
     public void ChangeShield(float shield)
     {
-        this.Shield += shield;
-        this.Shield = Mathf.Clamp(this.Shield, 0, this.Shield);
+        this.Shield = Mathf.Max(0f, this.Shield + shield);
         if (shieldObj != null)
         {
-            shieldObj.gameObject.SetActive(Shield > 0 ? true : false);
+            bool active = Shield > 0;
+            shieldObj.gameObject.SetActive(active);
+            if (active && shieldVisual != null)
+            {
+                if (shield > 0)
+                    shieldVisual.OnShieldGain();
+                else if (shield < 0)
+                    shieldVisual.OnShieldHit();
+            }
         }
     }
     /// <summary>
@@ -624,12 +638,21 @@ public abstract class Monster : Character
         {
             if (needSaveOriginal)
                 oldMaterialsList.Add(renderers[i].materials);
+
+            // 护盾本身有独立的受击闪白效果，不参与本体受击变红材质替换
+            if (shieldObj != null && renderers[i].transform.IsChildOf(shieldObj))
+                continue;
+
             Material[] materials = new Material[renderers[i].materials.Length];
 
             for (int j = 0; j < materials.Length; j++)
             {
                 materials[j] = new Material(renderers[i].materials[j]);
-                materials[j].color = new Color(color.r,color.g,color.b, renderers[i].materials[j].color.a);
+                if (materials[j].HasProperty("_Color"))
+                {
+                    Color orig = renderers[i].materials[j].color;
+                    materials[j].color = new Color(color.r, color.g, color.b, orig.a);
+                }
             }
             renderers[i].materials = materials;
         }
@@ -652,6 +675,8 @@ public abstract class Monster : Character
             return;
         for (int i = 0; i < renderers.Length; i++)
         {
+            if (shieldObj != null && renderers[i].transform.IsChildOf(shieldObj))
+                continue;
             renderers[i].materials = oldMaterialsList[i];
         }
     }

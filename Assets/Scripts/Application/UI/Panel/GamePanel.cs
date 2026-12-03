@@ -78,7 +78,16 @@ public class GamePanel : UIBasePanel
     GameObject monsterStatsTip;
     Image iconImage;
     Slider hpSlider;
+    Image hpFillImage;
+    Color hpFillDefaultColor = Color.white;
+    Image shieldFillImage;
+    RectTransform shieldFillRect;
     TextMeshProUGUI hpNumText;
+    Monster lastHpTrackedMonster;
+    float lastTrackedHp;
+    float healFlashTimer;
+    private static readonly Color ShieldBarColor = new Color(0.32f, 0.88f, 1f, 0.95f);
+    private static readonly Color HealFlashColor = new Color(0.30f, 1f, 0.48f, 1f);
 
     RectTransform armorTran;
     List<Image> armorImageList = new List<Image>();
@@ -136,11 +145,105 @@ public class GamePanel : UIBasePanel
             return;
         }
 
-        if (hpSlider != null && monsterComp.MaxHp > 0)
-            hpSlider.value = Mathf.Clamp01(monsterComp.CurrentHp / monsterComp.MaxHp);
+        RefreshMonsterHpAndShieldUI();
+    }
+
+    private void InitMonsterShieldBar()
+    {
+        if (hpSlider == null || hpSlider.fillRect == null)
+            return;
+
+        hpFillImage = hpSlider.fillRect.GetComponent<Image>();
+        if (hpFillImage != null)
+            hpFillDefaultColor = hpFillImage.color;
+
+        if (shieldFillImage == null)
+        {
+            GameObject shieldObj = new GameObject("ShieldFill", typeof(RectTransform), typeof(Image));
+            shieldObj.transform.SetParent(hpSlider.fillRect.parent, false);
+            shieldObj.transform.SetSiblingIndex(hpSlider.fillRect.GetSiblingIndex() + 1);
+
+            shieldFillRect = shieldObj.GetComponent<RectTransform>();
+            shieldFillRect.anchorMin = new Vector2(0f, 0f);
+            shieldFillRect.anchorMax = new Vector2(0f, 1f);
+            shieldFillRect.offsetMin = Vector2.zero;
+            shieldFillRect.offsetMax = Vector2.zero;
+
+            shieldFillImage = shieldObj.GetComponent<Image>();
+            shieldFillImage.color = ShieldBarColor;
+            shieldFillImage.raycastTarget = false;
+            shieldObj.SetActive(false);
+        }
+    }
+
+    private void RefreshMonsterHpAndShieldUI()
+    {
+        if (monsterComp == null || monsterComp.MaxHp <= 0)
+            return;
+
+        float curHp = Mathf.Clamp(monsterComp.CurrentHp, 0f, monsterComp.MaxHp);
+        float maxHp = monsterComp.MaxHp;
+        float shield = Mathf.Max(0f, monsterComp.Shield);
+
+        // 检测同一只怪物是否回血，触发绿色回血高亮反馈
+        if (lastHpTrackedMonster != monsterComp)
+        {
+            lastHpTrackedMonster = monsterComp;
+            lastTrackedHp = curHp;
+            healFlashTimer = 0f;
+        }
+        else
+        {
+            if (curHp > lastTrackedHp + 0.01f)
+                healFlashTimer = 0.45f;
+            lastTrackedHp = curHp;
+        }
+
+        float totalPool = Mathf.Max(maxHp, curHp + shield);
+        float hpRatio = Mathf.Clamp01(curHp / totalPool);
+
+        if (hpSlider != null)
+            hpSlider.SetValueWithoutNotify(hpRatio);
+
+        if (shieldFillImage != null && shieldFillRect != null)
+        {
+            if (shield > 0.01f)
+            {
+                float shieldEnd = Mathf.Clamp01((curHp + shield) / totalPool);
+                shieldFillRect.anchorMin = new Vector2(hpRatio, 0f);
+                shieldFillRect.anchorMax = new Vector2(shieldEnd, 1f);
+                shieldFillRect.offsetMin = Vector2.zero;
+                shieldFillRect.offsetMax = Vector2.zero;
+                if (!shieldFillImage.gameObject.activeSelf)
+                    shieldFillImage.gameObject.SetActive(true);
+            }
+            else if (shieldFillImage.gameObject.activeSelf)
+            {
+                shieldFillImage.gameObject.SetActive(false);
+            }
+        }
+
+        if (hpFillImage != null)
+        {
+            if (healFlashTimer > 0f)
+            {
+                healFlashTimer = Mathf.Max(0f, healFlashTimer - Time.deltaTime);
+                hpFillImage.color = Color.Lerp(hpFillDefaultColor, HealFlashColor, healFlashTimer / 0.45f);
+            }
+            else if (hpFillImage.color != hpFillDefaultColor)
+            {
+                hpFillImage.color = hpFillDefaultColor;
+            }
+        }
 
         if (hpNumText != null)
-            hpNumText.text = Mathf.Clamp(monsterComp.CurrentHp, 0, monsterComp.MaxHp).ToString() + "/" + monsterComp.MaxHp;
+        {
+            string hpStr = Mathf.CeilToInt(curHp) + "/" + Mathf.CeilToInt(maxHp);
+            if (shield > 0.01f)
+                hpStr += "  <color=#66F0FF>" + Mathf.CeilToInt(shield) + "</color>";
+            if (hpNumText.text != hpStr)
+                hpNumText.text = hpStr;
+        }
     }
 
 
@@ -175,6 +278,7 @@ public class GamePanel : UIBasePanel
         iconImage = GetControl<Image>("Icon");
         hpSlider = GetControl<Slider>("HPSlider");
         hpNumText = GetControl<TextMeshProUGUI>("HPNum");
+        InitMonsterShieldBar();
 
         armorTran = GetControl<HorizontalLayoutGroup>("ArmorGroup").transform as RectTransform;
         for (int i = 1; i <= 10; i++)
@@ -289,7 +393,7 @@ public class GamePanel : UIBasePanel
         switch (objName)
         {
             case "HPSlider":
-                hpNumText.text = Mathf.Clamp(monsterComp.CurrentHp, 0, monsterComp.MaxHp).ToString("F2") + "/" + monsterComp.MaxHp;
+                RefreshMonsterHpAndShieldUI();
                 break;
         }
     }
@@ -917,7 +1021,7 @@ public class GamePanel : UIBasePanel
             if(monsterIconSprite != null)
                 iconImage.sprite = monsterIconSprite;
 
-            hpNumText.text = Mathf.Clamp(monsterComp.CurrentHp, 0, monsterComp.MaxHp).ToString() + "/" + monsterComp.MaxHp;
+            RefreshMonsterHpAndShieldUI();
 
             if (monsterComp.CurrentDef <= 0)
             {
