@@ -18,9 +18,6 @@ public class TipObjectMgr : Single<TipObjectMgr>
 
     List<GameObject> bigSelectFrameList = new List<GameObject>();//大选择框对象列表
 
-    //格子活动区域的描边
-    Outline outline = new Outline();
-
     #region 铁轨线
     /// <summary>
     /// 行进路径画线
@@ -186,20 +183,18 @@ public class TipObjectMgr : Single<TipObjectMgr>
     #endregion
 
     /// <summary>
-    /// 创建格子为活动区域的描边（改为只画整片可放置区域的最外圈大边框）
+    /// 创建格子为活动区域的描边（整片可放置区域外轮廓）
     /// </summary>
     public void IsShowCellActiveAreaOutline(bool isOn)
     {
         ActiveAreaBorder.SetVisible(isOn);
-        // 原逐格顶部描边保留备用：outline.SetTopOutline(isOn);
     }
     /// <summary>
-    /// 清空描边材质，避免纹理对不上，出现错误
+    /// 清空可放置区域外轮廓缓存
     /// </summary>
     public void ClearOutlineMaterial()
     {
         ActiveAreaBorder.Clear();
-        outline.ClearMaterial();
     }
 
 
