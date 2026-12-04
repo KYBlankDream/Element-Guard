@@ -13,6 +13,7 @@ public class TipObjectMgr : Single<TipObjectMgr>
     Dictionary<int, List<Rail>> railObjDic = new Dictionary<int, List<Rail>>();//铁轨对象列表
 
     List<GameObject> redBarrierList = new List<GameObject>();//屏障对象列表
+    int redBarrierVersion;
 
     List<GameObject> selectFrameList = new List<GameObject>();//选择框对象列表
 
@@ -31,25 +32,31 @@ public class TipObjectMgr : Single<TipObjectMgr>
         {
             if (shortesPath[i] == null)
             {
+                isRed = true;
                 for (int x = 0; x < railObjDic.Count; x++)
                 {
+                    if (!railObjDic.ContainsKey(x))
+                        continue;
                     for (int y = 0; y < railObjDic[x].Count; y++)
                     {
-                        isRed = true;
                         railObjDic[x][y].isRed = true;
-                        MonoMgr.Instance().StartCoroutine(railObjDic[x][y].YieldRotateAndMaterial());
+                        railObjDic[x][y].ChangeMaterial();
                     }
                 }
             }
             else
             {
                 int entranceIndex = i;
+                List<Cell> path = shortesPath[entranceIndex];
 
                 RemovePathLine(entranceIndex);
 
-                for (int j = 0; j < shortesPath[i].Count; j++)
+                for (int j = 0; j < path.Count; j++)
                 {
-                    Vector3 cellPos = shortesPath[entranceIndex][j].cellPos.GetVector3();
+                    Cell prevCell = j > 0 ? path[j - 1] : null;
+                    Cell currCell = path[j];
+                    Cell nextCell = j < path.Count - 1 ? path[j + 1] : null;
+                    Vector3 cellPos = currCell.cellPos.GetVector3();
 
                     PoolMgr.Instance().OnEnter(Consts.Res_Tip + "铁轨", (obj) =>
                     {
@@ -58,8 +65,7 @@ public class TipObjectMgr : Single<TipObjectMgr>
                         if (railComp == null)
                             railComp = obj.AddComponent<Rail>();
 
-                        railComp.InitInfo(entranceIndex);
-                        MonoMgr.Instance().StartCoroutine(railComp.YieldRotateAndMaterial());
+                        railComp.InitInfo(entranceIndex, prevCell, currCell, nextCell);
 
                         if (railObjDic.ContainsKey(entranceIndex))
                         {
@@ -67,8 +73,7 @@ public class TipObjectMgr : Single<TipObjectMgr>
                                 railObjDic[entranceIndex].Add(railComp);
                         }
                         else
-                            railObjDic.Add(entranceIndex,new List<Rail> { railComp});
-
+                            railObjDic.Add(entranceIndex, new List<Rail> { railComp });
                     });
                 }
             }
@@ -150,9 +155,23 @@ public class TipObjectMgr : Single<TipObjectMgr>
     /// <param name="index"></param>
     public void CreateRedBarrier(GameObject previewObj, UnityAction<GameObject> callBack = null)
     {
+        if (previewObj == null)
+            return;
+
+        int reqVersion = redBarrierVersion;
         //屏障
         PoolMgr.Instance().OnEnter(Consts.Res_Tip + "屏障", (obj) =>
         {
+            if (obj == null)
+                return;
+
+            // 若鼠标已移动或已清除旧屏障，立刻回收过期异步回调对象，避免多出多余屏障
+            if (reqVersion != redBarrierVersion || previewObj == null)
+            {
+                PoolMgr.Instance().OnDisable(obj);
+                return;
+            }
+
             obj.transform.position = previewObj.transform.position;
             previewObj.SetActive(false);
             redBarrierList.Add(obj);
@@ -166,17 +185,23 @@ public class TipObjectMgr : Single<TipObjectMgr>
     /// </summary>
     public void RemoveRedBarrier(List<GameObject> previewObjList)
     {
+        redBarrierVersion++;
+
         //屏障的隐藏
         for (int i = 0; i < redBarrierList.Count; i++)
         {
-            PoolMgr.Instance().OnDisable(redBarrierList[i]);
+            if (redBarrierList[i] != null)
+                PoolMgr.Instance().OnDisable(redBarrierList[i]);
         }
         redBarrierList.Clear();
+
+        if (previewObjList == null)
+            return;
 
         //预览对象的显示
         for (int i = 0; i < previewObjList.Count; i++)
         {
-            if (!previewObjList[i].activeSelf)
+            if (previewObjList[i] != null && !previewObjList[i].activeSelf)
                 previewObjList[i].SetActive(true);
         }
     }

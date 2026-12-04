@@ -53,6 +53,9 @@ public class LocalEmissiveLight : MonoBehaviour
         lightRange = Mathf.Max(0.1f, lightRange);
         flickerSpeed = Mathf.Max(0f, flickerSpeed);
 
+        if (!gameObject.scene.IsValid())
+            return;
+
         CacheLight();
         ApplyLightSettings();
         UpdateLightIntensity();
@@ -63,8 +66,8 @@ public class LocalEmissiveLight : MonoBehaviour
         if (rootLight == null)
             rootLight = GetComponent<Light>();
 
-        // 运行时使用抬高到方块中上部的子光源，避免光源埋在方块底面(0,0,0)照不出光
-        if (Application.isPlaying)
+        // 运行时且处于有效场景实例中才创建子光源，避免对 Prefab 资产执行 SetParent 报错
+        if (Application.isPlaying && gameObject.scene.IsValid())
         {
             if (activeLight == null || activeLight == rootLight)
             {

@@ -17,6 +17,7 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
     GamePanel gamePanel;
 
     GameObject atkRadiusObj;//¹¥»÷·¶Î§¶ÔÏó
+    int atkRadiusRequestVersion;
 
     Character character;
 
@@ -104,8 +105,7 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
 
         this.character = character;
 
-        if(atkRadiusObj != null)
-            PoolMgr.Instance().OnDisable(atkRadiusObj);
+        ClearAtkRadius();
 
         //Í¼±ê
         SetIcon();
@@ -537,21 +537,43 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
 
 
 
+    void ClearAtkRadius()
+    {
+        atkRadiusRequestVersion++;
+        if (atkRadiusObj != null)
+        {
+            PoolMgr.Instance().OnDisable(atkRadiusObj);
+            atkRadiusObj = null;
+        }
+    }
+
     void SetAtkRadius()
     {
-        if (atkRadiusObj != null)
-            PoolMgr.Instance().OnDisable(atkRadiusObj);
+        ClearAtkRadius();
+        if (character == null)
+            return;
 
+        int reqVersion = atkRadiusRequestVersion;
         character.AtkRadiusShow((obj) =>
         {
+            if (obj == null)
+                return;
+
+            if (reqVersion != atkRadiusRequestVersion || !this.gameObject.activeInHierarchy || character == null)
+            {
+                PoolMgr.Instance().OnDisable(obj);
+                return;
+            }
+
+            if (atkRadiusObj != null && atkRadiusObj != obj)
+                PoolMgr.Instance().OnDisable(atkRadiusObj);
             atkRadiusObj = obj;
         });
     }
 
     private void SetAtkRadiusAndPanelHide()
     {
-        if(atkRadiusObj != null)
-            PoolMgr.Instance().OnDisable(atkRadiusObj);
+        ClearAtkRadius();
         gamePanel.isUpdateCharacterStatsPanel = false;
         UIMgr.Instance().HidePanel("CharacterStatsPanel");
     }
@@ -613,6 +635,7 @@ public class CharacterStatsPanel : UIBasePanel, IPointerEnterHandler, IPointerEx
 
     public override void Hide()
     {
+        ClearAtkRadius();
         base.Hide();
         EventEnterMgr.Instance().RemoveListener<E_InputName>("¼üÅÌÄ³¼ü°´ÏÂ", InputDown);
     }

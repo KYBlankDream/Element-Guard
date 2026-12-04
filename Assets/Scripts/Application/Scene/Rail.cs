@@ -1,192 +1,172 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Rail : MonoBehaviour
 {
-    public int entrance;//ÄÄ¸öÈë¿ÚµÄÌú¹ì
+    public int entrance; // å“ªä¸ªå…¥å£çš„é“è½¨
+    public bool isRed;   // æ˜¯å¦æ²¡æœ‰è·¯å¾„ï¼Œè¦å˜çº¢è‰²é“è½¨
 
-    public bool isRed;//ÊÇ·ñÃ»ÓĞÂ·¾¶£¬Òª±äºìÉ«Ìú¹ì
+    private static Material[] straightRail;
+    private static Material[] bendRail;
+    private static Material[] straightRedRail;
+    private static Material[] bendRedRail;
 
-    Material[] straightRail;//Ö±Ìú¹ì
-    Material[] bendRail;//ÍäÌú¹ì
-    Material[] straightRedRail;//Ö±µÄºìÉ«Ìú¹ì
-    Material[] bendRedRail;//ÍäµÄºìÉ«Ìú¹ì
+    private MeshRenderer meshRenderer;
 
-    bool isStraight;
-    bool isBend;
+    private bool isStraight;
+    private bool isBend;
 
-    public bool isWallForward;
-    public bool isWallBack;
-    public bool isWallLeft;
-    public bool isWallRight;
+    private bool isRailForward;
+    private bool isRailBack;
+    private bool isRailLeft;
+    private bool isRailRight;
 
-    public bool isRailForward;
-    public bool isRailBack;
-    public bool isRailLeft;
-    public bool isRailRight;
-
-    Collider[] colliders;
-
-    RaycastHit hit;
+    private void Awake()
+    {
+        meshRenderer = GetComponent<MeshRenderer>();
+        EnsureMaterials();
+    }
 
     private void OnEnable()
     {
-        straightRail = new Material[] { ResMgr.Instance().LoadRes<Material>(Consts.Res_Material + "Ìú¹ì") };
-        bendRail = new Material[] { ResMgr.Instance().LoadRes<Material>(Consts.Res_Material + "ÍäÌú¹ì") };
-        straightRedRail = new Material[] { ResMgr.Instance().LoadRes<Material>(Consts.Res_Material + "ºìÉ«Ìú¹ì") };
-        bendRedRail = new Material[] { ResMgr.Instance().LoadRes<Material>(Consts.Res_Material + "ºìÉ«ÍäÌú¹ì") };
+        if (meshRenderer == null)
+            meshRenderer = GetComponent<MeshRenderer>();
+        EnsureMaterials();
     }
-    private void Start()
+
+    private static void EnsureMaterials()
     {
-        this.gameObject.AddComponent<BoxCollider>();
+        if (straightRail == null || straightRail[0] == null)
+            straightRail = new Material[] { ResMgr.Instance().LoadRes<Material>(Consts.Res_Material + "é“è½¨") };
+        if (bendRail == null || bendRail[0] == null)
+            bendRail = new Material[] { ResMgr.Instance().LoadRes<Material>(Consts.Res_Material + "å¼¯é“è½¨") };
+        if (straightRedRail == null || straightRedRail[0] == null)
+            straightRedRail = new Material[] { ResMgr.Instance().LoadRes<Material>(Consts.Res_Material + "çº¢è‰²é“è½¨") };
+        if (bendRedRail == null || bendRedRail[0] == null)
+            bendRedRail = new Material[] { ResMgr.Instance().LoadRes<Material>(Consts.Res_Material + "çº¢è‰²å¼¯é“è½¨") };
     }
+
     public void InitInfo(int entrance)
     {
         this.entrance = entrance;
     }
-    private void Update()
-    {
-        
-    }
-    public void RotateDirection()
-    {
-        colliders = Physics.OverlapBox(this.transform.position,Vector3.one *0.5f,Quaternion.identity);
 
-        for (int i = 0; i < colliders.Length; i++)
+    /// <summary>
+    /// ç›´æ¥æ ¹æ®è·¯å¾„ä¸Šçš„å‰åç›¸é‚»æ ¼å­(prevCell -> currCell -> nextCell)ç²¾ç¡®è®¡ç®—ç›´è½¨/å¼¯è½¨ä¸æœå‘ï¼Œ
+    /// å½»åº•é¿å…æ—§ç‰ˆ Physics.OverlapBox æ¼æ£€æˆ–è¢«ç›¸é‚»å¢™ä½“è¯¯åˆ¤å¯¼è‡´çš„é”™ä½ã€äº¤å‰é—®é¢˜ã€‚
+    /// </summary>
+    public void InitInfo(int entrance, Cell prevCell, Cell currCell, Cell nextCell)
+    {
+        this.entrance = entrance;
+        this.isRed = false;
+
+        isRailForward = false;
+        isRailBack = false;
+        isRailLeft = false;
+        isRailRight = false;
+
+        if (currCell != null)
         {
-            Rail rail = colliders[i].GetComponent<Rail>();
-            Cell cell = colliders[i].GetComponent<Cell>();
-
-            Vector3 direction = (colliders[i].transform.position - this.transform.position).normalized;
-
-            if (rail != null)
-            {
-                if (rail.entrance != entrance)
-                    continue;
-                if (colliders[i].gameObject == this.gameObject)
-                    continue;
-
-                if (Vector3.Dot(direction, Vector3.forward) > 0.8f)
-                    isRailForward = true;
-                if (Vector3.Dot(direction, Vector3.back) > 0.8f)
-                    isRailBack = true;
-                if (Vector3.Dot(direction, Vector3.left) > 0.8f)
-                    isRailLeft = true;
-                if (Vector3.Dot(direction, Vector3.right) > 0.8f)
-                    isRailRight = true;
-            }
-
-            if (cell!= null && (cell.wallList.Count >0 || cell.IsPreviewWall))
-            {
-
-                if (Vector3.Dot(direction, Vector3.forward) > 0.8f)
-                    isWallForward = true;
-                if (Vector3.Dot(direction, Vector3.back) > 0.8f)
-                    isWallBack = true;
-                if (Vector3.Dot(direction, Vector3.left) > 0.8f)
-                    isWallLeft = true;
-                if (Vector3.Dot(direction, Vector3.right) > 0.8f)
-                    isWallRight = true;
-            }
+            CheckNeighborDirection(currCell, prevCell);
+            CheckNeighborDirection(currCell, nextCell);
         }
 
+        ApplyOrientationFromConnections();
+        ChangeMaterial();
+    }
 
+    private void CheckNeighborDirection(Cell curr, Cell neighbor)
+    {
+        if (neighbor == null)
+            return;
+
+        int dx = neighbor.X - curr.X;
+        int dz = neighbor.Z - curr.Z;
+
+        if (dz > 0) isRailForward = true;
+        else if (dz < 0) isRailBack = true;
+
+        if (dx < 0) isRailLeft = true;
+        else if (dx > 0) isRailRight = true;
+    }
+
+    private void ApplyOrientationFromConnections()
+    {
         isStraight = false;
         isBend = true;
-        
-        if (isWallForward && isWallRight || (isRailLeft && isRailBack))
+
+        if (isRailLeft && isRailBack)
         {
-            //ÓÒÉÏÍä
-            this.transform.rotation = Quaternion.AngleAxis(90, Vector3.up);
+            // å·¦ <-> ä¸‹ å¼¯è½¨
+            transform.rotation = Quaternion.AngleAxis(90f, Vector3.up);
             return;
         }
-        if (isWallForward && isWallLeft || (isRailRight && isRailBack))
+        if (isRailRight && isRailBack)
         {
-            //×óÉÏÍä
-            this.transform.rotation = Quaternion.AngleAxis(0, Vector3.up);
+            // å³ <-> ä¸‹ å¼¯è½¨
+            transform.rotation = Quaternion.AngleAxis(0f, Vector3.up);
             return;
         }
-        if (isWallBack && isWallRight || (isRailLeft && isRailForward))
+        if (isRailLeft && isRailForward)
         {
-            //ÓÒÏÂÍä
-            this.transform.rotation = Quaternion.AngleAxis(180, Vector3.up);
+            // å·¦ <-> ä¸Š å¼¯è½¨
+            transform.rotation = Quaternion.AngleAxis(180f, Vector3.up);
             return;
         }
-        if (isWallBack && isWallLeft || (isRailRight && isRailForward))
+        if (isRailRight && isRailForward)
         {
-            //×óÏÂÍä
-            this.transform.rotation = Quaternion.AngleAxis(-90, Vector3.up);
+            // å³ <-> ä¸Š å¼¯è½¨
+            transform.rotation = Quaternion.AngleAxis(-90f, Vector3.up);
             return;
         }
 
         isBend = false;
         isStraight = true;
 
-        if (isWallForward || isWallBack || isRailLeft || isRailRight)
+        if (isRailLeft || isRailRight)
         {
-            //Ö±
-            
-            this.transform.rotation = Quaternion.AngleAxis(90, Vector3.up);
-            return;
-        }
-        if (isWallLeft || isWallRight || isRailForward || isRailBack)
-        {
-            //Ö±
-            this.transform.rotation = Quaternion.AngleAxis(0, Vector3.up);
+            // å·¦å³ç›´è½¨
+            transform.rotation = Quaternion.AngleAxis(90f, Vector3.up);
             return;
         }
 
+        // ä¸Šä¸‹ç›´è½¨ï¼ˆé»˜è®¤ï¼‰
+        transform.rotation = Quaternion.AngleAxis(0f, Vector3.up);
     }
 
-    
     public void ChangeMaterial()
     {
+        if (meshRenderer == null)
+            meshRenderer = GetComponent<MeshRenderer>();
+        if (meshRenderer == null)
+            return;
+
+        EnsureMaterials();
+
         if (isRed)
         {
-            if (isBend)
-                GetComponent<MeshRenderer>().materials = bendRedRail;
-            if (isStraight)
-                GetComponent<MeshRenderer>().materials = straightRedRail;
+            meshRenderer.sharedMaterials = isBend ? bendRedRail : straightRedRail;
         }
         else
         {
-            if (isStraight)
-                GetComponent<MeshRenderer>().materials = straightRail;
-            if (isBend) 
-                GetComponent<MeshRenderer>().materials = bendRail;
+            meshRenderer.sharedMaterials = isBend ? bendRail : straightRail;
         }
     }
 
     public IEnumerator YieldRotateAndMaterial()
     {
-        yield return new WaitForSeconds(0.01f);
-        RotateDirection();
+        yield return null;
         ChangeMaterial();
     }
 
-
     private void OnDisable()
     {
-        isWallForward = false;
-        isWallBack = false;
-        isWallLeft = false;
-        isWallRight = false;
         isRailForward = false;
         isRailBack = false;
         isRailLeft = false;
         isRailRight = false;
-
+        isStraight = false;
+        isBend = false;
         isRed = false;
-    }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawLine(this.transform.position + Vector3.up + Vector3.forward, this.transform.position + Vector3.up + Vector3.forward + Vector3.down);
-        Gizmos.DrawLine(this.transform.position + Vector3.up + Vector3.back, this.transform.position + Vector3.up + Vector3.back + Vector3.down);
-        Gizmos.DrawLine(this.transform.position + Vector3.up + Vector3.left, this.transform.position + Vector3.up + Vector3.left + Vector3.down);
-        Gizmos.DrawLine(this.transform.position + Vector3.up + Vector3.right, this.transform.position + Vector3.up + Vector3.right + Vector3.down);
     }
 }

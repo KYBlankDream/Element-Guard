@@ -14,12 +14,12 @@ public class MonsterGeneratorTip : MonoBehaviour,IPointerClickHandler
     int entranceCount;
     RectTransform rectTrans;
 
-    float coolDown;//µ¹¼ÆÊ±
-    float second;//µ±Ç°ÃëÊı
+    float coolDown;//å€’è®¡æ—¶
+    float second;//å½“å‰ç§’æ•°
 
-    public bool isActive = true; // UI ÊÇ·ñ¿É¼û£¨½öµ±Ò»²¨¹ÖÎï½áÊøºó¿É¼û£©
+    public bool isActive = true; // UI æ˜¯å¦å¯è§ï¼ˆä»…å½“ä¸€æ³¢æ€ªç‰©ç»“æŸåå¯è§ï¼‰
 
-    Image countDownImage;//µ¹¼ÆÊ±Í¼Æ¬
+    Image countDownImage;//å€’è®¡æ—¶å›¾ç‰‡
 
     public void InitInfo(int entrance,int entranceCount)
     {
@@ -35,7 +35,7 @@ public class MonsterGeneratorTip : MonoBehaviour,IPointerClickHandler
         MonsterGenerator.Instance().AddAllTips(this);
     }
 
-    #region ¹ÖÎïÉú³ÉÌáÊ¾
+    #region æ€ªç‰©ç”Ÿæˆæç¤º
     void StartGeneratorTipPos()
     {
         RectTransform canvasTran = UIMgr.Instance().canvas.GetComponent<RectTransform>();
@@ -63,7 +63,7 @@ public class MonsterGeneratorTip : MonoBehaviour,IPointerClickHandler
         {
             isActive = false;
             ShowHide(false);
-            MonsterGenerator.Instance().StartGenerator(entrance, this, false);// **µ¹¼ÆÊ±½áÊøºó×Ô¶¯Éú³É¹ÖÎï**
+            MonsterGenerator.Instance().StartGenerator(entrance, this, false);// **å€’è®¡æ—¶ç»“æŸåè‡ªåŠ¨ç”Ÿæˆæ€ªç‰©**
         }
     }
 
@@ -80,14 +80,13 @@ public class MonsterGeneratorTip : MonoBehaviour,IPointerClickHandler
     }
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (!isActive) return; // Ö»ÓĞµ±Ç° UI ¿É¼ûÊ±²ÅÄÜ´¥·¢
+        if (!isActive) return; // åªæœ‰å½“å‰ UI å¯è§æ—¶æ‰èƒ½è§¦å‘
 
         isActive = false;
+        ShowHide(false);
 
-        for (int i = 1; i <= entranceCount; i++)
-        {
-            MonsterGenerator.Instance().StartGenerator(i, this,true);
-        }
+        // å„å…¥å£ç‹¬ç«‹æ§åˆ¶ï¼šç‚¹å‡»å“ªä¸ªå…¥å£çš„æç¤ºå›¾æ ‡ï¼Œåªæå‰è§¦å‘è¯¥å…¥å£çš„å½“å‰æ³¢æ¬¡
+        MonsterGenerator.Instance().StartGenerator(entrance, this, true);
     }
 
 

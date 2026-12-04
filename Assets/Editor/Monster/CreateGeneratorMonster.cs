@@ -1,353 +1,304 @@
-using NUnit.Framework;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEditor;
-using UnityEditorInternal;
 using UnityEngine;
 
-
+/// <summary>
+/// å…³å¡æ€ªç‰©æ³¢æ¬¡ç¼–è¾‘å™¨ï¼ˆæ–¹æ¡ˆ A â€” æ—¶é—´è½´å°ç»„åˆ·æ€ª + å¤šå…¥å£ç‹¬ç«‹æ³¢æ¬¡ï¼‰ï¼š
+/// - æ¯ä¸ªå…¥å£ç‹¬ç«‹é…ç½®æ€»æ³¢æ•°ã€å„æ³¢ç‹¬ç«‹å€’è®¡æ—¶(waveDelay)ä¸å¤šä¸ªå¹¶è¡Œ/æ—¶é—´è½´åˆ·æ€ªå°ç»„(SpawnGroupInfo)ï¼›
+/// - æ¯ä¸ªå°ç»„æ”¯æŒé…ç½®ï¼šæ€ªç‰©ç±»å‹ã€æ•°é‡ã€ç»„å†…é—´éš”ï¼ˆ0 = åŒæ—¶é½å‡ºï¼‰ã€ç›¸å¯¹æœ¬æ³¢å¼€å§‹å»¶è¿Ÿ(startTimeOffset)ï¼›
+/// - 100% å…¼å®¹æ—§ç‰ˆ MonsterGeneratorData.jsonï¼Œæ”¯æŒä¸€é”®å°†æ—§ç‰ˆæ€ªç‰©åˆ—è¡¨å¯¼å…¥ä¸ºæ—¶é—´è½´å°ç»„ã€‚
+/// </summary>
 public class CreateGeneratorMonster : EditorWindow
 {
-    static CreateGeneratorMonster window;
+    private MonsterGeneratorData monsterGeneratorData;
+    private MonsterGeneratorInfo monsterGeneratorInfo;
 
-    public MonsterGeneratorData monsterGeneratorData;//¹ÖÎïÉú³ÉÊı¾İ
-    public MonsterGeneratorInfo monsterGeneratorInfo;//¹ÖÎïÉú³Éµ¥¸öÊı¾İ
+    private int levelId = 1;
+    private int loadedLevelId = -1;
 
-    public int levelId = 1;//¹Ø¿¨
-    public int beforeLevelIndex = 99;//Ö®Ç°¹Ø¿¨Êı
+    private int currentEntrance = 1; // 1-based
+    private int entranceTotalCount = 1;
+    private int currentWave = 1;     // 1-based
+    private int currentEntranceMaxWaves = 3;
 
-    public Dictionary<string, int> allWaveDic = new Dictionary<string, int>();//Ã¿¸öÈë¿ÚµÄ¶àÉÙ²¨Êı
-    int allWave;//µ±Ç°Èë¿Ú¹ÖÎïÉú³É×Ü²¨Êı
-    int beforeEntrance;//Ö®Ç°Èë¿Ú
-    int currentEntrance;//µ±Ç°Èë¿Ú
-    string[] entranceCount;//È«²¿Èë¿Ú
+    private int firstWaveTime = 3;
+    private int waveTime = 5;
+    private int waveOneTime = 2;
 
-    //¹ÖÎïÃ¿²¨£¬Ã¿²¨ĞèÒª³öÏÖµÄ¹ÖÎï½øĞĞÏÈ½øÏÈ³ö
-    public MonsterInfo monsterInfo;
+    private List<MonsterInfo> allMonsterInfos = new List<MonsterInfo>();
+    private string[] monsterNames = new string[0];
 
-    public int firstWaveTime;//Ê×´Î²¨Êı³öÏÖÊ±¼ä
-    public int waveTime;//²¨ÊıÖ®¼ä¼ä¸ô
-    public int waveOneTime;//²¨ÊıÄÚ¹ÖÎï³öÏÖ¼ä¸ô
+    private Vector2 scrollPos;
 
-
-    public int index;
-    public string[] nameCount;
-    public int currentWave;//µ±Ç°ÉèÖÃ²¨Êı
-    public string[] waveSelectCount;
-
-    List<ReorderableList> list = new List<ReorderableList>();
-    int indexWave = 0;
-    string indexName;
-
-    Vector2 ve;
-
-    [MenuItem("±à¼­Æ÷ÍØÕ¹/¹Ø¿¨¹ÖÎï´°¿Ú/´´½¨¹Ø¿¨ÖĞ¹ÖÎïÊı¾İ")]
+    [MenuItem("ç¼–è¾‘å™¨æ‹“å±•/å…³å¡æ€ªç‰©çª—å£/åˆ›å»ºå…³å¡ä¸­æ€ªç‰©æ•°æ®")]
     public static void Create()
     {
-        window = EditorWindow.GetWindow<CreateGeneratorMonster>();
+        CreateGeneratorMonster window = EditorWindow.GetWindow<CreateGeneratorMonster>("å…³å¡æ€ªç‰©æ³¢æ¬¡ç¼–è¾‘");
+        window.minSize = new Vector2(640f, 520f);
         window.Show();
     }
 
     private void OnEnable()
     {
         monsterGeneratorData = DataMgr.Instance().MonsterGeneratorData;
+        LoadMonsterChoices();
+        LoadLevel(levelId);
+    }
 
-        //ÉèÖÃÒ»Ğ©¹Ì¶¨µÄÖµ
-        if(monsterGeneratorData!= null && monsterGeneratorData.monsterGeneratorInfoList.Count > 0)
+    private void LoadMonsterChoices()
+    {
+        allMonsterInfos.Clear();
+        List<MonsterInfo> list = DataMgr.Instance().GetAllMonsterInfo();
+        if (list != null)
         {
-            SetMonsterGeneratorInfo(monsterGeneratorData.monsterGeneratorInfoList[levelId - 1]);
-            SetEntranceCount(monsterGeneratorData.monsterGeneratorInfoList[levelId - 1]);
-            SetWaveSelectCount(monsterGeneratorData.monsterGeneratorInfoList[levelId - 1]);
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null && !string.IsNullOrEmpty(list[i].resName))
+                    allMonsterInfos.Add(list[i]);
+            }
         }
 
+        monsterNames = new string[allMonsterInfos.Count];
+        for (int i = 0; i < allMonsterInfos.Count; i++)
+        {
+            monsterNames[i] = string.IsNullOrEmpty(allMonsterInfos[i].characterName)
+                ? allMonsterInfos[i].resName
+                : allMonsterInfos[i].characterName;
+        }
+    }
 
-        SetMonsterName();
+    private void LoadLevel(int targetLevelId)
+    {
+        loadedLevelId = targetLevelId;
+        monsterGeneratorInfo = DataMgr.Instance().GetMonsterGeneratorInfo(targetLevelId);
+
+        LevelInfo lvInfo = DataMgr.Instance().GetLevelInfo(targetLevelId);
+        entranceTotalCount = (lvInfo != null && lvInfo.startPosList != null && lvInfo.startPosList.Count > 0)
+            ? lvInfo.startPosList.Count
+            : 1;
+
+        if (monsterGeneratorInfo != null)
+        {
+            firstWaveTime = monsterGeneratorInfo.firstWaveTime;
+            waveTime = monsterGeneratorInfo.waveTime;
+            waveOneTime = monsterGeneratorInfo.waveOneTime;
+        }
+        else
+        {
+            firstWaveTime = 3;
+            waveTime = 5;
+            waveOneTime = 2;
+        }
+
+        currentEntrance = Mathf.Clamp(currentEntrance, 1, entranceTotalCount);
+        SyncEntranceWaveCount();
+    }
+
+    private void SyncEntranceWaveCount()
+    {
+        if (monsterGeneratorInfo != null)
+        {
+            int maxW = monsterGeneratorInfo.GetEntranceMaxWave(currentEntrance);
+            currentEntranceMaxWaves = Mathf.Max(1, maxW);
+        }
+        else
+        {
+            currentEntranceMaxWaves = 3;
+        }
+        currentWave = Mathf.Clamp(currentWave, 1, currentEntranceMaxWaves);
+    }
+
+    private void EnsureMonsterGeneratorInfo()
+    {
+        if (monsterGeneratorInfo != null)
+            return;
+
+        Dictionary<string, int> allWaveDic = new Dictionary<string, int>();
+        for (int e = 1; e <= entranceTotalCount; e++)
+            allWaveDic[e.ToString()] = currentEntranceMaxWaves;
+
+        monsterGeneratorInfo = new MonsterGeneratorInfo(levelId, allWaveDic, firstWaveTime, waveTime, waveOneTime);
+        monsterGeneratorData.AddMonsterGeneratorInfo(levelId, monsterGeneratorInfo);
     }
 
     private void OnGUI()
     {
-        levelId = EditorGUILayout.IntField("¹Ø¿¨", levelId);
-        if(entranceCount != null&& entranceCount.Length > 0)
-        {
-            currentEntrance = EditorGUILayout.Popup("Èë¿Ú", currentEntrance, entranceCount);
-            allWave = EditorGUILayout.IntField("¹ÖÎïÉú³É×Ü²¨Êı", allWave);
+        EditorGUILayout.Space(6f);
+        EditorGUILayout.LabelField("å…³å¡æ€ªç‰©æ³¢æ¬¡ç¼–è¾‘å™¨ï¼ˆå¤šå…¥å£ç‹¬ç«‹æ³¢æ¬¡ + æ—¶é—´è½´å°ç»„åˆ·æ€ªï¼‰", EditorStyles.boldLabel);
 
+        // 1. å…³å¡ & å…¨å±€é»˜è®¤æ—¶é—´
+        EditorGUILayout.BeginVertical("box");
+        int newLevelId = EditorGUILayout.IntField("å…³å¡ ID", levelId);
+        if (newLevelId < 1) newLevelId = 1;
+        if (newLevelId != loadedLevelId)
+        {
+            levelId = newLevelId;
+            LoadLevel(levelId);
         }
 
-        firstWaveTime = EditorGUILayout.IntField("Ê×²¨³öÏÖÊ±¼ä", firstWaveTime);
-        waveTime = EditorGUILayout.IntField("²¨ÊıÖ®¼ä¼ä¸ô", waveTime);
-        waveOneTime = EditorGUILayout.IntField("²¨ÊıÄÚ¹ÖÎï³öÏÖ¼ä¸ô", waveOneTime);
+        EditorGUILayout.BeginHorizontal();
+        firstWaveTime = Mathf.Max(0, EditorGUILayout.IntField("é»˜è®¤é¦–æ³¢å€’è®¡æ—¶(s)", firstWaveTime));
+        waveTime = Mathf.Max(0, EditorGUILayout.IntField("é»˜è®¤æ³¢é—´é—´éš”(s)", waveTime));
+        waveOneTime = Mathf.Max(0, EditorGUILayout.IntField("æ—§ç‰ˆé»˜è®¤å•æ€ªé—´éš”(s)", waveOneTime));
+        EditorGUILayout.EndHorizontal();
+        EditorGUILayout.EndVertical();
 
-        //¸ü»»¹Ø¿¨
-        if(beforeLevelIndex != levelId)
-            ChangeLevelId();
-        if (beforeEntrance != currentEntrance)
-            ChangeEntrance();
+        EditorGUILayout.Space(6f);
 
+        // 2. å…¥å£åˆ‡æ¢ & å½“å‰å…¥å£æ€»æ³¢æ•°
+        EditorGUILayout.BeginVertical("box");
+        string[] entLabels = new string[entranceTotalCount];
+        for (int e = 0; e < entranceTotalCount; e++)
+            entLabels[e] = $"å…¥å£ {e + 1}";
 
-        GUILayout.Space(10);
-        if (GUILayout.Button("±£´æ¹Ø¿¨Êı¾İ"))
+        int newEntIdx = EditorGUILayout.Popup("é€‰æ‹©å‡ºç”Ÿå…¥å£ï¼ˆå„å…¥å£æ³¢æ¬¡å®Œå…¨ç‹¬ç«‹ï¼‰", currentEntrance - 1, entLabels);
+        if (newEntIdx + 1 != currentEntrance)
         {
-            RemoveMoreWave();
-            SetReorderableList();
-
-            //µ¥¸ö¹ÖÎïÉú³ÉÊı¾İ = new Ò»¸öÊı¾İ
-            monsterGeneratorInfo = new MonsterGeneratorInfo(levelId, allWaveDic, firstWaveTime, waveTime, waveOneTime);  
-
-            SetEntranceCount(monsterGeneratorInfo);
-            SetWaveSelectCount(monsterGeneratorInfo);
-
-            monsterGeneratorData.AddMonsterGeneratorInfo(levelId, monsterGeneratorInfo);
-
-            monsterGeneratorData.ChangeMonsterGeneratorInfo(levelId, allWaveDic, firstWaveTime, waveTime, waveOneTime);
-
-            monsterGeneratorInfo = DataMgr.Instance().GetMonsterGeneratorInfo(levelId);
-
-            DataMgr.Instance().SaveMonsterGeneratorData(monsterGeneratorData);
+            currentEntrance = newEntIdx + 1;
+            SyncEntranceWaveCount();
         }
 
-        GUILayout.Space(10);
-
-        if(waveSelectCount!= null && waveSelectCount.Length > 0)
-            currentWave = EditorGUILayout.Popup(new GUIContent("µ±Ç°¹ÖÎï²¨Êı"), currentWave ,waveSelectCount);
-
-        if(nameCount.Length > 0)
-            index = EditorGUILayout.Popup("Ìí¼ÓÄÄ¸ö¹ÖÎï", index, nameCount);
-
-        GUILayout.Space(10);
-
-        if (GUILayout.Button(new GUIContent("Ìí¼Ó¹ÖÎï")))
+        int newMaxWaves = Mathf.Max(1, EditorGUILayout.IntField($"å…¥å£ {currentEntrance} æ€»æ³¢æ•°", currentEntranceMaxWaves));
+        if (newMaxWaves != currentEntranceMaxWaves)
         {
-            if (monsterGeneratorInfo == null)
-                return;
-            //µÃµ½¹ÖÎïÊı¾İ
-            monsterInfo = DataMgr.Instance().GetMonsterInfo(nameCount[index]);
-
-            //²¢ÇÒÌí¼Óµ½¹ÖÎïÉú³ÉÊı¾İÖĞ
-            monsterGeneratorData.AddMonsterGeneratorInfo(levelId,currentEntrance+1, currentWave + 1, monsterGeneratorInfo, monsterInfo);
-            //ĞòÁĞ»¯
-            DataMgr.Instance().SaveMonsterGeneratorData(monsterGeneratorData);
-
-            SetReorderableList();
+            currentEntranceMaxWaves = newMaxWaves;
+            currentWave = Mathf.Clamp(currentWave, 1, currentEntranceMaxWaves);
+            EnsureMonsterGeneratorInfo();
+            monsterGeneratorInfo.allWaveDic[currentEntrance.ToString()] = currentEntranceMaxWaves;
         }
 
+        // æ³¢æ¬¡é€‰æ‹©æ¡
+        string[] waveLabels = new string[currentEntranceMaxWaves];
+        for (int w = 0; w < currentEntranceMaxWaves; w++)
+            waveLabels[w] = $"ç¬¬ {w + 1} æ³¢";
 
-        GUILayout.Space(10);
+        currentWave = EditorGUILayout.Popup($"ç¼–è¾‘ å…¥å£ {currentEntrance} çš„æ³¢æ¬¡", currentWave - 1, waveLabels) + 1;
+        EditorGUILayout.EndVertical();
 
+        EditorGUILayout.Space(6f);
 
-        if (list.Count <= 0)
-            return;
+        EnsureMonsterGeneratorInfo();
+        WaveScheduleInfo schedule = monsterGeneratorInfo.GetOrCreateWaveSchedule(currentEntrance, currentWave);
 
+        // 3. æœ¬æ³¢ç‹¬ç«‹å€’è®¡æ—¶ + å°ç»„åˆ—è¡¨
+        EditorGUILayout.BeginVertical("box");
+        EditorGUILayout.LabelField($"å…¥å£ {currentEntrance} â€” ç¬¬ {currentWave} æ³¢æ’æœŸè®¾ç½®", EditorStyles.boldLabel);
 
-        ve = EditorGUILayout.BeginScrollView(ve, false, true, GUILayout.Width(Screen.width));
+        EditorGUILayout.BeginHorizontal();
+        schedule.waveDelay = EditorGUILayout.DoubleField("æœ¬æ³¢ç‹¬ç«‹å€’è®¡æ—¶(sï¼Œ-1=ç”¨é»˜è®¤)", schedule.waveDelay);
+        if (GUILayout.Button("è®¾ä¸ºé»˜è®¤(-1)", GUILayout.Width(96f)))
+            schedule.waveDelay = -1.0;
+        EditorGUILayout.EndHorizontal();
 
-        for (int i = 0; i < list.Count; i++)
+        EditorGUILayout.HelpBox(
+            "è¯´æ˜ï¼šç¬¬ 1 æ³¢å¡« -1 è¡¨ç¤ºç­‰å¾…ç©å®¶ç‚¹å‡»çœ¼ç›å›¾æ ‡å¼€å§‹ï¼›å¡« >0ï¼ˆå¦‚å…¥å£2å¡« 20ï¼‰è¡¨ç¤ºå¼€å±€è‡ªåŠ¨ç‹¬ç«‹å€’è®¡æ—¶ã€‚\n" +
+            "æ¯ä¸ªå°ç»„æŒ‰ã€å»¶è¿Ÿå¼€å§‹(s)ã€‘å¹¶è¡Œæ‰§è¡Œï¼›ã€ç»„å†…é—´éš”(s)ã€‘å¡« 0 è¡¨ç¤ºæœ¬ç»„æ€ªç‰©åŒæ—¶é½å‡ºï¼",
+            MessageType.Info);
+
+        EditorGUILayout.Space(4f);
+
+        EditorGUILayout.BeginHorizontal();
+        if (GUILayout.Button("+ æ·»åŠ åˆ·æ€ªå°ç»„", GUILayout.Height(28f)))
         {
-            list[i].DoLayoutList();
+            string defaultRes = allMonsterInfos.Count > 0 ? allMonsterInfos[0].resName : "åƒµå°¸";
+            string defaultName = monsterNames.Length > 0 ? monsterNames[0] : defaultRes;
+            schedule.groupList.Add(new SpawnGroupInfo(defaultRes, defaultName, 3, 1.0f, 0f));
+        }
 
-            GUILayout.Space(10);
+        if (GUILayout.Button("ä»æ—§ç‰ˆåˆ—è¡¨å¯¼å…¥æœ¬æ³¢", GUILayout.Width(160f), GUILayout.Height(28f)))
+        {
+            ImportLegacyWaveToSchedule(schedule);
+        }
+        EditorGUILayout.EndHorizontal();
+
+        EditorGUILayout.Space(6f);
+
+        // è¡¨å¤´
+        EditorGUILayout.BeginHorizontal();
+        GUILayout.Label("æ€ªç‰©ç±»å‹", EditorStyles.miniBoldLabel, GUILayout.Width(140f));
+        GUILayout.Label("æ•°é‡", EditorStyles.miniBoldLabel, GUILayout.Width(64f));
+        GUILayout.Label("ç»„å†…é—´éš”(s,0=é½å‡º)", EditorStyles.miniBoldLabel, GUILayout.Width(125f));
+        GUILayout.Label("å»¶è¿Ÿå¼€å§‹(s)", EditorStyles.miniBoldLabel, GUILayout.Width(95f));
+        GUILayout.Label("æ“ä½œ", EditorStyles.miniBoldLabel, GUILayout.Width(60f));
+        EditorGUILayout.EndHorizontal();
+
+        scrollPos = EditorGUILayout.BeginScrollView(scrollPos, GUILayout.MinHeight(180f));
+        for (int i = 0; i < schedule.groupList.Count; i++)
+        {
+            SpawnGroupInfo grp = schedule.groupList[i];
+            EditorGUILayout.BeginHorizontal("box");
+
+            int mIdx = FindMonsterIndex(grp.monsterResName);
+            int newMIdx = EditorGUILayout.Popup(mIdx, monsterNames, GUILayout.Width(136f));
+            if (newMIdx >= 0 && newMIdx < allMonsterInfos.Count)
+            {
+                grp.monsterResName = allMonsterInfos[newMIdx].resName;
+                grp.monsterDisplayName = monsterNames[newMIdx];
+            }
+
+            grp.count = Mathf.Max(1, EditorGUILayout.IntField(grp.count, GUILayout.Width(60f)));
+            grp.spawnInterval = System.Math.Max(0.0, EditorGUILayout.DoubleField(grp.spawnInterval, GUILayout.Width(120f)));
+            grp.startTimeOffset = System.Math.Max(0.0, EditorGUILayout.DoubleField(grp.startTimeOffset, GUILayout.Width(90f)));
+
+            if (GUILayout.Button("åˆ é™¤", GUILayout.Width(54f)))
+            {
+                schedule.groupList.RemoveAt(i);
+                EditorGUILayout.EndHorizontal();
+                break;
+            }
+
+            EditorGUILayout.EndHorizontal();
         }
         EditorGUILayout.EndScrollView();
+        EditorGUILayout.EndVertical();
 
-    }
+        EditorGUILayout.Space(8f);
 
-    /// <summary>
-    /// ÒÆ³ı¶àµÄ²¨Êı
-    /// </summary>
-    private void RemoveMoreWave()
-    {
-
-        if (monsterGeneratorInfo == null)
-            return;
-        for (int i = 0; i < allWaveDic[(currentEntrance + 1).ToString()]; i++)
+        if (GUILayout.Button("ä¿å­˜å…³å¡æ€ªç‰©æ•°æ®åˆ° MonsterGeneratorData.json", GUILayout.Height(36f)))
         {
-            if (monsterGeneratorInfo.waveDic.ContainsKey((allWave + 1).ToString()))
-            {
-                allWaveDic.Remove((allWave + 1).ToString());
-                monsterGeneratorInfo.RemoveWaveMonster(currentEntrance,allWave);
-            }
-        }
-
-        allWaveDic[(currentEntrance + 1).ToString()] = allWave;
-    }
-
-    private void DrawNameElement(Rect rect, int index, bool isActive, bool isFocused)
-    {
-
-        if ((index == 0) || !monsterGeneratorInfo.waveDic[(currentEntrance + 1).ToString()].ContainsKey(indexWave.ToString()))
-        {
-            do
-            {
-                indexWave++;
-                if (indexWave >= allWaveDic[(currentEntrance + 1).ToString()] + 1 && !monsterGeneratorInfo.waveDic[(currentEntrance + 1).ToString()].ContainsKey(indexWave.ToString()))
-                {
-                    indexWave = 1;
-
-                    break;
-                }
-
-            } while (!monsterGeneratorInfo.waveDic[(currentEntrance + 1).ToString()].ContainsKey(indexWave.ToString()));
-
-        }
-        if (monsterGeneratorInfo.waveDic.Count > 0 && indexWave <= allWave && index < monsterGeneratorInfo.waveDic[(currentEntrance + 1).ToString()][indexWave.ToString()].Count)
-            indexName = monsterGeneratorInfo.waveDic[(currentEntrance + 1).ToString()][indexWave.ToString()][index].characterName;
-
-
-        rect.y += 2;
-        rect.height = EditorGUIUtility.singleLineHeight;
-
-
-        EditorGUI.HelpBox(rect, "", MessageType.None);//Ã¿ÌõÊı¾İµÄ±³¾°ºĞ×Ó
-        EditorGUI.LabelField(rect, indexName);//ÁĞ±íÖĞÏÔÊ¾µÄÃû×Ö
-        GUI.backgroundColor = Color.white;//£­±³¾°
-    }
-
-
-    public void SetReorderableList()
-    {
-
-        list.Clear();
-        indexWave = 0;
-
-        string entrance = (currentEntrance + 1).ToString();
-
-        if (monsterGeneratorInfo == null || allWaveDic[entrance] <= 0)
-            return;
-        int j =0;
-
-        //±éÀú¹ÖÎïÉú³ÉÊı¾İÖĞµÄËùÓĞ²¨Êı
-        for (int i = 1; i <= allWaveDic[entrance]; i++)
-        {
-            if (!monsterGeneratorInfo.waveDic.ContainsKey(entrance) || !monsterGeneratorInfo.waveDic[entrance].ContainsKey(i.ToString()) || monsterGeneratorInfo.waveDic[entrance][i.ToString()].Count <= 0)
-                continue;
-
-            int index = i;
-
-            list.Add(new ReorderableList(monsterGeneratorInfo.waveDic[entrance][i.ToString()], typeof(MonsterInfo), true, true, false, false));
-
-            list[j].drawElementCallback += DrawNameElement;
-            list[j].drawHeaderCallback += (Rect rect) =>
-            {
-                GUI.Label(rect,"µÚ"+ (currentEntrance+1) + "¸öÈë¿Ú£¬µÚ"+ index.ToString()+"²¨");
-            };
-
-            j++;
+            SaveAll();
         }
     }
 
-    void ChangeLevelId()
+    private int FindMonsterIndex(string resName)
     {
-        beforeLevelIndex = levelId;
-
-        //µ±Ç°¹Ø¿¨µÄ¹ÖÎïÉú³ÉÊı¾İ
-        monsterGeneratorInfo = DataMgr.Instance().GetMonsterGeneratorInfo(levelId);
-        //ÉèÖÃ¹ÖÎïÉú³ÉÊı¾İ
-        SetMonsterGeneratorInfo(monsterGeneratorInfo);
-        //Ë¢ĞÂÃû×ÖÁĞ±í
-        SetReorderableList();
-        //¹ÖÎïÈë¿ÚÊıÁ¿
-        SetEntranceCount(monsterGeneratorInfo);
-        //ÉèÖÃ²¨ÊıÑ¡Ôñ
-        SetWaveSelectCount(monsterGeneratorInfo);
-    }
-    void ChangeEntrance()
-    {
-        beforeEntrance = currentEntrance;
-        allWave = allWaveDic[(currentEntrance+1).ToString()];
-        //ÉèÖÃÑ¡Ôñ²¨Êı
-        SetWaveSelectCount(monsterGeneratorInfo);
-        SetReorderableList();
-
-    }
-
-    void SetMonsterGeneratorInfo(MonsterGeneratorInfo monsterGeneratorInfo)
-    {
-        if (monsterGeneratorInfo == null)
-            return;
-        firstWaveTime = monsterGeneratorInfo.firstWaveTime;
-        waveTime = monsterGeneratorInfo.waveTime;
-        waveOneTime = monsterGeneratorInfo.waveOneTime;
-    }
-    /// <summary>
-    /// ÉèÖÃ¹ÖÎïÃû×Ö
-    /// </summary>
-    void SetMonsterName()
-    {
-        //ËùÓĞ¹ÖÎïÊı¾İ
-        List<MonsterInfo> allMonsterInfo = DataMgr.Instance().GetAllMonsterInfo();
-
-        nameCount = new string[allMonsterInfo.Count];
-
-        //Èç¹ûnameCountÃ»ÓĞÊı¾İ£¬¾ÍËµÃ÷Ã»ÓĞÈÎºÎµÄ¹ÖÎïÊı¾İ£¬È»ºóÖ±½ÓÍË³ö
-        if (nameCount.Length <= 0)
+        for (int i = 0; i < allMonsterInfos.Count; i++)
         {
-            Debug.LogError("²¢Ã»ÓĞÈÎºÎ¹ÖÎïÊı¾İ");
-            return;
+            if (allMonsterInfos[i].resName == resName)
+                return i;
         }
-        //±éÀúËùÓĞ¹ÖÎïÊı¾İ£¬È¡³öÃû×Ö·ÅÈë
-        for (int i = 0; i < allMonsterInfo.Count; i++)
-        {
-            nameCount[i] = allMonsterInfo[i].characterName;
-        }
+        return 0;
     }
 
-    /// <summary>
-    /// ÉèÖÃÈë¿ÚÊıÁ¿
-    /// </summary>
-    /// <param name="monsterGeneratorInfo"></param>
-    void SetEntranceCount(MonsterGeneratorInfo monsterGeneratorInfo)
+    private void ImportLegacyWaveToSchedule(WaveScheduleInfo targetSchedule)
     {
-        int count = DataMgr.Instance().GetLevelInfo(levelId).startPosList.Count;
-
-        entranceCount = new string[count];
-
-        for (int i = 1; i <= entranceCount.Length; i++)
-        {
-            entranceCount[i - 1] = i.ToString();
-            if (!allWaveDic.ContainsKey(i.ToString()))
-                allWaveDic.Add(i.ToString(), 0);
-        }
-
-
-        if (monsterGeneratorInfo == null)
+        if (monsterGeneratorInfo == null || monsterGeneratorInfo.waveDic == null)
             return;
 
-        allWaveDic = monsterGeneratorInfo.allWaveDic;
-
-        if(allWaveDic.Count > count)
+        string entKey = currentEntrance.ToString();
+        string waveKey = currentWave.ToString();
+        if (!monsterGeneratorInfo.waveDic.TryGetValue(entKey, out var entDict) ||
+            !entDict.TryGetValue(waveKey, out var legacyList) ||
+            legacyList == null || legacyList.Count == 0)
         {
-            int co = allWaveDic.Count - count;
-            for (int i = 0; i < co; i++)
-            {
-                allWaveDic.Remove((allWaveDic.Count-i).ToString());
-            }
+            EditorUtility.DisplayDialog("æç¤º", $"å…¥å£ {currentEntrance} ç¬¬ {currentWave} æ³¢æ²¡æœ‰æ—§ç‰ˆæ€ªç‰©åˆ—è¡¨æ•°æ®ã€‚", "ç¡®å®š");
+            return;
         }
 
-        for (int i = 1; i <= count; i++)
-        {
-            if (!monsterGeneratorInfo.allWaveDic.ContainsKey(i.ToString()))
-            {
-                if (!allWaveDic.ContainsKey(i.ToString()))
-                    allWaveDic.Add(i.ToString(), 0);
-            }
-        }
-
-        allWave = allWaveDic[(currentEntrance + 1).ToString()];
+        WaveScheduleInfo converted = MonsterGeneratorInfo.ConvertLegacyListToSchedule(legacyList, waveOneTime);
+        targetSchedule.groupList = converted.groupList;
     }
 
-    /// <summary>
-    /// ÉèÖÃÑ¡Ôñ²¨Êı
-    /// </summary>
-    /// <param name="monsterGeneratorInfo"></param>
-    void SetWaveSelectCount(MonsterGeneratorInfo monsterGeneratorInfo)
+    private void SaveAll()
     {
-        if (monsterGeneratorInfo == null || monsterGeneratorInfo.allWaveDic.Count <= 0)
-            return;
-        waveSelectCount = new string[monsterGeneratorInfo.allWaveDic[(currentEntrance + 1).ToString()]];
-        for (int i = 1; i <= monsterGeneratorInfo.allWaveDic[(currentEntrance + 1).ToString()]; i++)
-        {
-            waveSelectCount[i - 1] = i.ToString();
-        }
+        EnsureMonsterGeneratorInfo();
+        monsterGeneratorInfo.firstWaveTime = firstWaveTime;
+        monsterGeneratorInfo.waveTime = waveTime;
+        monsterGeneratorInfo.waveOneTime = waveOneTime;
+        monsterGeneratorInfo.allWaveDic[currentEntrance.ToString()] = currentEntranceMaxWaves;
+
+        DataMgr.Instance().SaveMonsterGeneratorData(monsterGeneratorData);
+        AssetDatabase.Refresh();
+        EditorUtility.DisplayDialog("ä¿å­˜æˆåŠŸ", $"å·²ä¿å­˜å…³å¡ {levelId}ï¼ˆå…¥å£ {currentEntrance} ç¬¬ {currentWave} æ³¢ç­‰ï¼‰çš„æ€ªç‰©æ’æœŸæ•°æ®ï¼", "ç¡®å®š");
     }
 }

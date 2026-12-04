@@ -9,17 +9,17 @@ public class Wall : MonoBehaviour
     public float y;
     private float beforeY;
 
-    private Cell cell;//¸ñ×Ó
-    private AtkWall atkWall;//Ç½ÉÏµÄÓ¢ĞÛ
+    private Cell cell;//æ ¼å­
+    private AtkWall atkWall;//å¢™ä¸Šçš„è‹±é›„
 
 
     private int needMoney;
 
     public WallInfo wallInfo;
 
-    public bool isCanDestroy;//ÊÇ·ñÄÜ±»´İ»Ù
-    public bool changeIsCanDestroy;//ĞŞ¸ÄµÄ£¬Ö÷Òª»¹ÊÇ·ÅÖ¹Update¶à´Î²Ù×÷£¬ÓÃÓÚÔÚÔËĞĞÖĞ±à¼­ËüÊÇ·ñ¿ÉÒÔ±»´İ»Ù£¬²¢±£´æÊı¾İ
-    public E_WallFunctionType wallFunctionType = E_WallFunctionType.Null;//Ç½µÄ¹¦ÄÜÀàĞÍ
+    public bool isCanDestroy;//æ˜¯å¦èƒ½è¢«æ‘§æ¯
+    public bool changeIsCanDestroy;//ä¿®æ”¹çš„ï¼Œä¸»è¦è¿˜æ˜¯æ”¾æ­¢Updateå¤šæ¬¡æ“ä½œï¼Œç”¨äºåœ¨è¿è¡Œä¸­ç¼–è¾‘å®ƒæ˜¯å¦å¯ä»¥è¢«æ‘§æ¯ï¼Œå¹¶ä¿å­˜æ•°æ®
+    public E_WallFunctionType wallFunctionType = E_WallFunctionType.Null;//å¢™çš„åŠŸèƒ½ç±»å‹
     public float hp;
 
     BoxCollider coll;
@@ -46,7 +46,7 @@ public class Wall : MonoBehaviour
         this.y = wallInfo.pos.y;
         wallFunctionType = wallInfo.wallFunctionType;
 
-        this.transform.SetParent(wallParent, false);//ÉèÖÃ¸¸¶ÔÏó
+        this.transform.SetParent(wallParent, false);//è®¾ç½®çˆ¶å¯¹è±¡
 
         coll = this.transform.AddComponent<BoxCollider>();
         if (isCanDestroy)
@@ -58,7 +58,7 @@ public class Wall : MonoBehaviour
     }
 
     /// <summary>
-    /// Ç½ÊÇ·ñ¿ÉÒÔ·ÅÖÃÓ¢ĞÛ
+    /// å¢™æ˜¯å¦å¯ä»¥æ”¾ç½®è‹±é›„
     /// </summary>
     /// <returns></returns>
     public bool IsWallPut()
@@ -89,6 +89,8 @@ public class Wall : MonoBehaviour
         this.transform.localPosition = localPos;
 
         cell.RemoveWall(this.pos, false);
+        if (cell.wallList.Count <= 0)
+            cell.isBlockedByWall = false;
 
         coll.isTrigger = true;
     }

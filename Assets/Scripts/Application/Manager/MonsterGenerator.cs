@@ -1,76 +1,54 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class MonsterGenerator : SingleMono<MonsterGenerator>
 {
+    public List<CellVector> spawnPosList; // 怪物生成格子
 
-    public List<CellVector> spawnPosList; //怪物生成格子
+    public Dictionary<string, int> alllWaveDic; // 每个入口的怪物生成波数
 
-    public Dictionary<string,int> alllWaveDic;//怪物生成波数
-
-    //怪物每波，每波需要出现的怪物进行先进先出[入口][波数]
+    // 保留旧字段兼容外部引用
     public Dictionary<int, Dictionary<int, Queue>> waveDic = new Dictionary<int, Dictionary<int, Queue>>();
 
-    public int firstWaveTime;//首次波次出现时间
-    public int waveTime;//波次之间间隔
-    public int waveOneTime;//波次内怪物出现间隔
+    public int firstWaveTime; // 默认首次波次出现时间
+    public int waveTime;      // 默认波次之间间隔
+    public int waveOneTime;   // 默认旧版波次内怪物出现间隔
 
     public MonsterGeneratorInfo monsterGeneratorInfo;
 
     private int levelId;
 
-    List<List<Cell>> shortesPathList = new List<List<Cell>>();
+    private List<List<Cell>> shortesPathList = new List<List<Cell>>();
+    private readonly List<MonsterGeneratorTip> allTips = new List<MonsterGeneratorTip>();
 
-
-    List<MonsterGeneratorTip> allTips = new List<MonsterGeneratorTip>();
+    // 各入口独立的当前波次与刷怪状态（不再强制所有入口同步等待）
+    private readonly Dictionary<int, int> entranceCurrentWaveDic = new Dictionary<int, int>();
+    private readonly Dictionary<int, bool> entranceSpawningDic = new Dictionary<int, bool>();
 
     public override void Awake()
     {
         base.Awake();
-        //获得关卡的ID，并且得到怪物生成数据
         levelId = LevelMgr.Instance().levelId;
         this.monsterGeneratorInfo = DataMgr.Instance().GetMonsterGeneratorInfo(levelId);
 
-        //生成位置的格子
         spawnPosList = LevelMgr.Instance().startPosList;
-
         SetShortesPath();
 
-        //总波数的获取
+        if (monsterGeneratorInfo == null)
+            return;
+
         alllWaveDic = monsterGeneratorInfo.allWaveDic;
-
-        for (int m = 1; m <= monsterGeneratorInfo.waveDic.Count; m++)
-        {
-            //遍历本地存储的数据
-            //这里不知道对否
-            int maxWave = monsterGeneratorInfo.waveDic[m.ToString()].Keys.Max(k => int.Parse(k));
-            for (int i = 1; i <= maxWave; i++)
-            {
-                //如果还没有这个入口，那么就添加这个入口
-                if (!waveDic.ContainsKey(m))
-                    waveDic.Add(m, new Dictionary<int, Queue>());
-                //如果这个入口还没有这波，那么就添加这波
-                if (!waveDic[m].ContainsKey(i))
-                    waveDic[m].Add(i, new Queue());
-                //如果这个入口没有这个波数，那么跳过这个波数
-                if (!monsterGeneratorInfo.waveDic[m.ToString()].ContainsKey(i.ToString()))
-                    continue;
-                for (int j = 0; j < monsterGeneratorInfo.waveDic[m.ToString()][i.ToString()].Count; j++)
-                {
-                    //从怪物生成数据中取出
-                    waveDic[m][i].Enqueue(monsterGeneratorInfo.waveDic[m.ToString()][i.ToString()][j]);
-                }
-            }
-        }
-
-
-        
-        //怪物生成和波数之间的各个时间获取
         firstWaveTime = monsterGeneratorInfo.firstWaveTime;
         waveTime = monsterGeneratorInfo.waveTime;
         waveOneTime = monsterGeneratorInfo.waveOneTime;
+
+        int entranceCount = spawnPosList != null ? spawnPosList.Count : 0;
+        for (int e = 1; e <= entranceCount; e++)
+        {
+            entranceCurrentWaveDic[e] = 1;
+            entranceSpawningDic[e] = false;
+        }
     }
 
     /// <summary>
@@ -78,9 +56,7 @@ public class MonsterGenerator : SingleMono<MonsterGenerator>
     /// </summary>
     public void SetShortesPath()
     {
-        //最短路径
         shortesPathList = LevelMgr.Instance().GetShortesPath();
-
         CurrentSceneMonsterResetPath();
     }
 
@@ -89,12 +65,8 @@ public class MonsterGenerator : SingleMono<MonsterGenerator>
     /// </summary>
     public void CurrentSceneMonsterResetPath()
     {
-        //场上的怪物进行重新设置路线
-#warning 这里如果怪物数量多的情况下，需要用到协程来缓解压力，因为这里是找的所有怪物
-        //如果场景上有怪物的情况下
         if (LevelMgr.Instance().CurrentMonsterNum > 0)
         {
-            //怪物重新寻找最短路线(怪物类型，不包括非活动对象，不进行排序)
             Monster[] monsterArray = FindObjectsByType<Monster>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             for (int i = 0; i < monsterArray.Length; i++)
             {
@@ -103,88 +75,154 @@ public class MonsterGenerator : SingleMono<MonsterGenerator>
         }
     }
 
-
     public void AddAllTips(MonsterGeneratorTip tip)
     {
-        if (!allTips.Contains(tip))
-        {
-            allTips.Add(tip);
-        }
-    }
-
-    int currentWave =1;//当前波数
-
-    /// <summary>
-    /// 开始生成怪物
-    /// </summary>
-    public void StartGenerator(int entrance,MonsterGeneratorTip tipComp,bool isPoint)
-    {
-        if (!waveDic[entrance].ContainsKey(currentWave))
+        if (tip == null)
             return;
 
-        if (isPoint)
+        if (!allTips.Contains(tip))
+            allTips.Add(tip);
+
+        // 若该入口第 1 波配置了自定义倒计时(waveDelay > 0)，则自动进入独立倒计时；否则保持等待玩家点击
+        if (monsterGeneratorInfo != null)
         {
-            foreach (var tip in allTips)
+            WaveScheduleInfo firstWave = monsterGeneratorInfo.GetRuntimeWaveSchedule(tip.entrance, 1);
+            if (firstWave == null)
             {
-                tip.ShowHide(false); // **隐藏所有 UI**
+                tip.ShowHide(false);
+            }
+            else if (firstWave.waveDelay > 0.0)
+            {
+                tip.SetSecond((float)firstWave.waveDelay);
             }
         }
-
-        //有几个入口，开几个协程
-        StartCoroutine(SpawnWave(entrance, tipComp));
     }
 
-    private IEnumerator SpawnWave(int entrance, MonsterGeneratorTip tipComp)
+    public int GetEntranceCurrentWave(int entrance)
     {
+        return entranceCurrentWaveDic.TryGetValue(entrance, out int w) ? w : 1;
+    }
 
-        // 如果入口的这波有怪物
-        if (waveDic[entrance][currentWave].Count > 0)
+    public float GetWaveDelay(int entrance, int wave)
+    {
+        if (monsterGeneratorInfo != null)
         {
-            //当这波怪物波数中还有没出完的怪物
-            while (true)
+            WaveScheduleInfo schedule = monsterGeneratorInfo.GetRuntimeWaveSchedule(entrance, wave);
+            if (schedule != null && schedule.waveDelay >= 0.0)
+                return (float)schedule.waveDelay;
+        }
+        return wave <= 1 ? firstWaveTime : waveTime;
+    }
+
+    /// <summary>
+    /// 开始指定入口的当前波次刷怪（各入口完全独立运行，互不阻塞）。
+    /// </summary>
+    public void StartGenerator(int entrance, MonsterGeneratorTip tipComp, bool isPoint)
+    {
+        if (monsterGeneratorInfo == null)
+            return;
+
+        if (entranceSpawningDic.TryGetValue(entrance, out bool spawning) && spawning)
+            return;
+
+        int wave = GetEntranceCurrentWave(entrance);
+        WaveScheduleInfo schedule = monsterGeneratorInfo.GetRuntimeWaveSchedule(entrance, wave);
+        if (schedule == null || schedule.groupList == null || schedule.groupList.Count == 0)
+        {
+            if (tipComp != null)
+                tipComp.ShowHide(false);
+            return;
+        }
+
+        if (isPoint && tipComp != null)
+        {
+            tipComp.ShowHide(false); // 仅隐藏当前入口的提示图标，不影响其他入口独立倒计时
+        }
+
+        StartCoroutine(SpawnWaveCoroutine(entrance, wave, schedule, tipComp));
+    }
+
+    private IEnumerator SpawnWaveCoroutine(int entrance, int wave, WaveScheduleInfo schedule, MonsterGeneratorTip tipComp)
+    {
+        entranceSpawningDic[entrance] = true;
+
+        int remainingGroups = 0;
+        for (int i = 0; i < schedule.groupList.Count; i++)
+        {
+            SpawnGroupInfo group = schedule.groupList[i];
+            if (group == null || string.IsNullOrEmpty(group.monsterResName) || group.count <= 0)
+                continue;
+
+            remainingGroups++;
+            StartCoroutine(SpawnGroupCoroutine(entrance, group, () => remainingGroups--));
+        }
+
+        // 等待本入口当前波次的全部小组刷怪完毕（不等待其他入口）
+        while (remainingGroups > 0)
+        {
+            yield return null;
+        }
+
+        entranceSpawningDic[entrance] = false;
+        int nextWave = wave + 1;
+        entranceCurrentWaveDic[entrance] = nextWave;
+
+        // 仅为本入口安排下一波独立倒计时
+        WaveScheduleInfo nextSchedule = monsterGeneratorInfo.GetRuntimeWaveSchedule(entrance, nextWave);
+        if (nextSchedule != null && nextSchedule.groupList != null && nextSchedule.groupList.Count > 0)
+        {
+            float delay = nextSchedule.waveDelay >= 0.0 ? (float)nextSchedule.waveDelay : waveTime;
+            MonsterGeneratorTip targetTip = tipComp ?? FindTipByEntrance(entrance);
+            if (targetTip != null)
             {
-                //从该波怪物中拿出怪物，先进去的先出来
-                object monsterComp = waveDic[entrance][currentWave].Dequeue();
-
-                //如果队列中是Monster数据，就转为Monster数据并创建
-                if (monsterComp is MonsterInfo)
-                    SpawnMgr.Instance().SpawnMonster(entrance, shortesPathList[entrance - 1], Consts.Res_Monster + (monsterComp as MonsterInfo).resName);
-
-                if (waveDic[entrance][currentWave].Count <= 0)
-                    break;
-
-                //延迟每个怪出现时间
-                yield return new WaitForSeconds(waveOneTime);
-
-            }
-
-            //移除该入口已经加载完的怪物波数
-            waveDic[entrance].Remove(currentWave);
-
-            //这里是为了确保不同入口的 怪物数量不同 导致数量少的入口提前进行判断
-            for (int i = 1; i <= waveDic.Count; i++)
-            {
-                while (true)
+                if (delay <= 0f)
                 {
-                    if (!waveDic[i].ContainsKey(currentWave))
-                        break;
-
-                    yield return null;
-                    continue;
+                    StartGenerator(entrance, targetTip, false);
                 }
-            }
-
-            
-            currentWave++;
-            foreach (var tip in allTips)
-            {
-                if (waveDic[tip.entrance].ContainsKey(currentWave) && waveDic[tip.entrance][currentWave].Count > 0)
+                else
                 {
-                    tip.SetSecond(waveTime);
+                    targetTip.SetSecond(delay);
                 }
-
             }
         }
     }
 
+    private IEnumerator SpawnGroupCoroutine(int entrance, SpawnGroupInfo group, System.Action onGroupFinished)
+    {
+        if (group.startTimeOffset > 0.0)
+            yield return new WaitForSeconds((float)group.startTimeOffset);
+
+        float interval = Mathf.Max(0f, (float)group.spawnInterval);
+
+        for (int i = 0; i < group.count; i++)
+        {
+            if (shortesPathList != null && entrance - 1 >= 0 && entrance - 1 < shortesPathList.Count)
+            {
+                List<Cell> path = shortesPathList[entrance - 1];
+                if (path != null && path.Count > 0)
+                {
+                    SpawnMgr.Instance().SpawnMonster(
+                        entrance,
+                        new List<Cell>(path),
+                        Consts.Res_Monster + group.monsterResName);
+                }
+            }
+
+            // interval == 0 表示本组所有怪物同时齐出
+            if (interval > 0f && i + 1 < group.count)
+                yield return new WaitForSeconds(interval);
+        }
+
+        onGroupFinished?.Invoke();
+    }
+
+    private MonsterGeneratorTip FindTipByEntrance(int entrance)
+    {
+        for (int i = 0; i < allTips.Count; i++)
+        {
+            if (allTips[i] != null && allTips[i].entrance == entrance)
+                return allTips[i];
+        }
+        return null;
+    }
 }

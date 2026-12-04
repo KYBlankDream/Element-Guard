@@ -9,30 +9,30 @@ using static Unity.Burst.Intrinsics.X86.Avx;
 
 public class WallCombination : MonoBehaviour
 {
-    E_WallCombinationType wallCombinationType;//Ç½×éºÏÀàĞÍ
-    bool isBelongWall;//ÊÇ·ñÊôÓÚÇ½
+    E_WallCombinationType wallCombinationType;//å¢™ç»„åˆç±»å‹
+    bool isBelongWall;//æ˜¯å¦å±äºå¢™
 
-    public List<GameObject> previewObjList = new List<GameObject>();//Ô¤ÀÀµÄ¶ÔÏóÁĞ±í
+    public List<GameObject> previewObjList = new List<GameObject>();//é¢„è§ˆçš„å¯¹è±¡åˆ—è¡¨
     ItemInfo itemInfo;
     E_UITab tab;
 
     string resPath;
 
-    Vector3 wallPos;//Ô¤ÀÀµÄÎ»ÖÃ
+    Vector3 wallPos;//é¢„è§ˆçš„ä½ç½®
 
     Cell nowMouseCell;
     Cell beforeMouseCell;
 
 
-    public List<int> ints;//×éºÏµÄÇ½ÊıÁ¿
-    public List<Cell> cellList;//Òª·ÅÖÃµÄ¸ñ×ÓÁĞ±í
+    public List<int> ints;//ç»„åˆçš„å¢™æ•°é‡
+    public List<Cell> cellList;//è¦æ”¾ç½®çš„æ ¼å­åˆ—è¡¨
 
     bool isCanPut;
     bool isRotate;
 
 
     /// <summary>
-    /// ÉèÖÃ×éºÏÀàĞÍ
+    /// è®¾ç½®ç»„åˆç±»å‹
     /// </summary>
     /// <param name="wallCombinationType"></param>
     public void SetCombinationType(E_WallCombinationType wallCombinationType,bool isBelongWall)
@@ -49,10 +49,10 @@ public class WallCombination : MonoBehaviour
         if(!previewObjList.Contains(obj))
             previewObjList.Add(obj);
 
-        //ÉèÖÃ¸¸ÎïÌå
+        //è®¾ç½®çˆ¶ç‰©ä½“
         obj.transform.SetParent(this.transform, false);
 
-        //Ìí¼Ó½Å±¾
+        //æ·»åŠ è„šæœ¬
         PreviewObj previewObj = obj.AddComponent<PreviewObj>();
 
         if (itemInfo == null)
@@ -72,7 +72,7 @@ public class WallCombination : MonoBehaviour
 
 
     /// <summary>
-    /// »ñµÃ9¸ö·½Ïò
+    /// è·å¾—9ä¸ªæ–¹å‘
     /// </summary>
     /// <returns></returns>
     List<int> GetNineDirection()
@@ -130,7 +130,7 @@ public class WallCombination : MonoBehaviour
                         return new List<int> { 2, 4, 5, 7 };
                 }
                 break;
-            case E_WallCombinationType.¶ÌJ:
+            case E_WallCombinationType.çŸ­J:
                 switch (this.transform.eulerAngles.y)
                 {
                     case 0:
@@ -195,7 +195,7 @@ public class WallCombination : MonoBehaviour
                         return new List<int> { 1, 2, 3, 4, 7, 8, 9 };
                 }
                 break;
-            case E_WallCombinationType.Ê®×Ö¼Ü:
+            case E_WallCombinationType.åå­—æ¶:
                 switch (this.transform.eulerAngles.y)
                 {
                     case 0:
@@ -205,7 +205,7 @@ public class WallCombination : MonoBehaviour
                         return new List<int> { 2, 4, 5, 6, 8 };
                 }
                 break;
-            case E_WallCombinationType.Ò»¸ö·½¿é:
+            case E_WallCombinationType.ä¸€ä¸ªæ–¹å—:
                 switch (this.transform.eulerAngles.y)
                 {
                     case 0:
@@ -225,23 +225,23 @@ public class WallCombination : MonoBehaviour
         for (int i = 0; i < ints.Count; i++)
         {
             if (ints[i] == 1)
-                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x - 1, 0, cell.cellPos.z + 1)));//×óÉÏ
+                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x - 1, 0, cell.cellPos.z + 1)));//å·¦ä¸Š
             if (ints[i] == 2)
-                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x, 0, cell.cellPos.z + 1)));//ÉÏ
+                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x, 0, cell.cellPos.z + 1)));//ä¸Š
             if (ints[i] == 3)
-                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x + 1, 0, cell.cellPos.z + 1)));//ÓÒÉÏ
+                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x + 1, 0, cell.cellPos.z + 1)));//å³ä¸Š
             if (ints[i] == 4)
-                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x - 1, 0, cell.cellPos.z)));//×ó
+                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x - 1, 0, cell.cellPos.z)));//å·¦
             if (ints[i] == 5)
-                cellList.Add(cell);//ÖĞ
+                cellList.Add(cell);//ä¸­
             if (ints[i] == 6)
-                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x + 1, 0, cell.cellPos.z)));//ÓÒ
+                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x + 1, 0, cell.cellPos.z)));//å³
             if (ints[i] == 7)
-                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x - 1, 0, cell.cellPos.z - 1)));//×óÏÂ
+                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x - 1, 0, cell.cellPos.z - 1)));//å·¦ä¸‹
             if (ints[i] == 8)
-                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x, 0, cell.cellPos.z - 1)));//ÏÂ
+                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x, 0, cell.cellPos.z - 1)));//ä¸‹
             if (ints[i] == 9)
-                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x + 1, 0, cell.cellPos.z - 1)));//ÓÒÏÂ
+                cellList.Add(LevelMgr.Instance().GetCellByVector(new CellVector(cell.cellPos.x + 1, 0, cell.cellPos.z - 1)));//å³ä¸‹
         }
     }
     private void Update()
@@ -252,12 +252,12 @@ public class WallCombination : MonoBehaviour
         nowMouseCell = LevelMgr.Instance().GetCellByMousePos();
 
 
-        //ÕâÀïÖ÷ÒªÊÇ½©Ê¬×ßµ½¸Ã¸ñ×ÓÄÚ£¬ĞèÒªÇĞ»»ÆÁÕÏ³öÀ´
+        //è¿™é‡Œä¸»è¦æ˜¯åƒµå°¸èµ°åˆ°è¯¥æ ¼å­å†…ï¼Œéœ€è¦åˆ‡æ¢å±éšœå‡ºæ¥
         if(cellList != null && isBelongWall )
         {
             for (int i = 0; i < cellList.Count; i++)
             {
-                //ÒÆ³ıÆÁÕÏ
+                //ç§»é™¤å±éšœ
                 if (!cellList[i].isUpdateActiveArea || cellList[i].IsCanPut() && !previewObjList[i].gameObject.activeSelf)
                 {
                     TipObjectMgr.Instance().RemoveRedBarrier(previewObjList);
@@ -277,32 +277,35 @@ public class WallCombination : MonoBehaviour
 
 
 
-        //Èç¹ûÊó±êµ±Ç°ÏÂµÄ¸ñ×Ó²»ÊÇÏÖÔÚµÄ¸ñ×Ó »òÕß Ğı×ªÁË
+        //å¦‚æœé¼ æ ‡å½“å‰ä¸‹çš„æ ¼å­ä¸æ˜¯ç°åœ¨çš„æ ¼å­ æˆ–è€… æ—‹è½¬äº†
         if (beforeMouseCell != nowMouseCell || isRotate)
         {
              
-            //¾ÍÈÃËûµÈÓÚ
+            //å°±è®©ä»–ç­‰äº
             beforeMouseCell = nowMouseCell;
             isRotate = false;
 
             if (nowMouseCell != null)
             {
-                //È»ºó°Ñ×éºÏµÄÖĞĞÄÉèÖÃ³ÉÏÖÔÚÊó±êÏÂµÄ¸ñ×ÓÎ»ÖÃ
+                //ç„¶åæŠŠç»„åˆçš„ä¸­å¿ƒè®¾ç½®æˆç°åœ¨é¼ æ ‡ä¸‹çš„æ ¼å­ä½ç½®
                 this.transform.position = nowMouseCell.transform.position;
             }
 
 
 
-            //°ÑÖ®Ç°ÉèÖÃµÄ¸ñ×ÓÊÇ·ñÔÚÔ¤ÀÀÇ½ÉèÖÃÎªfalse
+            //æ¯æ¬¡ç§»åŠ¨åˆ°æ–°æ ¼å­æˆ–æ—‹è½¬æ—¶ï¼Œå…ˆæ¸…ç©ºä¸Šä¸€æ ¼æ®‹ç•™çš„çº¢è‰²å±éšœï¼Œé¿å…å¤šä¸ªå±éšœå åŠ æ˜¾ç¤º
+            TipObjectMgr.Instance().RemoveRedBarrier(previewObjList);
+
+            //æŠŠä¹‹å‰è®¾ç½®çš„æ ¼å­æ˜¯å¦åœ¨é¢„è§ˆå¢™è®¾ç½®ä¸ºfalse
             SetPreviewWallIsOn(false);
 
-            //µÃµ½¸ñ×ÓÁĞ±í
+            //å¾—åˆ°æ ¼å­åˆ—è¡¨
             GetCell(nowMouseCell, ints);
 
             if (cellList.Count <= 0)
                 return;
 
-            //Èç¹ûÊôÓÚÇ½£¬¸ñ×ÓÁĞ±íµÄÔ¤ÀÀÇ½ÉèÖÃ³ÉTrue
+            //å¦‚æœå±äºå¢™ï¼Œæ ¼å­åˆ—è¡¨çš„é¢„è§ˆå¢™è®¾ç½®æˆTrue
             if (isBelongWall)
                 SetPreviewWallIsOn(true);
 
@@ -313,22 +316,22 @@ public class WallCombination : MonoBehaviour
 
             if (itemInfo == null || (itemInfo != null && itemInfo.tab != E_UITab.AtkWall))
             {
-                //»­Ïß
+                //ç”»çº¿
                 TipObjectMgr.Instance().DrawPathLine();
-                //´´½¨¿ó³µ
+                //åˆ›å»ºçŸ¿è½¦
                 TipObjectMgr.Instance().CreateMineCarAndSetPath();
 
                 //if (!nowMouseCell.isUpdateActiveArea)
                 //    return;
 
-                //ÏÔÊ¾¸ñ×Ó»î¶¯ÇøÓòÃè±ß
+                //æ˜¾ç¤ºæ ¼å­æ´»åŠ¨åŒºåŸŸæè¾¹
                 TipObjectMgr.Instance().IsShowCellActiveAreaOutline(true);
             }
 
-            //±éÀúÔ¤ÀÀ¶ÔÏóÁĞ±í
+            //éå†é¢„è§ˆå¯¹è±¡åˆ—è¡¨
             for (int i = 0; i < previewObjList.Count; i++)
             {
-                //Ô¤ÀÀ¶ÔÏóµÄÎ»ÖÃ
+                //é¢„è§ˆå¯¹è±¡çš„ä½ç½®
                 if (itemInfo!= null && itemInfo.tab == E_UITab.AtkWall)
                 {
                     if (cellList[i].wallList.Count > 0)
@@ -336,7 +339,7 @@ public class WallCombination : MonoBehaviour
                     else
                         previewObjList[i].GetComponent<PreviewObj>().InitInfo(cellList[i].cellPos, tab);
 
-                    //ÆÁÕÏ²¿·Ö
+                    //å±éšœéƒ¨åˆ†
                     if (!cellList[i].isUpdateActiveArea || TipObjectMgr.Instance().isRed || (isBelongWall && !cellList[i].isCanPutAtkWall))
                         isCanPut = false;
                 }
@@ -344,7 +347,7 @@ public class WallCombination : MonoBehaviour
                 {
                     previewObjList[i].GetComponent<PreviewObj>().InitInfo(cellList[i].cellPos, tab);
 
-                    //ÆÁÕÏ²¿·Ö
+                    //å±éšœéƒ¨åˆ†
                     if (!cellList[i].isUpdateActiveArea || TipObjectMgr.Instance().isRed || (isBelongWall && !cellList[i].isCanPut))
                     {
                         if (!cellList[i].isCanPut)
@@ -377,7 +380,7 @@ public class WallCombination : MonoBehaviour
 
 
     /// <summary>
-    /// È·¶¨·ÅÖÃ
+    /// ç¡®å®šæ”¾ç½®
     /// </summary>
     public bool SurePut()
     {
@@ -385,7 +388,7 @@ public class WallCombination : MonoBehaviour
         List<GameObject> objList = new List<GameObject>();
         if (isCanPut)
         {
-            //´´½¨·ÅÖÃµÄÇ½
+            //åˆ›å»ºæ”¾ç½®çš„å¢™
             for (int i = 0; i < cellList.Count; i++)
             {
                 wallPos = cellList[i].cellPos.GetVector3();
@@ -396,7 +399,7 @@ public class WallCombination : MonoBehaviour
                 WallInfo wallInfo = new WallInfo(wallPos.x,wallPos.y,wallPos.z, resPath);
                 objList.Add(SpawnMgr.Instance().SpawnWall(cellList[i],this.transform.rotation, wallInfo, LevelMgr.Instance().wallParent,isBelongWall));
 
-                //¸üĞÂ×î¶ÌÂ·¾¶
+                //æ›´æ–°æœ€çŸ­è·¯å¾„
                 MonsterGenerator.Instance().SetShortesPath();
             }
 
@@ -422,9 +425,9 @@ public class WallCombination : MonoBehaviour
                                 cellList[i].SetStartIsCanPutAtkWall();
                                 Remove();
                                 LevelMgr.Instance().ChangeMoney(-itemInfo.GetCreateMoney());
-                                //Òş²Ø¸ñ×Ó»î¶¯ÇøÓòÃè±ß
+                                //éšè—æ ¼å­æ´»åŠ¨åŒºåŸŸæè¾¹
                                 TipObjectMgr.Instance().IsShowCellActiveAreaOutline(false);
-                                MusicMgr.Instance().PlaySound("²İÀàĞÍ·½¿é·ÅÖÃ", 4);
+                                MusicMgr.Instance().PlaySound("è‰ç±»å‹æ–¹å—æ”¾ç½®", 4);
                                 return true;
                             }
                         }
@@ -434,26 +437,26 @@ public class WallCombination : MonoBehaviour
                         objList[0].AddComponent<Ore>();
                         Remove();
                         LevelMgr.Instance().ChangeMoney(-itemInfo.GetCreateMoney());
-                        //Òş²Ø¸ñ×Ó»î¶¯ÇøÓòÃè±ß
+                        //éšè—æ ¼å­æ´»åŠ¨åŒºåŸŸæè¾¹
                         TipObjectMgr.Instance().IsShowCellActiveAreaOutline(false);
-                        MusicMgr.Instance().PlaySound("²İÀàĞÍ·½¿é·ÅÖÃ", 4);
+                        MusicMgr.Instance().PlaySound("è‰ç±»å‹æ–¹å—æ”¾ç½®", 4);
                         return true;
 
                     case E_UITab.BackPack:
 
                         if(itemInfo.currentNum > 0)
                         {
-                            //ÒÆ³ı±³°üÊı¾İÖĞµÄÊı¾İ
+                            //ç§»é™¤èƒŒåŒ…æ•°æ®ä¸­çš„æ•°æ®
                             BackPackMgr.Instance().RemoveItem(itemInfo.itemId);
-                            //¸üĞÂÒ»ÏÂItemInfoµÄÊı¾İ£¬±£³ÖcurrentNumµÄÒ»ÖÂ
+                            //æ›´æ–°ä¸€ä¸‹ItemInfoçš„æ•°æ®ï¼Œä¿æŒcurrentNumçš„ä¸€è‡´
                             itemInfo = BackPackMgr.Instance().GetItemInfo(itemInfo.itemId);
 
                             if (itemInfo == null || itemInfo.currentNum <= 0)
                             {
                                 Remove();
-                                //Òş²Ø¸ñ×Ó»î¶¯ÇøÓòÃè±ß
+                                //éšè—æ ¼å­æ´»åŠ¨åŒºåŸŸæè¾¹
                                 TipObjectMgr.Instance().IsShowCellActiveAreaOutline(false);
-                                MusicMgr.Instance().PlaySound("²İÀàĞÍ·½¿é·ÅÖÃ", 4);
+                                MusicMgr.Instance().PlaySound("è‰ç±»å‹æ–¹å—æ”¾ç½®", 4);
                                 return true;
                             }
                         }
@@ -462,20 +465,20 @@ public class WallCombination : MonoBehaviour
                     default:
                         Remove();
                         LevelMgr.Instance().ChangeMoney(-itemInfo.GetCreateMoney());
-                        //Òş²Ø¸ñ×Ó»î¶¯ÇøÓòÃè±ß
+                        //éšè—æ ¼å­æ´»åŠ¨åŒºåŸŸæè¾¹
                         TipObjectMgr.Instance().IsShowCellActiveAreaOutline(false);
-                        MusicMgr.Instance().PlaySound("²İÀàĞÍ·½¿é·ÅÖÃ", 4);
+                        MusicMgr.Instance().PlaySound("è‰ç±»å‹æ–¹å—æ”¾ç½®", 4);
                         return true;
                 }
 
             }
             else
             {
-                //²¢ÇÒÒÆ³ı×Ô¼º£¬ĞèÒª¿´Çé¿ö½øĞĞ¿ÛÇ®£¬Ëæ»ú¶íÂŞË¹·½¿é²»ĞèÒª£¬ÁíÍâĞèÒª
+                //å¹¶ä¸”ç§»é™¤è‡ªå·±ï¼Œéœ€è¦çœ‹æƒ…å†µè¿›è¡Œæ‰£é’±ï¼Œéšæœºä¿„ç½—æ–¯æ–¹å—ä¸éœ€è¦ï¼Œå¦å¤–éœ€è¦
                 Remove();
-                //Òş²Ø¸ñ×Ó»î¶¯ÇøÓòÃè±ß
+                //éšè—æ ¼å­æ´»åŠ¨åŒºåŸŸæè¾¹
                 TipObjectMgr.Instance().IsShowCellActiveAreaOutline(false);
-                MusicMgr.Instance().PlaySound("²İÀàĞÍ·½¿é·ÅÖÃ", 4);
+                MusicMgr.Instance().PlaySound("è‰ç±»å‹æ–¹å—æ”¾ç½®", 4);
                 return true;
             }
         }
@@ -483,12 +486,12 @@ public class WallCombination : MonoBehaviour
     }
 
     /// <summary>
-    /// Ğı×ª
+    /// æ—‹è½¬
     /// </summary>
     public void Rotate()
     {
         isRotate = true;
-        //ÈÆ×Å×Ô¼º×ª
+        //ç»•ç€è‡ªå·±è½¬
         this.transform.rotation *= Quaternion.AngleAxis(90, Vector3.up);
         ints = GetNineDirection();
 
@@ -496,15 +499,17 @@ public class WallCombination : MonoBehaviour
 
     public void Remove()
     {
-        //Ô¤ÀÀÇ½ÏÂµÄ¸ñ×Ó»Ö¸´×´Ì¬
+        TipObjectMgr.Instance().RemoveRedBarrier(previewObjList);
+
+        //é¢„è§ˆå¢™ä¸‹çš„æ ¼å­æ¢å¤çŠ¶æ€
         SetPreviewWallIsOn(false);
 
-        //ÒÆ³ıÌú¹ì
+        //ç§»é™¤é“è½¨
         TipObjectMgr.Instance().RemovePathLine();
-        //ÒÆ³ı¿ó³µ
+        //ç§»é™¤çŸ¿è½¦
         TipObjectMgr.Instance().RemoveMineCar();
 
-        //Òş²Ø¸ñ×Ó»î¶¯ÇøÓòÃè±ß
+        //éšè—æ ¼å­æ´»åŠ¨åŒºåŸŸæè¾¹
         TipObjectMgr.Instance().IsShowCellActiveAreaOutline(false);
 
         for (int i = 0; i < previewObjList.Count; i++)
@@ -512,12 +517,12 @@ public class WallCombination : MonoBehaviour
             previewObjList[i].GetComponent<PreviewObj>().RemoveSon();
         }
 
-        //É¾³ı×Ô¼º
+        //åˆ é™¤è‡ªå·±
         Destroy(gameObject);
     }
 
     /// <summary>
-    /// ÉèÖÃÔ¤ÀÀÇ½µÄ¸ñ×Ó×´Ì¬
+    /// è®¾ç½®é¢„è§ˆå¢™çš„æ ¼å­çŠ¶æ€
     /// </summary>
     /// <param name="isOn"></param>
     void SetPreviewWallIsOn(bool isOn)

@@ -267,6 +267,7 @@ public class LevelMgr : Single<LevelMgr>
                 startCellObj.transform.position = startPosList[index].GetVector3();
                 Cell startCell = startCellObj.AddComponent<Cell>();
                 startCell.isUpdateActiveArea = cell.isUpdateActiveArea;
+                MCAtmosphereMgr.ApplyToHierarchy(startCellObj);
             });
         }
 

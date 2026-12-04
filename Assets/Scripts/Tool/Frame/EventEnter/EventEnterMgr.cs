@@ -33,10 +33,10 @@ public class EventEnterMgr : Single<EventEnterMgr>
 {
     public Dictionary<string,IEventInfo> eventDic = new Dictionary<string,IEventInfo>();
     /// <summary>
-    /// Ìí¼ÓÊÂ¼ş¼àÌı
+    /// æ·»åŠ äº‹ä»¶ç›‘å¬
     /// </summary>
-    /// <param name="eventName">ÊÂ¼şÃû³Æ</param>
-    /// <param name="action">¶ÔÓ¦µÄÎ¯ÍĞÊÂ¼ş</param>
+    /// <param name="eventName">äº‹ä»¶åç§°</param>
+    /// <param name="action">å¯¹åº”çš„å§”æ‰˜äº‹ä»¶</param>
     public void AddListener(string eventName,UnityAction action)
     {
         if (eventDic.ContainsKey(eventName))
@@ -62,10 +62,10 @@ public class EventEnterMgr : Single<EventEnterMgr>
     }
 
     /// <summary>
-    /// Ö´ĞĞÊÂ¼ş
+    /// æ‰§è¡Œäº‹ä»¶
     /// </summary>
-    /// <param name="eventName">ÊÂ¼şÃû³Æ</param>
-    /// <param name="info">Òª´«µİµÄÊÂ¼ş²ÎÊı</param>
+    /// <param name="eventName">äº‹ä»¶åç§°</param>
+    /// <param name="info">è¦ä¼ é€’çš„äº‹ä»¶å‚æ•°</param>
     public void EventTrigger(string eventName)
     {
         if (eventDic.ContainsKey(eventName))
@@ -83,10 +83,10 @@ public class EventEnterMgr : Single<EventEnterMgr>
     }
 
     /// <summary>
-    /// ÒÆ³ı¶ÔÓ¦Î¯ÍĞÊÂ¼ş¼àÌı
+    /// ç§»é™¤å¯¹åº”å§”æ‰˜äº‹ä»¶ç›‘å¬
     /// </summary>
-    /// <param name="eventName">ÊÂ¼şÃû³Æ</param>
-    /// <param name="action">¶ÔÓ¦µÄÎ¯ÍĞÊÂ¼ş</param>
+    /// <param name="eventName">äº‹ä»¶åç§°</param>
+    /// <param name="action">å¯¹åº”çš„å§”æ‰˜äº‹ä»¶</param>
     public void RemoveListener(string eventName,UnityAction action)
     {
         if (eventDic.ContainsKey(eventName))
@@ -105,7 +105,7 @@ public class EventEnterMgr : Single<EventEnterMgr>
 
 
     /// <summary>
-    /// Çå³ıËùÓĞÊÂ¼ş
+    /// æ¸…é™¤æ‰€æœ‰äº‹ä»¶
     /// </summary>
     public void RemoveAll()
     {
@@ -113,31 +113,43 @@ public class EventEnterMgr : Single<EventEnterMgr>
     }
 
     /// <summary>
-    /// ÅĞ¶ÏÊÇ·ñÓĞÕâ¸öÃû×ÖµÄÊÂ¼ş¼àÌı
+    /// åˆ¤æ–­æ˜¯å¦æœ‰è¿™ä¸ªåå­—çš„äº‹ä»¶ç›‘å¬
     /// </summary>
     /// <param name="eventName"></param>
     /// <param name="action"></param>
     /// <returns></returns>
-    public bool IsHasNameEvent(string eventName,UnityAction action)
+    public bool IsHasNameEvent(string eventName, UnityAction action)
     {
-        if (eventDic.ContainsKey(eventName))
+        if (action == null || !eventDic.ContainsKey(eventName))
+            return false;
+
+        EventInfo info = eventDic[eventName] as EventInfo;
+        if (info == null || info.action == null)
+            return false;
+
+        Delegate[] list = info.action.GetInvocationList();
+        for (int i = 0; i < list.Length; i++)
         {
-            if ((eventDic[eventName] as EventInfo).action.Target == action.Target)
-            {
+            if (list[i].Target == action.Target && list[i].Method == action.Method)
                 return true;
-            }
         }
         return false;
     }
 
     public bool IsHasNameEvent<T>(string eventName, UnityAction<T> action)
     {
-        if (eventDic.ContainsKey(eventName))
+        if (action == null || !eventDic.ContainsKey(eventName))
+            return false;
+
+        EventInfo<T> info = eventDic[eventName] as EventInfo<T>;
+        if (info == null || info.action == null)
+            return false;
+
+        Delegate[] list = info.action.GetInvocationList();
+        for (int i = 0; i < list.Length; i++)
         {
-            if ((eventDic[eventName] as EventInfo<T>).action.Target == action.Target)
-            {
+            if (list[i].Target == action.Target && list[i].Method == action.Method)
                 return true;
-            }
         }
         return false;
     }

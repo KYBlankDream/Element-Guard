@@ -10,9 +10,9 @@ public class SpawnMgr : Single<SpawnMgr>
 {
 
     /// <summary>
-    /// Éú³É¶ÔÏó
+    /// ç”Ÿæˆå¯¹è±¡
     /// </summary>
-    /// <param name="resPath">Â·¾¶</param>
+    /// <param name="resPath">è·¯å¾„</param>
     /// <returns></returns>
     public GameObject SpawnGameObject(string resPath)
     {
@@ -21,18 +21,18 @@ public class SpawnMgr : Single<SpawnMgr>
 
 
     /// <summary>
-    /// Éú³ÉÇ½
+    /// ç”Ÿæˆå¢™
     /// </summary>
-    /// <param name="cell">¸ñ×Ó</param>
+    /// <param name="cell">æ ¼å­</param>
     public GameObject SpawnWall(Cell cell, WallInfo wallInfo,Transform wallParent)
     {
         GameObject wallObj = Wall(cell, Quaternion.identity, wallInfo,wallInfo.resPath, wallParent,true);
         return wallObj;
     }
     /// <summary>
-    /// Éú³ÉÇ½
+    /// ç”Ÿæˆå¢™
     /// </summary>
-    /// <param name="cell">¸ñ×Ó</param>
+    /// <param name="cell">æ ¼å­</param>
     public GameObject UpdateWall(Cell cell, WallInfo wallInfo,string resPath, Transform wallParent,AtkWall atkWall)
     {
         GameObject wallObj = Wall(cell, Quaternion.identity, wallInfo, resPath, wallParent, true);
@@ -46,7 +46,7 @@ public class SpawnMgr : Single<SpawnMgr>
         a.AtkRadius = atkWall.AtkRadius;
         a.AtkType = atkWall.AtkType;
         
-        //ĞèÒª¶ÔÓÎÏ·Ãæ°åÖĞµÄµ±Ç°¼¤»î½Å±¾ÉèÖÃ³Éa£¬²Å¿ÉÕıÈ·¶ÔÕâ¸ö½Å±¾¸³Öµ
+        //éœ€è¦å¯¹æ¸¸æˆé¢æ¿ä¸­çš„å½“å‰æ¿€æ´»è„šæœ¬è®¾ç½®æˆaï¼Œæ‰å¯æ­£ç¡®å¯¹è¿™ä¸ªè„šæœ¬èµ‹å€¼
         UIMgr.Instance().GetPanel<GamePanel>("GamePanel").selectCharactComp = a;
         if (atkWall.IsHasElement())
             a.AddElement(atkWall.GetElementStats()[0],false);
@@ -54,9 +54,9 @@ public class SpawnMgr : Single<SpawnMgr>
         return wallObj;
     }
     /// <summary>
-    /// Éú³ÉÇ½
+    /// ç”Ÿæˆå¢™
     /// </summary>
-    /// <param name="cell">¸ñ×Ó</param>
+    /// <param name="cell">æ ¼å­</param>
     public GameObject SpawnWall(Cell cell, Quaternion rotation, WallInfo wallInfo, Transform wallParent, bool isBelongWall = true)
     {
         GameObject wallObj = Wall(cell, rotation, wallInfo, wallInfo.resPath, wallParent, isBelongWall);
@@ -72,12 +72,13 @@ public class SpawnMgr : Single<SpawnMgr>
         GameObject wallObj = SpawnGameObject(resPath);
         wallObj.name = resPath.Substring(resPath.LastIndexOf('/') + 1);
 
-        //Ìí¼ÓÇ½½Å±¾
+        //æ·»åŠ å¢™è„šæœ¬
         Wall wallComp = wallObj.AddComponent<Wall>();
-        //³õÊ¼»¯Ç½
+        //åˆå§‹åŒ–å¢™
         wallComp.InitInfo(cell, rotation, wallInfo, wallParent);
+        MCAtmosphereMgr.ApplyToHierarchy(wallObj);
 
-        //Èç¹ûÔÚÓÎÏ·¼ÓÔØÍê±ÏÖĞ
+        //å¦‚æœåœ¨æ¸¸æˆåŠ è½½å®Œæ¯•ä¸­
         if (LevelMgr.Instance().gameing)
         {
             WallFunction(wallObj, cell);
@@ -92,7 +93,7 @@ public class SpawnMgr : Single<SpawnMgr>
         if (isBelongWall)
         {
             
-            //Íù¸ñ×Ó·ÅÖÃÇ½
+            //å¾€æ ¼å­æ”¾ç½®å¢™
             if (cell.PutWall(wallObj))
                 return wallObj;
             
@@ -139,16 +140,16 @@ public class SpawnMgr : Single<SpawnMgr>
         }
     }
     /// <summary>
-    /// Éú³É¹ÖÎï
+    /// ç”Ÿæˆæ€ªç‰©
     /// </summary>
     /// <param name="cellPos"></param>
     /// <param name="monsterInfo"></param>
     public void SpawnMonster(int entrance,List<Cell> cellList ,string resPath,UnityAction<GameObject> callBack = null)
     {
-        //Éú³É¹ÖÎï¶ÔÏó
+        //ç”Ÿæˆæ€ªç‰©å¯¹è±¡
         PoolMgr.Instance().OnEnter(resPath, (monsterObj) =>
         {
-            //Ìí¼Ó¹ÖÎï½Å±¾
+            //æ·»åŠ æ€ªç‰©è„šæœ¬
             Monster monsterComp = monsterObj.GetComponent<Monster>();
             if (monsterComp == null)
                 monsterComp = monsterObj.AddComponent<Monster>();
@@ -159,7 +160,7 @@ public class SpawnMgr : Single<SpawnMgr>
 
             MonsterMgr.Instance().AddMonster(monsterComp);
 
-            //·µ»Ø¸Ã¹ÖÎï¶ÔÏó
+            //è¿”å›è¯¥æ€ªç‰©å¯¹è±¡
             callBack?.Invoke(monsterObj);
         });
 
